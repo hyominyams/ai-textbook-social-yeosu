@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>여수 변화 비교 탐구실</title>
+<style>
+:root{--sea:#0F7B8A;--sea-soft:#DCF3F6;--sea-deep:#0B4F5A;--coral:#E05A4F;--coral-deep:#B23A30;--coral-soft:#FDEAE8;--sun:#F4B942;--sun-soft:#FFF5DA;--paper:#FAF9F5;--ink:#26343A;--muted:#52656C;--line:#CFDDDF;--ico-fill:#DCF3F6}
+body.cvd-mode{--sea:#0072B2;--sea-soft:#DDEEF8;--sea-deep:#004A75;--coral:#D55E00;--coral-deep:#9A4300;--coral-soft:#FCEBDD;--sun:#E69F00;--sun-soft:#FFF3D6;--ico-fill:#DDEEF8}
+*{box-sizing:border-box}
+html,body{height:100%;height:100dvh;margin:0;overflow:hidden}
+body{background:var(--paper);color:var(--ink);font:500 14px/1.5 Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+h1,h2,.btn,.tog,.tab{font-family:NanumSquareRound,Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.ico .f{fill:var(--ico-fill)}
+.app{height:100%;display:flex;flex-direction:column;padding:10px 12px 12px;gap:8px}
+.head{display:flex;align-items:center;gap:8px;min-height:32px;color:var(--sea-deep)}
+.head h1{font-size:18px;line-height:1.3;font-weight:800;margin:0;white-space:nowrap}
+.head p{margin:0 0 0 6px;font-size:13px;color:var(--muted);line-height:1.35}
+.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:12px}
+.stage{position:relative;min-width:0;min-height:0;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--sea-soft)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.panel{min-width:0;min-height:0;display:flex;flex-direction:column;gap:9px}
+.panel h2{font-size:14px;line-height:1.3;font-weight:800;margin:0 0 5px;color:var(--sea-deep)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:5px 12px;border:1.5px solid var(--sea);border-radius:9px;background:#fff;color:var(--sea-deep);font-weight:700;font-size:13.5px;line-height:1.25}
+.btn:hover{background:var(--sea-soft)}
+.btn.on,.btn[aria-pressed=true]{background:var(--sea);color:#fff;--ico-fill:rgba(255,255,255,.28)}
+.btn:disabled{opacity:.45;cursor:default}
+.msg{border-radius:10px;background:var(--sun-soft);padding:9px 12px;font-size:13.5px;line-height:1.5}
+.msg b{color:var(--sea-deep)}
+.note{margin:0;font-size:12px;line-height:1.4;color:var(--muted)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:0;background:transparent;cursor:pointer;touch-action:none}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--sea) var(--p,0%),#D3E2E4 var(--p,0%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--sea) var(--p,0%),#D3E2E4 var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:var(--coral);border:3px solid #fff;box-shadow:0 1px 4px rgba(20,50,60,.4)}
+input[type=range]::-moz-range-thumb{width:19px;height:19px;border-radius:50%;background:var(--coral);border:3px solid #fff;box-shadow:0 1px 4px rgba(20,50,60,.4)}
+.stamp{line-height:1;width:26px;height:26px;flex:none;border-radius:50%;border:1.5px dashed #9DB3B7;display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--muted);background:#fff}
+.done>.stamp{border:2px solid var(--coral);color:var(--coral-deep);background:var(--coral-soft)}
+.pop>.stamp{animation:stamp .45s cubic-bezier(.2,1.6,.4,1)}
+.stamp .ico{width:16px;height:16px;stroke-width:2.6}
+@keyframes stamp{from{transform:scale(2.4) rotate(-25deg);opacity:0}}
+.tabs{display:flex;gap:6px}.tabs .btn{flex:1;min-width:0}
+.seg{display:flex;gap:5px}.seg .btn{flex:1;min-width:0}
+.stack{display:flex;flex-direction:column;gap:7px;min-height:0}
+.act{background:var(--coral-deep);border-color:var(--coral-deep);color:#fff;--ico-fill:rgba(255,255,255,.25)}.act:hover{background:var(--coral)}
+.opt{display:flex;align-items:center;gap:9px;width:100%;min-height:36px;text-align:left;border:1.5px solid var(--line);border-radius:9px;background:#fff;padding:5px 10px;font-weight:600;font-size:13.5px;line-height:1.35}
+.opt:hover{border-color:var(--sea)}.opt[aria-pressed=true],.opt.good{border-color:var(--sea);background:var(--sea-soft)}.opt.bad{border-color:var(--coral);background:var(--coral-soft)}
+.opt .box{width:20px;height:20px;flex:none;border:1.5px solid #8FA7AC;border-radius:5px;background:#fff;display:grid;place-items:center;color:transparent}.opt[aria-pressed=true] .box{background:var(--sea);border-color:var(--sea);color:#fff}.box .ico{width:15px;height:15px;stroke-width:3}
+.pcard{position:absolute;left:8px;bottom:8px;width:min(256px,66%);background:#fff;border:1.5px solid var(--sea);border-radius:11px;overflow:hidden;box-shadow:0 4px 14px rgba(20,50,60,.25)}
+.pcard .ph{display:block;width:100%;height:132px;border:0;padding:0;position:relative;background:var(--sea-soft)}.pcard img{width:100%;height:100%;object-fit:cover;display:block}
+.pcard .ph span{position:absolute;right:5px;bottom:5px;background:rgba(20,50,60,.82);color:#fff;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700;display:flex;gap:4px;align-items:center}.pcard .ph .ico{width:14px;height:14px;--ico-fill:none}
+.pcard .tx{padding:7px 11px 9px;font-size:13px;line-height:1.45}.pcard b{color:var(--sea-deep);font-size:14.5px}.pcard .x{position:absolute;right:4px;top:4px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;padding:0;z-index:1}
+.viewer{position:fixed;inset:0;z-index:20;background:rgba(16,40,48,.72);display:grid;place-items:center;padding:12px}
+.viewer .in{width:min(860px,100%);max-height:100%;background:#fff;border-radius:13px;padding:12px;display:flex;flex-direction:column;gap:9px;min-height:0;position:relative}
+.viewer h2{margin:0 40px 0 2px;font-size:17px;line-height:1.35;color:var(--sea-deep)}.viewer .x{position:absolute;right:7px;top:6px;width:38px;height:38px;border:0;background:none;padding:8px}
+.viewer .ims{display:flex;gap:9px;min-height:0;flex:0 1 auto}.viewer figure{margin:0;flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:3px}
+.viewer .im{width:100%;height:min(52vh,460px);border-radius:8px;background:#E8EEEF;object-fit:contain;display:block}.viewer .two .im{height:min(38vh,340px);object-fit:cover}
+.viewer figcaption{font-size:12.5px;line-height:1.4;color:var(--muted);text-align:center}.viewer figcaption b{color:var(--ink)}.viewer p{margin:0 2px;font-size:14.5px;line-height:1.55}
+@media (max-width:759px){.main{display:flex;flex-direction:column;gap:8px}.stage{flex:1}.panel{gap:7px}.panel h2{display:none}}
+@media (min-width:1150px) and (min-height:640px){body{font-size:16px}.app{padding:14px 16px 16px;gap:11px}.main{grid-template-columns:minmax(0,1fr) 384px;gap:16px}.head h1{font-size:23px}.head p{font-size:15.5px}.panel{gap:13px}.panel h2{font-size:17px;margin-bottom:7px}.btn,.opt,.msg{font-size:16px}.btn,.opt{min-height:44px}.msg{padding:13px 16px;line-height:1.6}.note{font-size:14px}.pcard{width:330px}.pcard .ph{height:184px}.pcard .tx{font-size:15px}.pcard b{font-size:17px}.viewer h2{font-size:21px}.viewer p{font-size:17px}.viewer figcaption{font-size:14px}}
+@media (max-width:480px){.app{padding:6px 7px 7px;gap:5px}.head{min-height:24px}.head h1{font-size:15.5px}.head p{display:none}.main{gap:6px}.panel{gap:5px}.btn{min-height:34px;padding:3px 7px;font-size:12.5px;gap:4px}.tabs,.seg{gap:4px}.tabs .btn .ico{display:none}.msg{padding:7px 10px;font-size:13px;line-height:1.42}.opt{min-height:32px;padding:3px 8px;font-size:12.5px;line-height:1.3;gap:7px}.pcard{width:212px;left:5px;bottom:5px}.pcard .ph{height:84px}.pcard .tx{font-size:12.5px;padding:4px 9px 6px;line-height:1.38}.viewer{padding:7px}.viewer .in{padding:10px}.viewer .im{height:210px}.viewer .two .im{height:150px}.viewer p{font-size:13.5px}.viewer h2{font-size:15.5px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.left{min-width:0;min-height:0;display:flex;flex-direction:column;gap:6px}
+.wrap{flex:0 1 auto;min-height:0;width:100%;aspect-ratio:16/9;display:flex;container-type:size}
+.stage{flex:none;width:min(100cqw,177.78cqh);height:min(100cqh,56.25cqw);margin:auto;cursor:ew-resize;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+#now.real{object-position:0 50%}
+#past{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.badge{position:absolute;top:8px;background:rgba(255,255,255,.94);border-radius:8px;padding:4px 10px;font-weight:800;font-size:13px;line-height:1.35;pointer-events:none;transition:opacity .2s;white-space:nowrap}
+#bp{left:8px;color:#7A5320}#bn{right:8px;color:var(--sea-deep)}
+.bar{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 0 1px rgba(20,50,60,.25);pointer-events:none}
+.knob{position:absolute;left:var(--x);top:86%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--sea);border:3px solid #fff;color:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(20,50,60,.4);cursor:grab;padding:0;touch-action:none}
+.knob svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.spot{position:absolute;width:44px;height:44px;margin:-22px;border:0;padding:0;background:none;display:grid;place-items:center;transition:opacity .2s}.spot.off{opacity:0;pointer-events:none;visibility:hidden}
+.spot i{width:32px;height:32px;border-radius:50%;background:var(--sun);border:3px solid #fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px;color:#4A3500;animation:pul 1.9s infinite}
+.spot.done i{background:var(--coral-deep);color:#fff;animation:none}.spot.done .ico{width:18px;height:18px;stroke-width:3}
+@keyframes pul{0%{box-shadow:0 0 0 0 var(--sun)}70%,100%{box-shadow:0 0 0 13px transparent}}
+.src{margin:0;font-size:12.5px;line-height:1.4;color:var(--muted);text-align:center}
+.cr{position:absolute;right:6px;bottom:6px;background:rgba(255,255,255,.88);border-radius:6px;padding:1px 7px;font-size:12px;line-height:1.45;pointer-events:none}
+.crop{background-repeat:no-repeat}
+.box1{display:flex;flex-direction:column;gap:7px;min-height:0}
+.tbl{display:grid;gap:5px}
+.row{display:grid;grid-template-columns:26px 1.05fr 1.35fr 1.5fr 58px;gap:9px;align-items:center;width:100%;min-height:45px;text-align:left;border:1.5px solid var(--line);border-radius:9px;background:#fff;padding:3px 5px 3px 9px;font-size:13px;line-height:1.32}
+.row.hd{min-height:0;border:0;background:none;padding-block:0;font-weight:800;color:var(--sea-deep);font-size:12.5px}
+.row b{line-height:1.25}.row .past{color:#7A5320}.row img{width:58px;height:37px;object-fit:cover;border-radius:5px;display:block}.row.wait{color:var(--muted);cursor:default}.row:not(.wait):not(.hd):hover{border-color:var(--sea)}
+.q{margin:0;font-weight:700;font-size:15px;line-height:1.4;color:var(--sea-deep)}.opts{display:grid;gap:6px}
+@media (min-width:760px){.row{grid-template-columns:26px 1fr 58px;grid-template-areas:"s n p" "s a p" "s b p";gap:1px 9px;padding-block:7px}.row>:nth-child(1){grid-area:s}.row>:nth-child(2){grid-area:n}.row>:nth-child(3){grid-area:a}.row>:nth-child(4){grid-area:b}.row>:nth-child(5){grid-area:p}.row.hd{display:none}.row.wait{grid-template-areas:"s n n" "s n n" "s n n"}.row.wait>:nth-child(n+3){display:none}}
+@media (min-width:1150px) and (min-height:640px){.row{font-size:15.5px;grid-template-columns:30px 1fr 104px;min-height:82px}.row b{font-size:17px}.row img{width:104px;height:70px}.badge{font-size:16px}.src{font-size:14px}.q{font-size:18px}.left{gap:10px}.tbl{gap:9px}}
+@media (max-width:759px){.left{flex:1}.wrap{flex:1;aspect-ratio:auto}.panel{flex:none}.box1{min-height:176px}.row{min-height:38px}}
+@media (min-width:481px) and (max-width:759px){.app{position:relative}.head p{display:none}.left>.seg{position:absolute;right:12px;top:8px;width:310px}.left>.seg .btn{min-height:34px}.box1 .msg{padding:7px 12px}.box1{min-height:188px}}
+@media (max-width:480px){.badge{font-size:12px;top:5px;padding:3px 7px}#bp{left:5px}#bn{right:5px}.knob{width:38px;height:38px;margin:-19px}.src{font-size:12px;line-height:1.3}.row{grid-template-columns:20px 1fr 1.25fr 1.35fr;gap:5px;font-size:12px;line-height:1.25;padding:3px 5px;min-height:40px}.row img,.row.hd :nth-child(5){display:none}.row.hd{font-size:12px}.row .stamp{width:20px;height:20px;font-size:12px}.row .stamp .ico{width:13px;height:13px}.box1{gap:5px}.q{font-size:13.5px}.opts{gap:5px}.left{gap:4px}}
+</style></head><body>
+<div class="app"><header class="head" data-i="clock"><h1 data-i18n="title"></h1><p data-i18n="lead"></p></header>
+<main class="main"><div class="left"><div class="seg"><button class="btn" id="mr" data-i="photo"><span data-i18n="mR"></span></button><button class="btn" id="md" data-i="map"><span data-i18n="mD"></span></button></div>
+<div class="wrap"><section class="stage" id="stage" style="--x:40%"><img id="now" alt=""><img id="past" alt=""><span class="badge" id="bp" data-i18n="bp"></span><span class="badge" id="bn"></span><div class="bar"></div><span class="cr" id="cr"></span><div id="spots"></div><button class="knob" id="knob" role="slider" aria-valuemin="0" aria-valuemax="100" data-aria="slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></button></section></div><p class="src" id="src"></p></div>
+<aside class="panel"><div class="seg"><button class="btn" id="s1" data-i="list"><span data-i18n="sT"></span></button><button class="btn" id="s2" data-i="quiz"><span data-i18n="sQ"></span></button></div><div class="box1" id="box"></div></aside></main></div>
+<script>
+const I18N={
+ko:{title:'여수 변화 비교 탐구실',lead:'옛날과 오늘날을 견주고 까닭을 찾아보세요.',close:'닫기',by:'사진:',mR:'실제 사진으로 비교',mD:'그림으로 비교',bp:'1970년대 재현 그림',bnR:'오늘날 실제 사진',bnD:'오늘날 여수 그림',altP:'1970년대 여수 포구를 그린 재현 그림',altR:'돌산공원에서 바라본 오늘날 돌산대교 사진',altD:'돌산대교와 해양공원이 있는 오늘날 여수 그림',slide:'옛날과 오늘날 비교 손잡이',
+ src:'※ 과거 모습은 당시 기록을 바탕으로 그린 재현 그림이에요.',srcR:'그림과 사진은 바라본 자리가 달라요.',sT:'옛날과 오늘날 비교표',sQ:'마무리 문제',spot:'달라진 점 {n} 살펴보기',unk:'달라진 점 {n}을 그림에서 찾아보세요',
+ c0:'달라진 점',c1:'옛날',c2:'오늘날',t1:'돌산대교',o1:'나룻배로 바다를 건넜어요',n1:'자동차로 다리를 건너요',t2:'해상케이블카',o2:'바다 위 하늘길이 없었어요',n2:'케이블카로 바다 위를 건너요',t3:'거북선대교와 해양공원',o3:'배와 짐이 모이는 포구였어요',n3:'공원에서 쉬고 다리로도 오가요',
+ d1:'1984년에 돌산대교가 완성되면서 배 시간을 기다리지 않고도 육지와 돌산도를 오가게 됐어요.',d2:'2014년부터 케이블카가 바다 위를 다녀요. 사진은 케이블카를 타는 건물이에요.',d3:'2012년에 거북선대교가 놓여 돌산도로 가는 길이 하나 더 생겼어요. 포구 옆에는 해양공원도 있어요.',
+ pP:'옛날 (재현 그림)',p1:'오늘날 돌산대교',p2:'해상케이블카 타는 곳',p3:'오늘날 거북선대교',
+ tip:'그림 위 물음표를 누르면 표가 채워져요. 물음표가 안 보이면 손잡이를 밀어 보세요.',tipD:'세 곳을 모두 찾았어요! 이제 마무리 문제로 까닭을 정리해 보세요.',lock:'먼저 달라진 점 3곳을 찾아 비교표를 채워 보세요. 지금 {n}곳을 찾았어요.',
+ q:'다리가 생긴 뒤 생활이 어떻게 달라졌을까요?',a1:'배가 모두 사라져서 바다에 나갈 수 없게 됐어요.',a2:'섬과 육지를 더 빠르고 편하게 오가게 됐어요.',a3:'바다가 땅으로 바뀌어 섬이 없어졌어요.',r1:'비교표를 다시 보세요. 지금도 어선과 유람선이 바다를 다녀요.',r2:'맞아요! 다리가 섬과 육지를 이어 주어 학교, 병원, 시장에 가기가 더 쉬워졌어요. 교통이 바뀌면 생활도 달라져요.',r3:'다리는 바다 위에 놓여요. 돌산도는 지금도 바다로 둘러싸인 섬이에요.'},
+'ko-easy':{title:'옛날 여수, 지금 여수',lead:'옛날과 지금은 무엇이 다를까요?',close:'닫기',by:'사진:',mR:'진짜 사진 보기',mD:'그림 보기',bp:'1970년대를 그린 그림',bnR:'지금 사진',bnD:'지금 여수 그림',altP:'1970년대 여수 바닷가 그림',altR:'지금의 돌산대교 사진',altD:'큰 다리와 공원이 있는 지금 여수 그림',slide:'옛날과 지금을 비교하는 손잡이',
+ src:'※ 옛날 모습은 그때 기록을 보고 다시 그린 그림이에요.',srcR:'그림과 사진은 본 곳이 달라요.',sT:'옛날과 지금 표',sQ:'마지막 문제',spot:'달라진 곳 {n} 보기',unk:'달라진 곳 {n}: 그림에서 찾아요',
+ c0:'달라진 것',c1:'옛날',c2:'지금',t1:'돌산대교',o1:'작은 배를 탔어요',n1:'차로 다리를 건너요',t2:'해상케이블카',o2:'하늘에 길이 없었어요',n2:'케이블카를 타요',t3:'거북선대교와 해양공원',o3:'배와 짐이 많았어요',n3:'공원과 다리가 있어요',
+ d1:'1984년에 큰 다리가 생겼어요. 이제 배를 기다리지 않고 차로 가요.',d2:'2014년부터 케이블카가 바다 위를 다녀요. 사진은 케이블카를 타는 건물이에요.',d3:'2012년에 다리가 하나 더 생겼어요. 바닷가에는 공원도 있어요.',
+ pP:'옛날 (다시 그린 그림)',p1:'지금 돌산대교',p2:'케이블카 타는 곳',p3:'지금 거북선대교',
+ tip:'그림 위의 물음표를 누르세요. 안 보이면 동그라미를 밀어 보세요.',tipD:'모두 찾았어요! 이제 마지막 문제를 풀어요.',lock:'먼저 달라진 곳 3개를 찾으세요. 지금 {n}개를 찾았어요.',
+ q:'다리가 생기고 무엇이 달라졌을까요?',a1:'배가 모두 없어졌어요.',a2:'섬에 더 빨리, 쉽게 가요.',a3:'바다가 땅이 되었어요.',r1:'지금도 바다에 배가 있어요. 표를 다시 보세요.',r2:'맞아요! 다리가 있어서 학교, 병원, 시장에 가기 쉬워졌어요.',r3:'다리는 바다 위에 있어요. 바다는 그대로 있어요.'},
+en:{title:'Yeosu Then and Now',lead:'Compare the past with today and find out why.',close:'Close',by:'Photo:',mR:'Real photo',mD:'Drawing',bp:'1970s (drawing)',bnR:'Today (photo)',bnD:'Today (drawing)',altP:'A drawing that recreates a Yeosu harbor in the 1970s',altR:'Photo of Dolsan Bridge today, seen from Dolsan Park',altD:'A drawing of Yeosu today with Dolsan Bridge and the marine park',slide:'Handle to compare past and present',
+ src:'※ The past scene is a drawing recreated from records of the time.',srcR:'The drawing and photo have different viewpoints.',sT:'Then and now table',sQ:'Final question',spot:'Look at change {n}',unk:'Find change {n} in the picture',
+ c0:'Change',c1:'Past',c2:'Today',t1:'Dolsan Bridge',o1:'Crossed by small boat',n1:'Cars cross the bridge',t2:'Cable car',o2:'No way across the sky',n2:'Ride over the sea',t3:'New bridge and park',o3:'A harbor full of goods',n3:'A park and a second bridge',
+ d1:'Dolsan Bridge was finished in 1984. People could reach Dolsando without waiting for a boat.',d2:'Cable cars have crossed the sea since 2014. The photo shows the station where you get on.',d3:'Geobukseon Bridge opened in 2012 as a second way to Dolsando. There is a marine park by the old harbor.',
+ pP:'Past (recreated drawing)',p1:'Dolsan Bridge today',p2:'Cable car station',p3:'Geobukseon Bridge today',
+ tip:'Tap the question marks to fill in the table. Slide the handle if you cannot see them.',tipD:'You found all three! Now answer the final question.',lock:'First find the 3 changes to fill in the table. You have found {n} so far.',
+ q:'How did life change after the bridge was built?',a1:'All boats disappeared, so no one can go to sea.',a2:'People travel to and from the island faster and more easily.',a3:'The sea turned into land and the island was gone.',r1:'Look at the table again. Fishing boats and cruise boats still sail today.',r2:'Right! The bridge made it easier to reach schools, hospitals and markets. When transport changes, life changes too.',r3:'The bridge stands over the sea. Dolsando is still an island.'}};
+/* ---------- 공통: 아이콘, 언어, 색약 모드, 캔버스 ---------- */
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,k)=>a+(b-a)*k,smooth=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const REDUCED=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ICON={
+ map:'<path class="f" d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
+ tide:'<path class="f" d="M3 14c3-3 6-3 9 0s6 3 9 0v7H3z"/><path d="M12 10V3M9 6l3-3 3 3"/>',
+ clock:'<circle class="f" cx="12" cy="12" r="8.5"/><path d="M12 7v5l-3.5 2"/>',
+ pavilion:'<path class="f" d="M2 10c4 0 7-3 10-6 3 3 6 6 10 6z"/><path d="M5 10v9M10 10v9M14 10v9M19 10v9M3 20h18"/>',
+ mountain:'<path class="f" d="M2 19l7-12 4 7 2-3 7 8z"/>',
+ bridge:'<path class="f" d="M3 15h18v3H3z"/><path d="M8 20V5M16 20V5M8 6l-5 9M8 6l8 0M16 6l5 9M8 7l4 8 4-8"/>',
+ place:'<path class="f" d="M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/>',
+ legend:'<rect class="f" x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h.01M11 9h6M7 15h.01M11 15h6"/>',
+ camellia:'<path class="f" d="M12 3c3 0 4 2 4 4 3 0 5 2 4 5s-3 3-5 3c0 3-2 5-5 4s-3-3-3-5c-3-1-4-4-2-6s4-1 5-1c0-2 0-4 2-4z"/><circle cx="12" cy="11" r="2.300"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',
+ reset:'<path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500"/>',
+ play:'<path class="f" d="M7 4.500v15l12-7.500z"/>',pause:'<path class="f" d="M6 5h4v14H6zM14 5h4v14h-4z"/>',
+ check:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',trash:'<path class="f" d="M6 8h12l-1 12H7z"/><path d="M4 8h16M9 8V4h6v4"/>',
+ search:'<circle class="f" cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/>',
+ ship:'<path class="f" d="M3 14h18l-3 6H6z"/><path d="M7 14V9h9v5M11 9V4"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',
+ eye:'<path class="f" d="M2 12c5-8 15-8 20 0-5 8-15 8-20 0z"/><circle cx="12" cy="12" r="3"/>',
+ photo:'<rect class="f" x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.500"/><path d="M8 6l1.500-2.500h5L16 6"/>',
+ compass:'<circle class="f" cx="12" cy="12" r="9"/><path d="M12 6l2.500 6-2.500 6-2.500-6z"/>',ruler:'<path class="f" d="M3 8h18v8H3z"/><path d="M7 8v4M11 8v3M15 8v4M19 8v3"/>',list:'<rect class="f" x="5" y="3" width="14" height="18" rx="2"/><path d="M8.500 8h7M8.500 12h7M8.500 16h4"/>',quiz:'<circle class="f" cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.300-1 .8-1 1.700M12 16.800h.01"/>',
+ count:'<path class="f" d="M4 5h3v14H4zM10.500 5h3v14h-3zM17 5h3v14h-3z"/>'};
+const ico=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
+$$('[data-i]').forEach(e=>{e.insertAdjacentHTML('afterbegin',ico(e.dataset.i))});
+let lang='ko',cvd=false;
+const hooks={lang:[],cvd:[]};
+function t(k,v){let s=I18N[lang][k];if(s==null)s=I18N.ko[k];if(s==null)s=k;if(v)for(const q in v)s=s.split('{'+q+'}').join(v[q]);return josa(s)}
+/* 받침에 맞는 조사 고르기 */
+function josa(s){return s.replace(/(.)(은\(는\)|이\(가\)|을\(를\))/g,(m,c,j)=>{const b=(c.charCodeAt(0)-44032)%28>0;return c+(b?j[0]:j[2])})}
+function setLang(l){
+ l=String(l||'ko');lang=Object.prototype.hasOwnProperty.call(I18N,l)?l:'en';
+ document.documentElement.lang=(lang==='ko-easy'?'ko':lang);document.title=t('title');
+ $$('[data-i18n]').forEach(e=>{e.textContent=t(e.dataset.i18n)});
+ $$('[data-aria]').forEach(e=>{e.setAttribute('aria-label',t(e.dataset.aria))});
+ hooks.lang.forEach(f=>f());
+}
+function setCvd(v){cvd=!!v;document.body.classList.toggle('cvd-mode',cvd);hooks.cvd.forEach(f=>f())}
+window.addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;if(d.type==='set-lang')setLang(d.lang);if(d.type==='set-cvd')setCvd(d.cvd)});
+const setRange=(el,v)=>{el.value=v;el.style.setProperty('--p',((v-el.min)/(el.max-el.min)*100)+'%')};
+function fitCanvas(cv,cb){
+ const o={w:0,h:0,dpr:1,ctx:cv.getContext('2d')};
+ const f=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;o.w=w;o.h=h;o.dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(w*o.dpr);cv.height=Math.round(h*o.dpr);cb&&cb()};
+ new ResizeObserver(f).observe(cv);f();return o}
+const ptr=(e,el)=>{const r=el.getBoundingClientRect();return[(e.clientX-r.left)*el.clientWidth/r.width,(e.clientY-r.top)*el.clientHeight/r.height]};
+function loop(f){let last=performance.now();const go=n=>{const dt=Math.min(.05,Math.max(0,(n-last)/1000));last=n;f(dt,n/1000);requestAnimationFrame(go)};requestAnimationFrame(go)}
+const FONT='Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+function rr(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function pill(c,txt,x,y,o){o=o||{};const fs=o.fs||12.5;c.font='700 '+fs+'px '+FONT;const w=c.measureText(txt).width+14,h=fs+9;x=clamp(x,w/2+3,(o.maxW||1e5)-w/2-3);rr(c,x-w/2,y-h/2,w,h,7);c.fillStyle=o.bg||'rgba(255,255,255,.94)';c.fill();c.lineWidth=1.2;c.strokeStyle=o.bd||'rgba(11,79,90,.35)';c.stroke();c.fillStyle=o.fg||'#26343A';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,x,y+.5)}
+const poly=(c,p)=>{c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath()};
+
+/* ---------- 실제 사진: 책 안(srcdoc)에서 기준 폴더가 달라도 찾아요 ---------- */
+const CREDIT={jinnamgwan:'S Shamima Nasrin, CC BY-SA 4.0','dolsan-bridge':'Choi2451, CC BY-SA 3.0',odongdo:'Mobius6, CC BY-SA 4.0',odonghang:'Garam, Attribution'};
+function photo(im,file,alt){const list=['./','./assets/'];let i=0;im.alt=alt||'';im.draggable=false;im.onerror=()=>{i++;if(i<list.length)im.src=list[i]+file;else{im.onerror=null;im.dataset.fail=1;im.style.visibility='hidden'}};im.style.visibility='';im.src=list[0]+file;return im}
+const real=(im,n,alt)=>photo(im,'real/real-'+n+'.jpg',alt);
+/* 크게 보기 창: {title, text, items:[{real|el, cap}]} */
+let vback=null,vdata=null;
+function viewer(d){vback=vback||document.activeElement;vdata=d;let v=$('#viewer');if(!v){v=document.createElement('div');v.id='viewer';v.className='viewer';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');document.body.append(v);v.addEventListener('click',e=>{if(e.target===v)vclose()});v.addEventListener('keydown',e=>{if(e.key==='Escape')vclose();if(e.key==='Tab'){e.preventDefault();$('.x',v).focus()}})}
+ v.hidden=false;v.textContent='';const o=d(),b=document.createElement('div'),h=document.createElement('h2'),x=document.createElement('button'),s=document.createElement('div'),p=document.createElement('p');b.className='in';h.textContent=o.title;v.setAttribute('aria-label',o.title);x.className='x';x.innerHTML=ico('close');x.setAttribute('aria-label',t('close'));x.onclick=vclose;s.className='ims'+(o.items.length>1?' two':'');
+ for(const i of o.items){const f=document.createElement('figure'),c=document.createElement('figcaption');let e=i.el;if(i.real){e=real(document.createElement('img'),i.real,i.cap)}e.classList.add('im');const q=document.createElement('b');q.textContent=i.cap;c.append(q);if(i.real&&CREDIT[i.real])c.append(' ('+t('by')+' '+CREDIT[i.real]+')');f.append(e,c);s.append(f);if(i.fit)requestAnimationFrame(()=>i.fit(e))}
+ p.textContent=o.text||'';b.append(h,x,s);if(o.text)b.append(p);v.append(b);x.focus({preventScroll:true})}
+function vclose(){const v=$('#viewer');if(!v||v.hidden)return;v.hidden=true;v.textContent='';vdata=null;if(vback&&vback.isConnected)vback.focus({preventScroll:true});vback=null}
+hooks.lang.push(()=>{if(vdata)viewer(vdata)});
+/* 재현 그림 좌표는 1344 x 756 기준. p는 설명 창에 보여 줄 부분(x, y, 너비), R과 D는 물음표 자리(%) */
+const D=[{p:[960,310,230],R:[48,34,'now'],D:[48.7,46.6],ph:'dolsan-bridge'},{p:[440,60,330],R:[22,22,'past'],D:[41.7,28],ph:'cablecar'},{p:[470,390,430],R:[31,66,'past'],D:[35.7,77.4],ph:'geobukseon'}];
+const S={x:40,to:40,v:0,mode:'R',found:[0,0,0],pop:-1,tab:1,pick:-1};let pastSrc='';
+const st=$('#stage'),knob=$('#knob');
+/* 그림이 없을 때 쓰는 간단한 배경 */
+function fallback(past){const c=document.createElement('canvas');c.width=1344;c.height=756;const g=c.getContext('2d'),k=past?{s:['#F5E3BE','#FBF1DA'],w:'#C3CDB4',h:'#A5B183',l:'#D9C39A'}:{s:['#A9DBEA','#EAF6EF'],w:'#6CC9CF',h:'#86BE86',l:'#CFE0B4'};
+ const q=g.createLinearGradient(0,0,0,300);q.addColorStop(0,k.s[0]);q.addColorStop(1,k.s[1]);g.fillStyle=q;g.fillRect(0,0,1344,300);g.fillStyle=k.w;g.fillRect(0,250,1344,506);g.fillStyle=k.h;for(const m of[[1100,280,330,170],[150,280,260,130],[760,265,150,60]]){g.beginPath();g.ellipse(m[0],m[1],m[2],m[3],0,Math.PI,0);g.fill()}
+ g.fillStyle=k.l;g.beginPath();g.moveTo(0,280);g.lineTo(300,300);g.lineTo(560,480);g.lineTo(1100,756);g.lineTo(0,756);g.fill();g.lineWidth=3;g.strokeStyle='#5B4A3E';
+ const boat=(x,y,s,f)=>{g.fillStyle=f;g.beginPath();g.moveTo(x-50*s,y);g.lineTo(x+60*s,y);g.lineTo(x+40*s,y+24*s);g.lineTo(x-38*s,y+24*s);g.closePath();g.fill();g.stroke();g.fillStyle='#fff';g.fillRect(x-20*s,y-26*s,42*s,26*s);g.strokeRect(x-20*s,y-26*s,42*s,26*s)};
+ for(let i=0;i<8;i++){const x=60+i*70,y=400+i*34+(i%2)*60;g.fillStyle=past?'#EADBBB':'#F7F4EA';g.fillRect(x,y,58,40);g.strokeRect(x,y,58,40);g.fillStyle=past?'#6C625A':'#D98268';g.beginPath();g.moveTo(x-8,y);g.lineTo(x+29,y-26);g.lineTo(x+66,y);g.closePath();g.fill();g.stroke()}
+ if(past){boat(1060,385,1,'#B98B5A');boat(700,470,1,'#B98B5A');boat(880,560,1.2,'#C79A68')}else{g.strokeStyle='#D9584D';g.lineWidth=14;g.beginPath();g.moveTo(200,400);g.lineTo(1000,330);g.stroke();for(const x of[455,865]){g.lineWidth=16;g.beginPath();g.moveTo(x,430);g.lineTo(x,215);g.stroke();g.lineWidth=2;for(let i=-5;i<6;i++){g.beginPath();g.moveTo(x,220);g.lineTo(x+i*38,378-(x+i*38-455)*.0875+0);g.stroke()}}g.strokeStyle='#5B4A3E';g.lineWidth=3;g.beginPath();g.moveTo(0,130);g.quadraticCurveTo(620,260,1344,140);g.stroke();for(const x of[300,560,820]){g.fillStyle='#F4B942';g.fillRect(x,195,34,38);g.strokeRect(x,195,34,38)}boat(1015,500,1.7,'#fff');g.fillStyle='#7DB56F';for(let i=0;i<9;i++){g.beginPath();g.arc(330+i*44,570+(i%3)*28,20,0,7);g.fill();g.stroke()}}
+ return c.toDataURL('image/jpeg',.85)}
+function load(id,file,alt,fb){const im=$('#'+id);photo(im,file,alt);const e0=im.onerror;im.onload=()=>{if(id==='past')pastSrc=im.currentSrc||im.src};im.onerror=()=>{e0.call(im);if(im.dataset.fail){delete im.dataset.fail;im.style.visibility='';im.onerror=null;im.src=fallback(fb)}}}
+function setMode(m){S.mode=m;const r=m==='R';$('#mr').setAttribute('aria-pressed',r);$('#md').setAttribute('aria-pressed',!r);$('#now').classList.toggle('real',r);load('now',r?'real/real-dolsan-bridge.jpg':'yeosu-present-2026.jpg',t(r?'altR':'altD'),false);text();spots();put()}
+function text(){const r=S.mode==='R';$('#bn').textContent=t(r?'bnR':'bnD');$('#src').textContent=t('src')+(r?' '+t('srcR'):'');$('#cr').hidden=!r;$('#cr').textContent=t('by')+' '+CREDIT['dolsan-bridge'];$('#now').alt=t(r?'altR':'altD');$('#past').alt=t('altP')}
+function put(){st.style.setProperty('--x',S.x.toFixed(2)+'%');knob.setAttribute('aria-valuenow',Math.round(S.x));const W=st.clientWidth,q=S.x/100*W;$('#bp').style.opacity=q<$('#bp').offsetWidth+14?0:1;$('#cr').style.opacity=W-q<$('#cr').offsetWidth+30?0:1;$('#bn').style.opacity=W-q<$('#bn').offsetWidth+14?0:1;
+ if(S.mode==='R')$$('.spot').forEach((e,i)=>{const s=D[i].R;e.classList.toggle('off',s[2]==='past'?S.x<s[0]+2:S.x>s[0]-2)})}
+loop(dt=>{if(Math.abs(S.to-S.x)<.02&&Math.abs(S.v)<.05){if(S.x!==S.to){S.x=S.to;put()}return}if(REDUCED){S.x=S.to;put();return}for(let i=0;i<3;i++){const d=dt/3;S.v+=((S.to-S.x)*320-S.v*30)*d;S.x+=S.v*d}S.x=clamp(S.x,0,100);put()});
+let dr=null;
+st.addEventListener('pointerdown',e=>{if(e.target.closest('.spot'))return;dr={x:ptr(e,st)[0],id:e.pointerId,k:!!e.target.closest('.knob'),mv:false,s:S.to};st.setPointerCapture(e.pointerId)});
+st.addEventListener('pointermove',e=>{if(!dr||dr.id!==e.pointerId)return;const x=ptr(e,st)[0];if(!dr.mv&&Math.abs(x-dr.x)<4)return;dr.mv=true;S.to=clamp(dr.k?dr.s+(x-dr.x)/st.clientWidth*100:x/st.clientWidth*100,0,100)});
+st.addEventListener('pointerup',e=>{if(dr&&!dr.mv&&!dr.k)S.to=clamp(ptr(e,st)[0]/st.clientWidth*100,0,100);dr=null});
+st.addEventListener('pointercancel',()=>{dr=null});
+knob.addEventListener('keydown',e=>{const k=e.key,o={ArrowLeft:-4,ArrowDown:-4,ArrowRight:4,ArrowUp:4,PageUp:15,PageDown:-15}[k];if(o)S.to=clamp(S.to+o,0,100);else if(k==='Home')S.to=0;else if(k==='End')S.to=100;else return;e.preventDefault()});
+/* 옛 그림에서 필요한 부분만 잘라 보여 주기 */
+function crop(e,r){const w=e.clientWidth,h=e.clientHeight,s=Math.max(w/r[2],h/(r[2]*.55));e.style.backgroundImage=`url("${pastSrc}")`;e.style.backgroundSize=1344*s+'px '+756*s+'px';e.style.backgroundPosition=`${-clamp(r[0]+r[2]/2-w/s/2,0,1344-w/s)*s}px ${-clamp(r[1]+r[2]*.275-h/s/2,0,756-h/s)*s}px`}
+function find(i){S.pop=S.found[i]?-1:i;S.found[i]=1;S.tab=1;spots();box();put();
+ viewer(()=>{const e=document.createElement('div');e.className='crop';e.setAttribute('role','img');e.setAttribute('aria-label',t('altP'));return{title:t('t'+(i+1)),text:t('d'+(i+1)),items:[{el:e,cap:t('pP'),fit:q=>crop(q,D[i].p)},{real:D[i].ph,cap:t('p'+(i+1))}]}})}
+function spots(){const Q=$('#spots');Q.textContent='';D.forEach((d,i)=>{const f=S.found[i],s=S.mode==='R'?d.R:d.D,b=document.createElement('button');b.className='spot'+(f?' done':'');b.style.left=s[0]+'%';b.style.top=s[1]+'%';b.setAttribute('aria-label',f?t('t'+(i+1)):t('spot',{n:i+1}));b.innerHTML='<i>'+(f?ico('check'):'?')+'</i>';b.onclick=()=>find(i);Q.append(b)})}
+function box(){const B=$('#box'),n=S.found.filter(Boolean).length,E=(g,c,x)=>{const e=document.createElement(g);if(c)e.className=c;if(x!=null)e.textContent=x;return e};B.textContent='';$('#s1').setAttribute('aria-pressed',S.tab===1);$('#s2').setAttribute('aria-pressed',S.tab===2);
+ if(S.tab===1){const T=E('div','tbl'),h=E('div','row hd');h.append(E('span'),E('span','',t('c0')),E('span','',t('c1')),E('span','',t('c2')),E('span'));T.append(h);D.forEach((d,i)=>{const f=S.found[i],k=i+1,r=E('button','row'+(f?' done':' wait')+(S.pop===i?' pop':''));const s=E('span','stamp');s.innerHTML=f?ico('check'):k;if(!f){const u=E('span','',t('unk',{n:k}));u.style.gridColumn='2/-1';r.disabled=true;r.append(s,u)}else{const im=real(E('img'),d.ph,'');r.append(s,E('b','',t('t'+k)),E('span','past',t('o'+k)),E('span','',t('n'+k)),im);r.onclick=()=>find(i)}T.append(r)});B.append(T,E('div','msg',t(n===3?'tipD':'tip')));S.pop=-1;return}
+ if(n<3){B.append(E('div','msg',t('lock',{n})));return}
+ B.append(E('p','q',t('q')));const O=E('div','opts');[0,1,2].forEach(i=>{const b=E('button','opt'+(S.pick===i?(i===1?' good':' bad'):'')),s=E('span','stamp',i+1);s.style.cssText='width:22px;height:22px;border-style:solid';b.append(s,t('a'+(i+1)));b.onclick=()=>{S.pick=i;box();$$('.opts .opt')[i].focus({preventScroll:true})};O.append(b)});B.append(O);const m=E('div','msg',S.pick<0?'':t('r'+(S.pick+1)));m.setAttribute('aria-live','polite');m.hidden=S.pick<0;B.append(m)}
+$('#mr').onclick=()=>{S.to=40;setMode('R')};$('#md').onclick=()=>{S.to=50;setMode('D')};$('#s1').onclick=()=>{S.tab=1;box()};$('#s2').onclick=()=>{S.tab=2;box()};
+hooks.lang.push(()=>{text();spots();box();put()});new ResizeObserver(put).observe(st);
+load('past','yeosu-past-1970s.jpg','',true);setMode('R');setLang('ko');
+</script></body></html>
