@@ -3068,7 +3068,7 @@ xr(0);setTab(1);setLang('ko');loop((dt,T)=>tab===1?draw1(dt,REDUCED?0:T):tab===2
 <script>
 // Short labels for this edition. The shared lesson dictionary stays unchanged.
 const editionLabels={
-  ko:'우리가 사는 고장|여수|지역화 교재|본문과 사진 읽기|양면 탐구실 체험|확인 문제 풀기|실제 사진 확대|두 쪽 탐구실|쉬운 한국어와 다국어|탐구 순서 보기',
+  ko:'우리가 사는 고장|여수|지역화 교재|사진과 글 살펴보기|탐구실에서 직접 체험하기|배운 내용 확인하기|실제 사진 확대|크게 보는 탐구실|쉬운 말과 여러 나라 말|탐구 순서 보기',
   'ko-easy':'우리가 사는 곳|여수|우리 고장 책|사진과 글 보기|직접 해 보기|문제 풀기|사진 크게 보기|넓은 탐구실|쉬운 말과 다른 말|순서 보기',
   en:'Our home|Yeosu|Local studies|Read and observe|Explore the lab|Check your learning|Enlarge photos|Full-spread labs|Languages and Easy Korean|View steps',
   zh:'我们的家乡|丽水|乡土教材|阅读图文|互动探索|练习巩固|放大照片|跨页探索|语言和简易韩语|查看步骤',
@@ -3086,8 +3086,8 @@ for(const [code,line] of Object.entries(editionLabels)){
   ['home','yeosu','local','flow1','flow2','flow3','zoomPhoto','wideLab','languages','showSteps'].forEach((key,i)=>TEXTBOOK_LOCALES[code][key]=words[i]);
 }
 const recordWords={
-ko:'나의 탐구 기록|탐구 전|탐구 완료|탐구 전|나의 여수 탐구 포트폴리오 보기|나의 여수 탐구 포트폴리오|인쇄 / PDF 저장|아직 적은 기록이 없어요.|차시 확인 문제 누적 정답 수|시청에서 오동도까지 가는 길을 한 문장으로 적어 보아요.|물이 가장 높을 때와 낮을 때의 차이를 적어 보아요.|돌산대교가 놓인 뒤 달라진 생활 모습을 적어 보아요.|진남관에 가서 꼭 확인하고 싶은 질문을 적어 보아요.|섬의 윤곽을 따라가요|시청으로 들어가는 길|둥근 무대와 불빛',
-'ko-easy':'나의 탐구 기록|탐구 전|탐구 완료|탐구 전|나의 여수 탐구 포트폴리오 보기|나의 여수 탐구 포트폴리오|인쇄 / PDF 저장|아직 쓴 글이 없어요.|맞힌 문제 수|시청에서 오동도까지 어떻게 가나요?|물이 높을 때와 낮을 때 무엇이 다른가요?|돌산대교가 생겨서 무엇이 달라졌나요?|진남관에서 무엇을 보고 싶나요?|섬 모양을 봐요|시청으로 가는 길|둥근 무대와 빛',
+ko:'나의 탐구 기록|탐구 전|탐구 완료|탐구 전|나의 여수 탐구 기록장 보기|나의 여수 탐구 기록장|인쇄하기 / PDF로 저장|아직 적은 내용이 없어요.|차시 확인 문제 맞힌 수|여수시청에서 오동도까지 가는 방향과 거리를 한 문장으로 적어 보세요.|바닷물이 가장 높을 때와 낮을 때, 포구와 갯벌이 어떻게 다른지 적어 보세요.|돌산대교가 놓인 뒤 사람들의 생활이 어떻게 달라졌는지 적어 보세요.|진남관에 답사를 가면 꼭 확인해 보고 싶은 질문을 적어 보세요.|바다 위 섬의 모양 살펴보기|여수시청 앞 광장과 건물|바다 위 빅오 공연장',
+'ko-easy':'나의 탐구 기록|탐구 전|탐구 완료|탐구 전|나의 여수 탐구 기록장 보기|나의 여수 탐구 기록장|인쇄하기 / PDF로 저장|아직 쓴 글이 없어요.|맞힌 문제 수|시청에서 오동도까지 어느 쪽으로 가나요?|물이 높을 때와 낮을 때 무엇이 다른가요?|돌산대교가 생겨서 무엇이 달라졌나요?|진남관에서 무엇을 보고 싶나요?|바다 위 섬 모양|여수시청 건물|바다 위 큰 무대',
 en:'My field notes|Not started|Complete|In progress|View my Yeosu portfolio|My Yeosu portfolio|Print / Save PDF|No notes yet.|Correct lesson answers|Describe the route from City Hall to Odongdo.|Compare high and low tide.|How did Dolsan Bridge change daily life?|What would you like to find out at Jinnamgwan?|Trace the island outline|Entrance to City Hall|Circular stage and lights',
 zh:'我的探究记录|未开始|已完成|进行中|查看我的丽水探究档案|我的丽水探究档案|打印 / 保存 PDF|暂无记录。|课堂练习答对题数|写出从市政府到梧桐岛的路线。|比较涨潮和退潮时的水位。|突山大桥建成后生活有了什么变化？|去镇南馆想了解什么？|沿着岛的轮廓看|市政府入口|圆形舞台和灯光',
 vi:'Ghi chép của em|Chưa làm|Hoàn thành|Đang làm|Xem hồ sơ khám phá Yeosu|Hồ sơ khám phá Yeosu|In / Lưu PDF|Chưa có ghi chép.|Số câu đúng trong các bài|Tả đường từ tòa thị chính tới đảo Odongdo.|So sánh lúc nước cao nhất và thấp nhất.|Cầu Dolsan làm cuộc sống thay đổi ra sao?|Em muốn tìm hiểu gì tại Jinnamgwan?|Đường viền đảo|Lối vào tòa thị chính|Sân khấu tròn và đèn',
