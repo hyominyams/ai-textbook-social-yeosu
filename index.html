@@ -77,7 +77,7 @@ h3{font-size:17px;line-height:1.45;margin:15px 0 7px}
 figure{margin:14px auto 0;text-align:center}
 img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:9px}
 figcaption{font-size:13px;color:#45636b;margin-top:4px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 dl{display:grid;grid-template-columns:116px 1fr;gap:5px}
 table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
 th,td{padding:6px 9px;border-bottom:1px solid #cddede}
@@ -437,7 +437,7 @@ header button{font-size:12px}
 .workshop .strip-head label{padding:5px 9px;font-size:15px;line-height:1.3}
 .workshop .activity .quizset{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
 .workshop .activity .question{height:100%;padding:10px 13px;min-width:0;overflow-wrap:anywhere}
-.workshop .activity .score{margin:0;right:40px;top:10px}
+.workshop .activity .score{margin:0;right:40px;top:10px;height:36px}
 .workshop .activity .answers button{font-size:14px;padding:5px 10px}
 .workshop .activity .feedback{line-height:1.34}
 :root:not(:lang(ko)) .workshop .activity .question{font-size:14px;padding:8px 10px;line-height:1.3}
@@ -463,9 +463,48 @@ body:has(#portfolioPrintout)>:not(#portfolioPrintout),#portfolio::backdrop{displ
 #portfolioPrintout section{break-inside:avoid}
 #portfolioPrintout p{font-size:11pt;line-height:1.5}
 #portfolioPrintout h3{break-after:avoid}
-}</style></head>
+}</style><style id="yeosu-v5">
+.motion-play{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font-size:15px;line-height:1.36;padding:9px 12px;border:1px solid #a9ced0;background:var(--brand-soft);color:var(--brand-deep);border-radius:10px}
+.motion-play svg.i{flex:none;margin:0;--ico-fill:var(--paper)}
+.motion-play:hover{background:var(--brand-deep);color:white;--ico-fill:transparent}
+.motion-play:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+dialog.media-box.motion-modal:modal{display:flex;flex-direction:column;zoom:1;width:min(96vw,1600px);height:94dvh;padding:0;background:var(--paper)}
+.motion-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 15px;border-bottom:1px solid #b5d1d4}
+.motion-bar h3{margin:0;font-size:clamp(15px,1.8vw,21px);line-height:1.35}
+.motion-bar button{flex:none}
+.motion-modal iframe{flex:1;min-height:0}
+.concept .margin-rail{padding:12px 7px;gap:9px;font-size:14.25px;line-height:1.6}
+.concept .margin-rail .m-card{padding:6px 3px}
+.concept .margin-rail :is(.tip,.safety){padding:10px 7px}
+.concept .margin-rail h3{font-size:15px;line-height:1.4;margin-bottom:6px}
+.concept .margin-rail b{margin:5px 0 2px}
+.concept .margin-rail .link{padding:8px 3px;font-size:13.5px;line-height:1.58}
+@media(min-width:861px) and (min-height:621px){
+  .concept{grid-template-columns:156px minmax(0,1fr);gap:18px}
+  .concept:last-child{grid-template-columns:minmax(0,1fr) 156px}
+  .concept,.concept:last-child{padding-top:27px;padding-bottom:72px}
+  .concept[data-page="17"]{padding-bottom:86px}
+  .concept .study{gap:7px}
+  .concept .study p{line-height:1.64}
+  .concept .study .lesson-ribbon-header{padding-bottom:9px}
+  .concept .study .ask{padding-block:8px}
+  .concept .study .m-card{padding:10px 12px}
+  .concept .study .trip{gap:6px}
+  .concept .study .photo img[src$="hyangiram.jpg"]{aspect-ratio:1.93}
+  .concept .margin-rail img{aspect-ratio:1.55}
+  :root:lang(ko) .concept .study .photo img[src$="aerial.jpg"]{aspect-ratio:1.78}
+  :root:not(:lang(ko)) .concept .margin-rail{font-size:13.5px;line-height:1.58}
+  :root:not(:lang(ko)) .concept .study{gap:5px}
+  :root:not(:lang(ko)) .concept .study p{line-height:1.52}
+}
+@media(max-width:860px),(max-height:620px){
+  .concept .margin-rail{padding:16px;gap:14px;font-size:16px;line-height:1.62}
+  .concept .margin-rail .link{font-size:15px}
+  .motion-play{padding:12px}
+}
+</style></head>
 <body>
-<header></header><main><div id="book" class="closed"></div></main><nav></nav><dialog id="viewer"></dialog><dialog id="portfolio" aria-labelledby="portfolioTitle"><div id="portfolioSheet" class="portfolio-sheet"></div><div class="actions"><button class="solid" id="portfolioPrint"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path fill="var(--ico-fill)" d="M3 8h18v10H3z"/><path d="M7 8V3h10v5M7 14h10v7H7zM16 11h2"/></svg><span data-t="printPDF"></span></button><button id="portfolioClose"><span data-t="close"></span></button></div></dialog>
+<header></header><main><div id="book" class="closed"></div></main><nav></nav><dialog class="media-box motion-modal" id="motionModal" aria-labelledby="motionTitle"><div class="motion-bar"><h3 id="motionTitle"></h3><button type="button" class="solid" data-t="close"></button></div></dialog><dialog id="viewer"></dialog><dialog id="portfolio" aria-labelledby="portfolioTitle"><div id="portfolioSheet" class="portfolio-sheet"></div><div class="actions"><button class="solid" id="portfolioPrint"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path fill="var(--ico-fill)" d="M3 8h18v10H3z"/><path d="M7 8V3h10v5M7 14h10v7H7zM16 11h2"/></svg><span data-t="printPDF"></span></button><button id="portfolioClose"><span data-t="close"></span></button></div></dialog>
 <script type="text/plain" id="lab-yeosu-3dmap.html">
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>여수 디지털 지도 탐구실</title>
@@ -633,12 +672,14 @@ input[type=range]::-moz-range-thumb{width:19px;height:19px;border-radius:50%;bac
 .osn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;width:max-content;max-width:min(80%,360px);padding:9px 15px;border-radius:11px;background:rgba(255,255,255,.97);box-shadow:0 2px 12px rgba(20,50,60,.3);font-weight:700;font-size:14px;line-height:1.45;color:var(--sea-deep);text-align:center;pointer-events:none}
 @media (min-width:481px) and (max-width:819px){.legend .g{grid-template-columns:auto auto;gap:0 10px}}
 @media (max-width:819px){.ctl{gap:5px}.ovl .btn .ico{display:block}}
+.presets{position:absolute;left:10px;top:58px;display:flex;flex-wrap:wrap;gap:3px;background:rgba(255,255,255,.96);border-radius:11px;padding:3px;box-shadow:0 1px 6px rgba(20,50,60,.22)}.presets .btn{border:0;min-height:32px;padding:3px 9px;white-space:nowrap;font-size:12px}@media(max-width:480px){.presets .btn{min-height:28px;padding:2px 6px;font-size:11px}}
 </style></head><body>
 <div class="app">
 <section class="stage" id="stage"><canvas id="gl" hidden aria-hidden="true"></canvas><canvas id="cv" tabindex="0" role="application" data-aria="mapAria"></canvas>
  <div class="ctl" id="ctl"><div class="vt" id="vt"><button class="btn" id="b2" data-i="map"><span data-i18n="flat"></span></button><button class="btn" id="b3" data-i="mountain"><span data-i18n="solid"></span></button></div>
   <div class="layers" id="layers"><button class="btn" data-l="land" data-i="mountain" aria-pressed="true"><span data-i18n="lLand"></span></button><button class="btn" data-l="road" data-i="bridge" aria-pressed="true"><span data-i18n="lRoad"></span></button><button class="btn" data-l="spot" data-i="place" aria-pressed="true"><span data-i18n="lSpot"></span></button><button class="btn" data-l="key" data-i="legend" aria-controls="legend" aria-pressed="true"><span data-i18n="lKey"></span></button></div><div class="vt ovl"><button class="btn" id="osm" data-i="layers" aria-pressed="false"><span data-i18n="ovl"></span></button></div></div>
- <p class="osn" id="osn" role="status" hidden></p>
+ <div class="presets" id="presets" hidden><button class="btn" data-preset="sky" data-i18n="vSky"></button><button class="btn" data-preset="angle" data-i18n="vAngle"></button><button class="btn" data-preset="old" data-i18n="vOld"></button></div>
+  <p class="osn" id="osn" role="status" hidden></p>
  <div class="legend" id="legend"></div>
  <svg class="compass" id="compass" viewBox="-37 -37 74 74" aria-hidden="true"><circle r="35.500" fill="#fff" fill-opacity=".96" stroke="#B7CCD1"/><circle r="21.500" fill="none" stroke="#C9D8DB" stroke-width=".8"/><g id="needle"><g id="rays"></g><g id="dirs" font-size="11" font-weight="800" text-anchor="middle"></g></g></svg>
  <div class="zoom" id="zoom"><button class="btn" id="zin" data-i="plus" data-aria="zin"></button><button class="btn" id="zout" data-i="minus" data-aria="zout"></button><button class="btn" id="rl" data-i="rotL" data-aria="rotL" hidden></button><button class="btn" id="rr" data-i="rotR" data-aria="rotR" hidden></button><button class="btn" id="zre" data-i="reset" data-aria="zre"></button></div>
@@ -662,7 +703,7 @@ function geoAgain(){const s=document.createElement('script');s.src='assets/yeosu
 (function(){let g=null;try{g=window.parent!==window&&window.parent.YEOSU_GEO_V4}catch{}if(g)window.YEOSU_GEO_V4=g;else document.write('<scr'+'ipt src="yeosu-geo-v4.js" onerror="geoAgain()"><'+'/script>');document.write('<scr'+'ipt src="./three.min.js"><'+'/script>')})()<\/script>
 <script>
 const I18N={
-ko:{ovl:'실제 지도 겹치기',osmNo:'지금은 실제 지도를 불러올 수 없어요. 그려 둔 지도로 계속 탐구해요.',kRiver:'하천',back:'지난번에 하던 백지도를 이어서 완성해 보세요.',credit:'지도 자료: © OpenStreetMap, 산 높이: SRTM(NASA), Mapzen',rotL:'왼쪽으로 돌리기',rotR:'오른쪽으로 돌리기',exv:'실제의 {n}배',ex1:'실제 높이 그대로',hPick:'장소 골라 보기',lgH:'땅의 높이',lgT:'지도에 쓰인 기호',kTown:'시가지',kRail:'철도(KTX)',kBd:'시와 군의 경계',seaN:'바다색은 해안에서 멀수록 진해요.',yeosu:'여수시',goheung:'고흥군',hadong:'하동군',gyb:'광양만',gbb:'거북선대교',htb:'화태대교',igbb:'여수 시내와 돌산도를 잇는 두 번째 다리예요. 2012년에 열렸어요.',ihtb:'돌산도와 화태도를 이어 주는 다리예요. 2015년에 열렸어요.',ht:'호랑산',bh:'봉화산',gb:'구봉산',jg:'종고산',mr:'마래산',gr:'고락산',bw:'봉황산',dm:'대미산',go2:'금오산',an:'안심산',bbs:'비봉산',iy:'이영산',hs:'황새봉',mg:'망운산',pa:'팔영산',md:'묘도',dg:'대경도',jgd:'장군도',gd:'개도',bya:'백야도',htd:'화태도',nd:'낭도',ad:'안도',yd:'연도',yjd:'여자도',jd:'제도',wh:'월호도',hh:'하화도',title:'여수 디지털 지도 탐구실',tab1:'지도 읽기',tab2:'방위와 거리',tab3:'백지도 완성',mapAria:'여수 지도. 화살표 키로 움직이거나 돌리고, 더하기와 빼기 키로 확대하거나 줄여요.',zin:'크게 보기',zout:'작게 보기',zre:'처음 모습으로',close:'닫기',big:'크게 보기',by:'사진:',nameQ:'이곳의 이름은 무엇인가요?',own:'이름 직접 쓰기',ok:'확인',
+ko:{vSky:'하늘에서 보기',vAngle:'비스듬히 보기',vOld:'구도심 확대',ovl:'실제 지도 겹치기',osmNo:'지금은 실제 지도를 불러올 수 없어요. 그려 둔 지도로 계속 탐구해요.',kRiver:'하천',back:'지난번에 하던 백지도를 이어서 완성해 보세요.',credit:'지도 자료: © OpenStreetMap, 산 높이: SRTM(NASA), Mapzen',rotL:'왼쪽으로 돌리기',rotR:'오른쪽으로 돌리기',exv:'실제의 {n}배',ex1:'실제 높이 그대로',hPick:'장소 골라 보기',lgH:'땅의 높이',lgT:'지도에 쓰인 기호',kTown:'시가지',kRail:'철도(KTX)',kBd:'시와 군의 경계',seaN:'바다색은 해안에서 멀수록 진해요.',yeosu:'여수시',goheung:'고흥군',hadong:'하동군',gyb:'광양만',gbb:'거북선대교',htb:'화태대교',igbb:'여수 시내와 돌산도를 잇는 두 번째 다리예요. 2012년에 열렸어요.',ihtb:'돌산도와 화태도를 이어 주는 다리예요. 2015년에 열렸어요.',ht:'호랑산',bh:'봉화산',gb:'구봉산',jg:'종고산',mr:'마래산',gr:'고락산',bw:'봉황산',dm:'대미산',go2:'금오산',an:'안심산',bbs:'비봉산',iy:'이영산',hs:'황새봉',mg:'망운산',pa:'팔영산',md:'묘도',dg:'대경도',jgd:'장군도',gd:'개도',bya:'백야도',htd:'화태도',nd:'낭도',ad:'안도',yd:'연도',yjd:'여자도',jd:'제도',wh:'월호도',hh:'하화도',title:'여수 디지털 지도 탐구실',tab1:'지도 읽기',tab2:'방위와 거리',tab3:'백지도 완성',mapAria:'여수 지도. 화살표 키로 움직이거나 돌리고, 더하기와 빼기 키로 확대하거나 줄여요.',zin:'크게 보기',zout:'작게 보기',zre:'처음 모습으로',close:'닫기',big:'크게 보기',by:'사진:',nameQ:'이곳의 이름은 무엇인가요?',own:'이름 직접 쓰기',ok:'확인',
  hMorph:'산 높이',flat:'평면 지도',solid:'3D 입체 지형',hLayer:'지도에 나타낼 것',lLand:'산과 섬',lRoad:'다리와 도로',lSpot:'주요 장소',lKey:'범례',hPin:'나만의 여수 지도',pin:'동백 핀 꽂기',pinDel:'마지막 핀 지우기',hChip:'지도 기호 놓기',
  start:'지도에서 이름을 누르면 어떤 곳인지 알려 줘요.',m2:'하늘에서 내려다본 평면 지도예요. 산과 건물을 약속한 기호로 나타내요. 기호의 뜻은 범례에 있어요.',m3:'3D 입체 지형이에요. 끌어서 돌려 보고, 산이 바다와 얼마나 가까운지 살펴보세요. 건물과 다리는 잘 보이게 크게 만들었어요.',
  segQ:'방위 찾기',segR:'거리 재기',next:'다음 문제',again:'처음부터',qDone:'방위 찾기를 모두 해냈어요!',
@@ -676,7 +717,7 @@ ko:{ovl:'실제 지도 겹치기',osmNo:'지금은 실제 지도를 불러올 �
  n:'북',s:'남',e:'동',w:'서',kMt:'산',kHall:'시청',kHer:'문화유산',kExpo:'박람회장',kPort:'항구',kBr:'다리',kRoad:'도로',p1:'우리 학교',p2:'좋아하는 공원',p3:'가고 싶은 섬',p4:'맛있는 가게',
  yc:'영취산',ds:'돌산도',od:'오동도',go:'금오도',gm:'거문도',dsb:'돌산대교',ysb:'이순신대교',hall:'여수시청',expo:'엑스포장',jn:'진남관',port:'여수항',hi:'향일암',suncheon:'순천시',gwangyang:'광양시',namhae:'남해군',yeoja:'여자만',gamak:'가막만',south:'남해',
  iyc:'높이는 약 510 m예요. 봄이면 진달래가 산을 분홍빛으로 물들여요.',ids:'여수에서 가장 큰 섬이에요. 다리를 건너 자동차로 갈 수 있어요.',iod:'동백꽃으로 이름난 섬이에요. 긴 방파제 길을 걸어서 갈 수 있어요.',igo:'바닷가 절벽을 따라 걷는 비렁길이 유명한 섬이에요.',igm:'남쪽 먼바다에 있는 섬이에요. 너무 멀어서 네모 칸에 따로 그렸어요.',idsb:'육지와 돌산도를 이어 주는 다리예요. 1984년에 완성됐어요.',iysb:'묘도와 광양을 이어 주는 아주 긴 다리예요. 아래로 큰 배도 지나가요.',ihall:'여수 시민의 생활을 돕는 일을 하는 공공기관이에요.',iexpo:'2012년에 여수세계박람회가 열린 곳이에요. 바다 바로 옆에 있어요.',ijn:'여수를 대표하는 국보예요. 바다가 보이는 언덕에 있어요.',iport:'배가 드나드는 항구예요. 사진은 오동도 방파제에서 바라본 모습이에요.',ihi:'돌산도 남쪽 끝 바닷가 절벽에 있는 절이에요. 해돋이로 이름났어요.'},
-'ko-easy':{ovl:'진짜 지도 겹치기',osmNo:'진짜 지도를 지금 볼 수 없어요. 그린 지도로 계속해요.',kRiver:'강과 냇물',back:'지난번에 만든 지도를 이어서 만들어요.',credit:'지도: © OpenStreetMap, 산 높이: SRTM(NASA), Mapzen',rotL:'왼쪽으로 돌리기',rotR:'오른쪽으로 돌리기',exv:'진짜의 {n}배',ex1:'진짜 높이',hPick:'장소 고르기',lgH:'땅의 높이',lgT:'그림의 뜻',kTown:'집이 많은 곳',kRail:'기찻길(KTX)',kBd:'시와 군을 나눈 선',seaN:'땅에서 먼 바다는 색이 진해요.',yeosu:'여수시',goheung:'고흥군',hadong:'하동군',gyb:'광양만',gbb:'거북선대교',htb:'화태대교',igbb:'여수 시내와 돌산도를 이어요. 2012년에 열린 다리예요.',ihtb:'돌산도와 화태도를 이어요. 2015년에 열린 다리예요.',ht:'호랑산',bh:'봉화산',gb:'구봉산',jg:'종고산',mr:'마래산',gr:'고락산',bw:'봉황산',dm:'대미산',go2:'금오산',an:'안심산',bbs:'비봉산',iy:'이영산',hs:'황새봉',mg:'망운산',pa:'팔영산',md:'묘도',dg:'대경도',jgd:'장군도',gd:'개도',bya:'백야도',htd:'화태도',nd:'낭도',ad:'안도',yd:'연도',yjd:'여자도',jd:'제도',wh:'월호도',hh:'하화도',title:'여수 지도 놀이터',tab1:'지도 보기',tab2:'방향과 거리',tab3:'지도 만들기',mapAria:'여수 지도. 화살표 키로 움직여요.',zin:'크게',zout:'작게',zre:'처음으로',close:'닫기',big:'크게 보기',by:'사진:',nameQ:'여기는 어디예요?',own:'이름 쓰기',ok:'네',
+'ko-easy':{vSky:'하늘에서 보기',vAngle:'비스듬히 보기',vOld:'구도심 확대',ovl:'진짜 지도 겹치기',osmNo:'진짜 지도를 지금 볼 수 없어요. 그린 지도로 계속해요.',kRiver:'강과 냇물',back:'지난번에 만든 지도를 이어서 만들어요.',credit:'지도: © OpenStreetMap, 산 높이: SRTM(NASA), Mapzen',rotL:'왼쪽으로 돌리기',rotR:'오른쪽으로 돌리기',exv:'진짜의 {n}배',ex1:'진짜 높이',hPick:'장소 고르기',lgH:'땅의 높이',lgT:'그림의 뜻',kTown:'집이 많은 곳',kRail:'기찻길(KTX)',kBd:'시와 군을 나눈 선',seaN:'땅에서 먼 바다는 색이 진해요.',yeosu:'여수시',goheung:'고흥군',hadong:'하동군',gyb:'광양만',gbb:'거북선대교',htb:'화태대교',igbb:'여수 시내와 돌산도를 이어요. 2012년에 열린 다리예요.',ihtb:'돌산도와 화태도를 이어요. 2015년에 열린 다리예요.',ht:'호랑산',bh:'봉화산',gb:'구봉산',jg:'종고산',mr:'마래산',gr:'고락산',bw:'봉황산',dm:'대미산',go2:'금오산',an:'안심산',bbs:'비봉산',iy:'이영산',hs:'황새봉',mg:'망운산',pa:'팔영산',md:'묘도',dg:'대경도',jgd:'장군도',gd:'개도',bya:'백야도',htd:'화태도',nd:'낭도',ad:'안도',yd:'연도',yjd:'여자도',jd:'제도',wh:'월호도',hh:'하화도',title:'여수 지도 놀이터',tab1:'지도 보기',tab2:'방향과 거리',tab3:'지도 만들기',mapAria:'여수 지도. 화살표 키로 움직여요.',zin:'크게',zout:'작게',zre:'처음으로',close:'닫기',big:'크게 보기',by:'사진:',nameQ:'여기는 어디예요?',own:'이름 쓰기',ok:'네',
  hMorph:'산 높이',flat:'납작하게',solid:'올록볼록 3D',hLayer:'무엇을 볼까요?',lLand:'산과 섬',lRoad:'다리와 길',lSpot:'중요한 곳',lKey:'그림 뜻',hPin:'내가 만드는 지도',pin:'꽃 핀 꽂기',pinDel:'핀 하나 지우기',hChip:'그림을 지도에 놓기',
  start:'이름을 눌러 보세요. 사진과 설명이 나와요.',m2:'하늘에서 본 납작한 지도예요. 산과 건물을 작은 그림으로 보여 줘요. 이 그림을 기호라고 해요.',m3:'산이 위로 올라왔어요. 손으로 끌어서 돌려 보세요. 산은 어디에 많나요? 집과 다리는 진짜보다 커요.',
  segQ:'방향 찾기',segR:'거리 재기',next:'다음 문제',again:'처음부터',qDone:'방향을 모두 찾았어요!',
@@ -690,7 +731,7 @@ ko:{ovl:'실제 지도 겹치기',osmNo:'지금은 실제 지도를 불러올 �
  n:'북',s:'남',e:'동',w:'서',kMt:'산',kHall:'시청',kHer:'옛 건물',kExpo:'큰 행사장',kPort:'항구',kBr:'다리',kRoad:'길',p1:'우리 학교',p2:'좋은 공원',p3:'가고 싶은 섬',p4:'맛있는 가게',
  yc:'영취산',ds:'돌산도',od:'오동도',go:'금오도',gm:'거문도',dsb:'돌산대교',ysb:'이순신대교',hall:'여수시청',expo:'엑스포장',jn:'진남관',port:'여수항',hi:'향일암',suncheon:'순천시',gwangyang:'광양시',namhae:'남해군',yeoja:'여자만',gamak:'가막만',south:'남해',
  iyc:'높은 산이에요. 봄에 분홍색 꽃이 많이 피어요.',ids:'여수에서 제일 큰 섬이에요. 다리를 건너서 가요.',iod:'빨간 동백꽃이 많은 섬이에요. 걸어서 갈 수 있어요.',igo:'바다 옆 절벽 길을 걸을 수 있는 섬이에요.',igm:'아주 먼 바다에 있는 섬이에요. 그래서 네모 안에 그렸어요.',idsb:'땅과 돌산도를 이어 주는 다리예요. 1984년에 다 지었어요.',iysb:'묘도와 광양을 이어 주는 긴 다리예요. 아래로 큰 배가 지나가요.',ihall:'여수 사람들을 도와주는 곳이에요.',iexpo:'2012년에 세계 여러 나라가 모여 큰 행사를 한 곳이에요.',ijn:'나라의 보물인 옛 건물이에요. 언덕 위에 있어요.',iport:'배가 오고 가는 곳이에요. 바다 건너에서 찍은 사진이에요.',ihi:'돌산도 끝에 있는 절이에요. 해 뜨는 모습이 멋져요.'},
-en:{ovl:'Real map overlay',osmNo:'The real map cannot load right now. Keep exploring with the drawn map.',kRiver:'River',back:'Carry on with the blank map you started last time.',credit:'Map data: © OpenStreetMap, heights: SRTM (NASA), Mapzen',rotL:'Turn left',rotR:'Turn right',exv:'{n} times real',ex1:'Real height',hPick:'Choose a place',lgH:'Land height',lgT:'Map symbols',kTown:'Town area',kRail:'Railway (KTX)',kBd:'City or county border',seaN:'The sea is darker farther from shore.',yeosu:'Yeosu',goheung:'Goheung',hadong:'Hadong',gyb:'Gwangyang Bay',gbb:'Geobukseon Bridge',htb:'Hwatae Bridge',igbb:'The second bridge between downtown Yeosu and Dolsando. It opened in 2012.',ihtb:'It joins Dolsando and Hwataedo. It opened in 2015.',ht:'Horangsan',bh:'Bonghwasan',gb:'Gubongsan',jg:'Jonggosan',mr:'Maraesan',gr:'Goraksan',bw:'Bonghwangsan',dm:'Daemisan',go2:'Geumosan',an:'Ansimsan',bbs:'Bibongsan',iy:'Iyeongsan',hs:'Hwangsaebong',mg:'Mangunsan',pa:'Paryeongsan',md:'Myodo',dg:'Daegyeongdo',jgd:'Janggundo',gd:'Gaedo',bya:'Baegyado',htd:'Hwataedo',nd:'Nangdo',ad:'Ando',yd:'Yeondo',yjd:'Yeojado',jd:'Jedo',wh:'Wolhodo',hh:'Hahwado',title:'Yeosu Digital Map Lab',tab1:'Read the map',tab2:'Directions',tab3:'Blank map',mapAria:'Map of Yeosu. Use arrow keys to move, plus and minus to zoom.',zin:'Zoom in',zout:'Zoom out',zre:'Reset view',close:'Close',big:'Enlarge',by:'Photo:',nameQ:'What is this place?',own:'Type a name',ok:'OK',
+en:{vSky:'View from above',vAngle:'Angled view',vOld:'Old town close-up',ovl:'Real map overlay',osmNo:'The real map cannot load right now. Keep exploring with the drawn map.',kRiver:'River',back:'Carry on with the blank map you started last time.',credit:'Map data: © OpenStreetMap, heights: SRTM (NASA), Mapzen',rotL:'Turn left',rotR:'Turn right',exv:'{n} times real',ex1:'Real height',hPick:'Choose a place',lgH:'Land height',lgT:'Map symbols',kTown:'Town area',kRail:'Railway (KTX)',kBd:'City or county border',seaN:'The sea is darker farther from shore.',yeosu:'Yeosu',goheung:'Goheung',hadong:'Hadong',gyb:'Gwangyang Bay',gbb:'Geobukseon Bridge',htb:'Hwatae Bridge',igbb:'The second bridge between downtown Yeosu and Dolsando. It opened in 2012.',ihtb:'It joins Dolsando and Hwataedo. It opened in 2015.',ht:'Horangsan',bh:'Bonghwasan',gb:'Gubongsan',jg:'Jonggosan',mr:'Maraesan',gr:'Goraksan',bw:'Bonghwangsan',dm:'Daemisan',go2:'Geumosan',an:'Ansimsan',bbs:'Bibongsan',iy:'Iyeongsan',hs:'Hwangsaebong',mg:'Mangunsan',pa:'Paryeongsan',md:'Myodo',dg:'Daegyeongdo',jgd:'Janggundo',gd:'Gaedo',bya:'Baegyado',htd:'Hwataedo',nd:'Nangdo',ad:'Ando',yd:'Yeondo',yjd:'Yeojado',jd:'Jedo',wh:'Wolhodo',hh:'Hahwado',title:'Yeosu Digital Map Lab',tab1:'Read the map',tab2:'Directions',tab3:'Blank map',mapAria:'Map of Yeosu. Use arrow keys to move, plus and minus to zoom.',zin:'Zoom in',zout:'Zoom out',zre:'Reset view',close:'Close',big:'Enlarge',by:'Photo:',nameQ:'What is this place?',own:'Type a name',ok:'OK',
  hMorph:'Hill height',flat:'Flat map',solid:'3D land',hLayer:'Show on the map',lLand:'Hills, islands',lRoad:'Bridges, roads',lSpot:'Key places',lKey:'Map key',hPin:'My own Yeosu map',pin:'Add a flower pin',pinDel:'Remove last pin',hChip:'Place the symbols',
  start:'Tap a name to see a photo and learn about the place.',m2:'This flat map looks straight down from the sky. Symbols stand for real things. The map key explains them.',m3:'This is the 3D land. Drag to turn it. How close are the mountains to the sea? Buildings and bridges are drawn extra large.',
  segQ:'Directions',segR:'Distance',next:'Next',again:'Start over',qDone:'You found every direction!',
@@ -735,6 +776,8 @@ const hooks={lang:[],cvd:[]};
 function t(k,v){let s=I18N[lang][k];if(s==null)s=I18N.ko[k];if(s==null)s=k;if(v)for(const q in v)s=s.split('{'+q+'}').join(v[q]);return josa(s)}
 /* 받침에 맞는 조사 고르기 */
 function josa(s){return s.replace(/(.)(은\(는\)|이\(가\)|을\(를\))/g,(m,c,j)=>{const b=(c.charCodeAt(0)-44032)%28>0;return c+(b?j[0]:j[2])})}
+const cameraLabels={"zh":["俯视","斜视","放大老城区"],"vi":["Nhìn từ trên","Nhìn nghiêng","Phố cổ"],"ja":["上空から","斜めから","旧市街を拡大"],"ru":["Сверху","Под углом","Старый город"],"th":["มองจากฟ้า","มุมเอียง","ขยายเมืองเก่า"],"tl":["Mula sa itaas","Pahilis","Lumang bayan"],"km":["មើលពីលើ","មើលបញ្ឆិត","ពង្រីកក្រុងចាស់"],"mn":["Дээрээс","Ташуу","Хуучин хот"],"uz":["Yuqoridan","Qiya","Eski shahar"]};
+for(const [code,[vSky,vAngle,vOld]] of Object.entries(cameraLabels))I18N[code]={...I18N.en,...I18N[code],vSky,vAngle,vOld};
 function setLang(l){
  l=String(l||'ko');lang=Object.prototype.hasOwnProperty.call(I18N,l)?l:'en';
  document.documentElement.lang=(lang==='ko-easy'?'ko':lang);document.title=t('title');
@@ -924,7 +967,7 @@ function roadSkin(big){const c=document.createElement('canvas'),s=big?30:15;c.wi
 function make3D(cn){
  const R=new THREE.WebGLRenderer({canvas:cn,antialias:true,alpha:true,powerPreference:'high-performance'});R.setClearColor(0,0);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.6,520),V=(x,y,z)=>new THREE.Vector3(x,y,z),Cl=h=>new THREE.Color(h),lite=Math.min(screen.width,screen.height)<600;
- sc.add(new THREE.HemisphereLight('#EAF6FF','#A89B7C',1.25));const sun=new THREE.DirectionalLight('#FFF0D2',3.1);sun.position.set(-62,58,-14);sun.target.position.set(4,0,14);sun.castShadow=true;sun.shadow.mapSize.set(lite?1024:2048,lite?1024:2048);Object.assign(sun.shadow.camera,{left:-62,right:62,top:52,bottom:-52,near:10,far:180});sun.shadow.bias=-.0008;sun.shadow.normalBias=.07;sc.add(sun,sun.target);
+ sc.add(new THREE.HemisphereLight('#EAF6FF','#776C58',.9));const sun=new THREE.DirectionalLight('#FFF0D2',3.1);sun.position.set(-72,44,-28);sun.target.position.set(4,0,14);sun.castShadow=true;sun.shadow.mapSize.set(lite?1024:2048,lite?1024:2048);Object.assign(sun.shadow.camera,{left:-62,right:62,top:52,bottom:-52,near:10,far:180});sun.shadow.bias=-.0008;sun.shadow.normalBias=.07;sc.add(sun,sun.target);
  const M4=new THREE.Matrix4(),QU=new THREE.Quaternion(),EU=new THREE.Euler();
  function pack(list){const P=[],N=[],C=[];for(const[g0,c,x=0,y=0,z=0,a=0,b=0,d=0,sx=1,sy=sx,sz=sx]of list){const g=(g0.index?g0.toNonIndexed():g0.clone());M4.compose(V(x,y,z),QU.setFromEuler(EU.set(a,b,d)),V(sx,sy,sz));g.applyMatrix4(M4);if(!g.attributes.normal)g.computeVertexNormals();P.push(...g.attributes.position.array);N.push(...g.attributes.normal.array);const k=Cl(c);for(let i=0;i<g.attributes.position.count;i++)C.push(k.r,k.g,k.b)}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));return g}
@@ -955,7 +998,7 @@ function make3D(cn){
  const DTX=new THREE.DataTexture(da,dw,dh);DTX.minFilter=DTX.magFilter=THREE.LinearFilter;DTX.needsUpdate=true;
  const SU={t:{value:0},m:{value:DTX},L:{value:V(-.62,.52,-.34).normalize()},a:{value:Cl('#fff')},b:{value:Cl('#fff')},d:{value:Cl('#fff')}};
  const SM=new THREE.ShaderMaterial({uniforms:SU,transparent:true,vertexShader:'varying vec3 w;varying vec2 u;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;u=vec2((p.x+30.)/68.,(p.z+39.8)/107.6);gl_Position=projectionMatrix*viewMatrix*p;}',
-  fragmentShader:'uniform float t;uniform sampler2D m;uniform vec3 L,a,b,d;varying vec3 w;varying vec2 u;float H(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float N(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(H(i),H(i+vec2(1.,0.)),f.x),mix(H(i+vec2(0.,1.)),H(i+vec2(1.,1.)),f.x),f.y);}float W(vec2 p){return N(p*1.3+vec2(t*.35,t*.2))*.5+N(p*2.9-vec2(t*.3,-t*.42))*.3+N(p*6.1+vec2(-t*.5,t*.6))*.2;}void main(){vec4 q=texture2D(m,u);float s=(q.r*255.-128.)/60.,f=q.g*255./11.;float D=max(-s,f);vec3 v=cameraPosition-w;float r=length(v);v/=r;float k=clamp(26./r,.12,1.);vec2 p=w.xz*1.15;float e=.12;float h0=W(p),hx=W(p+vec2(e,0.)),hz=W(p+vec2(0.,e));vec3 n=normalize(vec3((h0-hx)*3.2*k,1.,(h0-hz)*3.2*k));vec3 c=mix(a,b,smoothstep(.05,3.2,D));c=mix(c,d,smoothstep(2.5,14.,D));float F=pow(1.-max(dot(n,v),0.),4.);c=mix(c,vec3(.86,.94,.97),F*.55+.03);float sp=pow(max(dot(n,normalize(L+v)),0.),mix(90.,240.,k));c+=vec3(1.,.95,.82)*sp*.5;c*=.95+.1*h0;float fo=smoothstep(.0,.05,-s)*(1.-smoothstep(.07,.2+.07*sin(t*1.4+w.x*3.+w.z*2.),-s));c=mix(c,vec3(1.),fo*.6);gl_FragColor=vec4(c,mix(.62,.97,smoothstep(.0,2.2,D)));}'});
+  fragmentShader:'uniform float t;uniform sampler2D m;uniform vec3 L,a,b,d;varying vec3 w;varying vec2 u;float H(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float N(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(H(i),H(i+vec2(1.,0.)),f.x),mix(H(i+vec2(0.,1.)),H(i+vec2(1.,1.)),f.x),f.y);}float W(vec2 p){return N(p*1.3+vec2(t*.35,t*.2))*.5+N(p*2.9-vec2(t*.3,-t*.42))*.3+N(p*6.1+vec2(-t*.5,t*.6))*.2;}void main(){vec4 q=texture2D(m,u);float s=(q.r*255.-128.)/60.,f=q.g*255./11.;float D=max(-s,f);vec3 v=cameraPosition-w;float r=length(v);v/=r;float k=clamp(26./r,.12,1.);vec2 p=w.xz*1.15;float e=.12;float h0=W(p),hx=W(p+vec2(e,0.)),hz=W(p+vec2(0.,e));vec3 n=normalize(vec3((h0-hx)*3.2*k,1.,(h0-hz)*3.2*k));vec3 c=mix(a,b,smoothstep(.05,3.2,D));c=mix(c,d,smoothstep(2.5,14.,D));float F=pow(1.-max(dot(n,v),0.),4.);c=mix(c,vec3(.86,.94,.97),F*.55+.03);float sp=pow(max(dot(n,normalize(L+v)),0.),mix(90.,240.,k));c+=vec3(1.,.95,.82)*sp*.68;c*=.95+.1*h0;float fo=smoothstep(.0,.05,-s)*(1.-smoothstep(.07,.2+.07*sin(t*1.4+w.x*3.+w.z*2.),-s));c=mix(c,vec3(1.),fo*.6);gl_FragColor=vec4(c,mix(.62,.97,smoothstep(.0,2.2,D)));}'});
  const seaCol=()=>{const s=(u,h)=>{const c=hex(h);u.value.setRGB(c[0]/255,c[1]/255,c[2]/255,THREE.LinearSRGBColorSpace)};s(SU.a,cvd?'#9BD0EE':'#7ADBD2');s(SU.b,cvd?'#4A9AD0':'#2FA3B8');s(SU.d,cvd?'#0F5F9E':'#14648F')};seaCol();
  const water=new THREE.Mesh(new THREE.PlaneGeometry(68,107.6),SM);water.rotation.x=-Math.PI/2;water.position.set(4,0,14);sc.add(water);
  /* 집과 나무 */
@@ -1024,7 +1067,7 @@ function halo(c,x,y,s,f,w){c.lineJoin='round';c.lineWidth=w||3.6;c.strokeStyle='
 const big=()=>C.w>=880&&C.h>=560;
 function labels(c){
  hits=[];const boxes=[],W=C.w,H=C.h,small=W<520,B=big(),fs=small?12.5:B?15:13.5,ms=small?11.5:B?13:12,D3=S.d3,qz=mode===3,near=D3?V3.dist<62:view.s>13,LD=lod();
- for(const id of['#ctl','#legend','#nt','#q','#compass','#zoom','#exb']){const e=$(id);if(!e||e.hidden||e.offsetParent!==$('#stage'))continue;if(id==='#ctl')for(const k of e.children)boxes.push([k.offsetLeft+e.offsetLeft-3,k.offsetTop+e.offsetTop-3,k.offsetWidth+6,k.offsetHeight+6]);else boxes.push([e.offsetLeft-3,e.offsetTop-3,e.offsetWidth+6,e.offsetHeight+6])}
+ for(const id of['#ctl','#legend','#nt','#q','#compass','#zoom','#exb','#presets']){const e=$(id);if(!e||e.hidden||e.offsetParent!==$('#stage'))continue;if(id==='#ctl')for(const k of e.children)boxes.push([k.offsetLeft+e.offsetLeft-3,k.offsetTop+e.offsetTop-3,k.offsetWidth+6,k.offsetHeight+6]);else boxes.push([e.offsetLeft-3,e.offsetTop-3,e.offsetWidth+6,e.offsetHeight+6])}
  if(!D3)boxes.push([0,H-42-cb(),sbar().w+44,42]);
  if(qz)for(const k in SLOT)if(!S.put[k]){const p=P(...SLOT[k]);boxes.push([p[0]-17,p[1]-17,34,34])}
  if(mode===2&&S.m2==='q'&&S.q<3)for(const d of qdir())boxes.push([d[1]-14,d[2]-14,28,28]);if(mode===2&&S.m2==='r'&&S.rb){const q=rpill();boxes.push([q[0]-54,q[1]-16,108,32])}
@@ -1105,7 +1148,7 @@ function render(dt,T){if(!ready)return;
  const c=C.ctx;S.pins.forEach(p=>p.age+=dt);let a=0;
  if(S.d3){if(OSM.f>.01)osmFilm();a=draw3(c,dt,T,ease,mv)}
  else{if(mv||dirty){cam();drawLand();dirty=false;if(S.edit)placeNamer()}seaDraw(c,REDUCED?0:T);c.setTransform(1,0,0,1,0,0);c.drawImage(off,0,0);c.setTransform(C.dpr,0,0,C.dpr,0,0);if(OSM.f>.01)osmDraw(c,mv||!!drag);if(mode!==3)boat(c,REDUCED?30:T)}
- study(c,REDUCED?0:T);labels(c);const n=(a*180/Math.PI).toFixed(1);if(n!==needle){needle=n;$('#needle').setAttribute('transform','rotate('+n+')')}}
+ study(c,REDUCED?0:T);if(S.d3&&S.sel){const s=SPOTS.find(q=>q.id===S.sel);if(s&&s.id!=='gm'){const p=P(s.x,s.y,hAt(s.x,s.y)+.12),phase=REDUCED?.35:(T%1.8)/1.8;c.save();c.strokeStyle=cvd?'rgba(213,94,0,'+(1-phase)*.85+')':'rgba(255,231,153,'+(1-phase)*.95+')';c.shadowColor=cvd?'#D55E00':'#FFD15C';c.shadowBlur=12;c.lineWidth=3;c.beginPath();c.arc(p[0],p[1],8+phase*22,0,Math.PI*2);c.stroke();c.restore()}}labels(c);const n=(a*180/Math.PI).toFixed(1);if(n!==needle){needle=n;$('#needle').setAttribute('transform','rotate('+n+')')}}
 /* ---------- 진행 저장과 완료 알림 ---------- */
 const KEY='yeosu_v4_lab_3dmap',PG={seen:[],dir:0,dist:0,blank:0};let sent=false;
 function save(){try{localStorage.setItem(KEY,JSON.stringify({v:1,...PG,q:S.q,qd:S.qd,put:Object.keys(S.put),pins:S.pins.map(p=>({x:+p.x.toFixed(3),y:+p.y.toFixed(3),k:p.k||null,name:p.name||''}))}))}catch{}
@@ -1145,7 +1188,7 @@ function crop(cn,x,y,sp){const w=cn.clientWidth||300,h=cn.clientHeight||150,D=2;
 function card(s){cur=s;const im=$('#pim'),mp=$('#pmap'),map=!!s&&!s.ph;$('#pt').textContent=s?t(s.id):t(S.d3?'solid':'flat');$('#pd').textContent=s?t('i'+s.id):t(S.d3?'m3':'m2')+(S.d3?'':' '+t('start'));im.hidden=map;mp.hidden=!map;$('#pbig').hidden=map;$('#pph').disabled=map;if(map){if(ready)crop(mp,s.x,s.y,s.id==='ysb'?26:s.id==='yc'?20:s.id==='htb'?16:s.id==='gm'?22:52)}else real(im,s?s.ph:S.d3?'dolsan-bridge':'aerial',s?t(s.id):t('port'));
  $$('#pick .btn').forEach(b=>b.setAttribute('aria-pressed',!!s&&b.dataset.k===s.id))}
 $('#pph').onclick=()=>{const s=cur||SPOTS.find(q=>q.id===(S.d3?'dsb':'port'));if(s.ph)viewer(()=>({title:t(s.id),text:t('i'+s.id),items:[{real:s.ph,cap:t(s.id)}]}))};
-function picks(){const B=$('#pick');B.textContent='';for(const s of SPOTS){if(s.id==='htb'||s.id==='gbb')continue;const b=document.createElement('button');b.className='btn';b.dataset.k=s.id;b.textContent=t(s.id);b.setAttribute('aria-pressed',S.sel===s.id);b.onclick=()=>{if(S.sel===s.id)return choose(null);choose(s);if(!S.d3&&s.id!=='gm'){const z=clamp((s.id==='ds'||s.id==='go'?6:s.id==='ysb'||s.id==='yc'||s.id==='hi'?9:17)/base(),1.15,ZMAX);S.an=null;S.zt=z;S.tc=[s.x,s.y]}else if(!S.d3){S.an=null;S.zt=1.3;S.tc=[GB.x+14,GB.y-12]}};B.append(b)}}
+function picks(){const B=$('#pick');B.textContent='';for(const s of SPOTS){if(s.id==='htb'||s.id==='gbb')continue;const b=document.createElement('button');b.className='btn';b.dataset.k=s.id;b.textContent=t(s.id);b.setAttribute('aria-pressed',S.sel===s.id);b.onclick=()=>{if(S.sel===s.id&&!S.d3)return choose(null);choose(s);if(!S.d3&&s.id!=='gm'){const z=clamp((s.id==='ds'||s.id==='go'?6:s.id==='ysb'||s.id==='yc'||s.id==='hi'?9:17)/base(),1.15,ZMAX);S.an=null;S.zt=z;S.tc=[s.x,s.y]}else if(!S.d3){S.an=null;S.zt=1.3;S.tc=[GB.x+14,GB.y-12]}};B.append(b)}}
 /* ---------- 2. 방위와 거리 ---------- */
 function answer(s){const z=QZ[S.q];if(!z||S.qok)return;const a=PL[z.from];if(s.id===z.from)return say(2,'qSelf');const d=dirOf(a,[s.x,s.y]),v=()=>({a:t(z.from),b:t(s.id),d:t('d'+d)});
  if(d!==z.d)return say(2,()=>t('qNo',v()));if(!z.ok(s))return say(2,()=>t('qKind',{k:t(z.k)}));S.qok=s;S.qd[S.q]=1;PG.dir=1;save();say(2,()=>t('qOk',v()));quiz(S.q);if(S.q===2)petals($('#stage'))}
@@ -1185,8 +1228,9 @@ const DEF3=()=>({x:4,y:C.w<C.h*1.25?13:9,dist:C.w<C.h*1.25?150:112,pit:.64,yaw:0
 function home(){S.vx=S.vy=0;S.an=null;if(S.d3){V3.yaw=((V3.yaw+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;V3.to=DEF3();return}if(mode===3){S.zt=clamp(Math.min(C.w/23,C.h/13)/base(),1,ZMAX);S.tc=[(PL.hall[0]+PL.od[0])/2,PL.jn[1]]}else{S.zt=1;S.tc=[5.5,12.2]}dirty=true}
 $('#zre').onclick=()=>{S.sel=null;closeNamer();if(mode===1)card(null);home()};
 cv.addEventListener('keydown',e=>{const k=e.key,d=34/view.s;S.tc=null;if(S.d3&&k.startsWith('Arrow')){V3.to=null;if(k==='ArrowLeft')V3.yaw-=.12;else if(k==='ArrowRight')V3.yaw+=.12;else V3.pit=clamp(V3.pit+(k==='ArrowUp'?.08:-.08),.2,1.5)}else if(k==='ArrowLeft')S.cx-=d;else if(k==='ArrowRight')S.cx+=d;else if(k==='ArrowUp')S.cy-=d;else if(k==='ArrowDown')S.cy+=d;else if(k==='+'||k==='=')zoom(1.3);else if(k==='-')zoom(1/1.3);else if(k==='Enter')tap([C.w/2,C.h/2]);else return;e.preventDefault();dirty=true});
-function setView(d){S.d3=d;$('#b2').setAttribute('aria-pressed',!d);$('#b3').setAttribute('aria-pressed',d);$('#stage').classList.toggle('d3',d);$('#gl').hidden=!d||g3bad;$('#exb').hidden=!d;$('.ovl').hidden=d&&g3bad;OSM.dv=-1;$('#rl').hidden=$('#rr').hidden=!d;drag=null;pts.clear();for(const k in prev)delete prev[k];if(d){Object.assign(V3,DEF3(),{e:0,pit:1.35,dist:DEF3().dist*1.12});V3.to=DEF3()}else dirty=true;legend();showLeg();if(mode===1)card(cur&&d&&cur.id==='gm'?(S.sel=null):cur)}
-$('#b2').onclick=()=>{if(S.d3)setView(false)};$('#b3').onclick=()=>{if(!S.d3)setView(true)};
+function setView(d){S.d3=d;$('#b2').setAttribute('aria-pressed',!d);$('#b3').setAttribute('aria-pressed',d);$('#stage').classList.toggle('d3',d);$('#gl').hidden=!d||g3bad;$('#exb').hidden=!d;$('#presets').hidden=!d;$('.ovl').hidden=d&&g3bad;OSM.dv=-1;$('#rl').hidden=$('#rr').hidden=!d;drag=null;pts.clear();for(const k in prev)delete prev[k];if(d){Object.assign(V3,DEF3(),{e:0,pit:1.35,dist:DEF3().dist*1.12});V3.to=DEF3()}else dirty=true;legend();showLeg();if(mode===1)card(cur&&d&&cur.id==='gm'?(S.sel=null):cur)}
+$$('#presets [data-preset]').forEach(b=>b.onclick=()=>{const k=b.dataset.preset,base=DEF3();V3.yaw=((V3.yaw+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;V3.to=k==='sky'?{...base,pit:1.48,yaw:0}:k==='angle'?base:{x:PL.jn[0],y:PL.jn[1],dist:30,pit:.55,yaw:0}});
+ $('#b2').onclick=()=>{if(S.d3)setView(false)};$('#b3').onclick=()=>{if(!S.d3)setView(true)};
 function exT(){const n=S.ex;$('#exv').textContent=n===1?t('ex1'):t('exv',{n:n.toFixed(1).replace('.0','')})}
 $('#mr').oninput=e=>{const v=+e.target.value;setRange(e.target,v);S.ex=v/100;exT();if(V3.pit>.36)V3.to={...(V3.to||{}),pit:.34}};
 function showLeg(){$('#legend').hidden=mode>1||!S.lay.key;const b=$('#layers [data-l=key]');b.setAttribute('aria-pressed',!!S.lay.key);b.setAttribute('aria-expanded',!!S.lay.key)}
@@ -1732,16 +1776,17 @@ input[type=range]::-moz-range-thumb{width:19px;height:19px;border-radius:50%;bac
 .head h1{flex:1}.head .tabs{flex:none}.head .tabs .btn{min-height:34px;padding:4px 12px;flex:none;white-space:nowrap}
 .v3{flex:1;min-height:0;display:flex;flex-direction:column;gap:5px}.v3 .stage{flex:1;width:100%;height:auto;margin:0;background:linear-gradient(#A9DDF0,#E8F6F6 60%,#F4F6EA)}#st3{cursor:grab}#st3:active{cursor:grabbing}#st3::before{content:"";position:absolute;inset:0;background:linear-gradient(#EFD9B0,#FAF0DA 60%,#F7EEDC);opacity:var(--old,1)}
 #c3{touch-action:none}#c3:focus-visible{outline-offset:-4px}.ov{position:absolute;z-index:2}#sum{left:8px;top:8px;max-width:calc(100% - 16px);margin:0;background:rgba(255,255,255,.95);border-radius:9px;padding:6px 13px;font-weight:700;font-size:15px;line-height:1.4;color:var(--sea-deep);pointer-events:none}
+#eraBadge{left:8px;top:50px;max-width:calc(100% - 16px);padding:4px 11px;border-radius:7px;background:var(--sea-deep);color:#fff;font-size:13px;font-weight:800;line-height:1.35;pointer-events:none;box-shadow:0 2px 7px rgba(20,50,60,.16)}
 #vs{left:8px;bottom:8px;gap:4px}#vs .btn{min-height:32px;font-size:12.5px;padding:3px 10px;flex:none;border-color:rgba(15,123,138,.45)}.zm{right:8px;top:50px;display:grid;gap:5px}.zm .btn{width:36px;min-height:36px;padding:0}.rds{right:8px;bottom:8px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}#rd2,#cm{min-height:36px;font-size:13.5px;padding:4px 12px;box-shadow:0 2px 8px rgba(20,50,60,.25)}#rd{min-height:42px;font-size:15px;padding:6px 15px;box-shadow:0 3px 10px rgba(20,50,60,.35)}
 .tag{touch-action:none;position:absolute;left:0;top:0;border:1.2px solid rgba(11,79,90,.35);border-radius:7px;background:rgba(255,255,255,.93);padding:1px 8px;font-size:12.5px;font-weight:700;line-height:1.55;white-space:nowrap;transition:opacity .2s}.tag:hover{background:var(--sun-soft)}.tag.off{opacity:0;pointer-events:none;visibility:hidden}
 .tl{flex:none;display:grid;gap:1px}.tl input{width:calc(75% + 24px);margin:0 auto;height:26px}.er{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.er .btn{min-height:34px;font-size:14.5px;padding:3px 6px}.er .stamp{width:20px;height:20px}.er .stamp .ico{width:13px;height:13px}
-@media (min-width:1150px) and (min-height:640px){.head .tabs .btn{min-height:40px;padding:5px 20px}#sum{font-size:19px;padding:9px 18px}#vs .btn{font-size:15.5px;min-height:40px;padding:4px 15px}#rd{font-size:18px;min-height:52px;padding:8px 22px}.tag{font-size:15px}.er .btn{font-size:17px;min-height:42px}.zm{top:64px}.zm .btn{width:44px}.v3 .src{text-align:left}}
-@media (max-width:480px){.head>.ico,.head h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.head .tabs{flex:1}.head .tabs .btn{min-height:32px;flex:1}#sum{font-size:13px;padding:4px 9px;left:5px;top:5px;max-width:calc(100% - 10px)}#vs{left:5px;bottom:5px;flex-direction:column;gap:3px}#vs .btn{font-size:12px;min-height:29px;padding:2px 8px}#rd{right:5px;bottom:5px;font-size:13.5px;min-height:38px;padding:4px 11px}.zm{right:5px;top:auto;bottom:50px;gap:3px}.zm .btn{width:34px;min-height:32px}.tag{font-size:12px;padding:0 6px}.tl input{height:23px}.er{gap:4px}.er .btn{font-size:13px;padding:2px 3px;min-height:32px}.v3{gap:3px}}
+@media (min-width:1150px) and (min-height:640px){.head .tabs .btn{min-height:40px;padding:5px 20px}#sum{font-size:19px;padding:9px 18px}#eraBadge{top:65px;font-size:15px}#vs .btn{font-size:15.5px;min-height:40px;padding:4px 15px}#rd{font-size:18px;min-height:52px;padding:8px 22px}.tag{font-size:15px}.er .btn{font-size:17px;min-height:42px}.zm{top:64px}.zm .btn{width:44px}.v3 .src{text-align:left}}
+@media (max-width:480px){.head>.ico,.head h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.head .tabs{flex:1}.head .tabs .btn{min-height:32px;flex:1}#sum{font-size:13px;padding:4px 9px;left:5px;top:5px;max-width:calc(100% - 10px)}#eraBadge{left:5px;top:46px;font-size:11.5px;padding:3px 8px;max-width:calc(100% - 10px)}#vs{left:5px;bottom:5px;flex-direction:column;gap:3px}#vs .btn{font-size:12px;min-height:29px;padding:2px 8px}#rd{right:5px;bottom:5px;font-size:13.5px;min-height:38px;padding:4px 11px}.zm{right:5px;top:auto;bottom:50px;gap:3px}.zm .btn{width:34px;min-height:32px}.tag{font-size:12px;padding:0 6px}.tl input{height:23px}.er{gap:4px}.er .btn{font-size:13px;padding:2px 3px;min-height:32px}.v3{gap:3px}}
 @media (min-width:1150px) and (min-height:640px){#rd2,#cm{min-height:44px;font-size:16px;padding:6px 17px}}
 @media (max-width:480px){.rds{right:5px;bottom:5px;gap:4px}.zm{bottom:90px}#rd2,#cm{min-height:32px;font-size:12.5px;padding:3px 9px}}
 </style></head><body>
 <div class="app"><header class="head" data-i="clock"><h1 data-i18n="title"></h1><div class="tabs" role="tablist"><button class="btn" id="t1" role="tab" aria-controls="v1" data-i="mountain"><span data-i18n="tabA"></span></button><button class="btn" id="t2" role="tab" aria-controls="v2" data-i="photo"><span data-i18n="tabB"></span></button></div></header>
-<section class="v3" id="v1" role="tabpanel" aria-labelledby="t1"><div class="stage" id="st3"><canvas id="c3" tabindex="0" role="application" data-aria="aria3"></canvas><div id="tg"></div><p class="ov" id="sum" aria-live="polite"></p>
+<section class="v3" id="v1" role="tabpanel" aria-labelledby="t1"><div class="stage" id="st3"><canvas id="c3" tabindex="0" role="application" data-aria="aria3"></canvas><div id="tg"></div><p class="ov" id="sum" aria-live="polite"></p><div class="ov" id="eraBadge" aria-live="polite"></div>
 <div class="ov seg" id="vs"><button class="btn" data-v="all" data-i18n="v_all"></button><button class="btn" data-v="dsb" data-i18n="v_dsb"></button><button class="btn" data-v="expo" data-i18n="v_expo"></button></div><div class="ov zm"><button class="btn" id="z1" data-i="plus" data-aria="zi"></button><button class="btn" id="z2" data-i="minus" data-aria="zo"></button></div><div class="ov rds"><button class="btn" id="cm" hidden></button><button class="btn" id="rd2" hidden></button><button class="btn act" id="rd"></button></div></div>
 <div class="tl"><input type="range" id="tr" min="0" max="300" value="0" data-aria="timeA"><div class="er" id="er"><button class="btn"></button><button class="btn"></button><button class="btn"></button><button class="btn"></button></div></div><p class="src"><span data-i18n="note3"></span> <span data-i18n="osm"></span></p></section>
 <main class="main" id="v2" role="tabpanel" aria-labelledby="t2" hidden><div class="left"><div class="seg"><button class="btn" id="mr" data-i="photo"><span data-i18n="mR"></span></button><button class="btn" id="md" data-i="map"><span data-i18n="mD"></span></button></div>
@@ -1752,7 +1797,7 @@ function geoAgain(){const s=document.createElement('script');s.src='assets/yeosu
 (function(){let g=null;try{g=window.parent!==window&&window.parent.YEOSU_GEO_V4}catch{}if(g)window.YEOSU_GEO_V4=g;else document.write('<scr'+'ipt src="yeosu-geo-v4.js" onerror="geoAgain()"><'+'/script>')})()<\/script>
 <script>
 const I18N={
-ko:{cam1:'앞자리에서 보기',cam0:'뒤에서 보기',title:'여수 변화 탐구실',tabA:'3D 여수 타임머신',tabB:'실제 사진 비교',aria3:'여수를 실제 해안선대로 만든 입체 모형. 화살표 키로 돌려 볼 수 있어요.',e0:'1970년대',e1:'1984년',e2:'2012년',e3:'오늘날',timeA:'시대 고르기',v_all:'전체 보기',v_dsb:'돌산대교',v_expo:'엑스포장',zi:'가까이 보기',zo:'멀리 보기',stop:'그만 타기',
+ko:{badge0:'1970년대: 나룻배',badge1:'1984년: 돌산대교 개통',badge2:'2012년: 거북선대교와 엑스포',badge3:'오늘날: 해상케이블카',cam1:'앞자리에서 보기',cam0:'뒤에서 보기',title:'여수 변화 탐구실',tabA:'3D 여수 타임머신',tabB:'실제 사진 비교',aria3:'여수를 실제 해안선대로 만든 입체 모형. 화살표 키로 돌려 볼 수 있어요.',e0:'1970년대',e1:'1984년',e2:'2012년',e3:'오늘날',timeA:'시대 고르기',v_all:'전체 보기',v_dsb:'돌산대교',v_expo:'엑스포장',zi:'가까이 보기',zo:'멀리 보기',stop:'그만 타기',
  note3:'※ 과거 3D 모습은 당시 기록과 지형을 바탕으로 재현한 모형이에요.',osm:'해안선: © OpenStreetMap, 산 높이: SRTM(NASA)',
  sum0:'다리가 없던 때라 나룻배를 타고 돌산도에 갔어요.',sum1:'돌산대교가 놓여 자동차로 바다를 건너게 됐어요.',sum2:'세계박람회가 열리고 거북선대교도 놓였어요. 바닷가 땅도 넓어졌어요.',sum3:'해상케이블카와 유람선을 타러 많은 사람이 찾아와요.',
  rd0:'나룻배 타 보기',rd1:'돌산대교 건너기',rd2:'거북선대교 건너기',rd3:'해상케이블카 타기',on0:'나룻배는 천천히 가요. 물결에 따라 배가 흔들려요.',on1:'돌산대교 위를 달려요. 아래로 옛 뱃길이 보여요.',on2:'거북선대교를 건너요. 돌산도로 가는 길이 두 개가 됐어요.',on3:'바다 위를 날아가요. 아래로 거북선대교가 보여요.',
@@ -1764,7 +1809,7 @@ ko:{cam1:'앞자리에서 보기',cam0:'뒤에서 보기',title:'여수 변화 �
  pP:'옛날 (재현 그림)',p1:'오늘날 돌산대교',p2:'해상케이블카 타는 곳',p3:'오늘날 거북선대교',
  tip:'그림 위 물음표를 누르면 표가 채워져요. 물음표가 안 보이면 손잡이를 밀어 보세요.',tipD:'세 곳을 모두 찾았어요! 이제 마무리 문제로 까닭을 정리해 보세요.',lock:'먼저 달라진 점 3곳을 찾아 비교표를 채워 보세요. 지금 {n}곳을 찾았어요.',
  q:'다리가 생긴 뒤 생활이 어떻게 달라졌을까요?',a1:'배가 모두 사라져서 바다에 나갈 수 없게 됐어요.',a2:'섬과 육지를 더 빠르고 편하게 오가게 됐어요.',a3:'바다가 땅으로 바뀌어 섬이 없어졌어요.',r1:'비교표를 다시 보세요. 지금도 어선과 유람선이 바다를 다녀요.',r2:'맞아요! 다리가 섬과 육지를 이어 주어 학교, 병원, 시장에 가기가 더 쉬워졌어요. 교통이 바뀌면 생활도 달라져요.',r3:'다리는 바다 위에 놓여요. 돌산도는 지금도 바다로 둘러싸인 섬이에요.'},
-'ko-easy':{cam1:'앞자리에서 보기',cam0:'뒤에서 보기',title:'옛날과 지금 여수',tabA:'3D 시간 여행',tabB:'진짜 사진 비교',aria3:'여수를 작게 만든 입체 모형. 화살표 키로 돌려요.',e0:'1970년대',e1:'1984년',e2:'2012년',e3:'지금',timeA:'시간 고르기',v_all:'모두 보기',v_dsb:'돌산대교',v_expo:'엑스포장',zi:'크게',zo:'작게',stop:'그만 타기',
+'ko-easy':{badge0:'1970년대: 작은 배',badge1:'1984년: 돌산대교 개통',badge2:'2012년: 거북선대교와 엑스포',badge3:'지금: 바다 위 케이블카',cam1:'앞자리에서 보기',cam0:'뒤에서 보기',title:'옛날과 지금 여수',tabA:'3D 시간 여행',tabB:'진짜 사진 비교',aria3:'여수를 작게 만든 입체 모형. 화살표 키로 돌려요.',e0:'1970년대',e1:'1984년',e2:'2012년',e3:'지금',timeA:'시간 고르기',v_all:'모두 보기',v_dsb:'돌산대교',v_expo:'엑스포장',zi:'크게',zo:'작게',stop:'그만 타기',
  note3:'※ 옛날 3D 모습은 기록과 땅 모양을 보고 다시 만든 모형이에요.',osm:'바닷가 선: © OpenStreetMap, 산 높이: SRTM(NASA)',
  sum0:'다리가 없었어요. 작은 배를 타고 섬에 갔어요.',sum1:'돌산대교가 생겼어요. 차로 바다를 건너요.',sum2:'큰 행사가 열렸어요. 다리가 하나 더 생기고, 바닷가 땅도 넓어졌어요.',sum3:'케이블카와 큰 배를 타러 사람들이 와요.',
  rd0:'작은 배 타기',rd1:'돌산대교 건너기',rd2:'거북선대교 건너기',rd3:'해상케이블카 타기',on0:'작은 배는 천천히 가요. 배가 흔들려요.',on1:'다리 위를 달려요. 빨라요!',on2:'새 다리를 건너요. 길이 두 개가 됐어요.',on3:'바다 위로 가요. 아래에 다리가 보여요.',
@@ -1776,7 +1821,7 @@ ko:{cam1:'앞자리에서 보기',cam0:'뒤에서 보기',title:'여수 변화 �
  pP:'옛날 (다시 그린 그림)',p1:'지금 돌산대교',p2:'케이블카 타는 곳',p3:'지금 거북선대교',
  tip:'그림 위의 물음표를 누르세요. 안 보이면 동그라미를 밀어 보세요.',tipD:'모두 찾았어요! 이제 마지막 문제를 풀어요.',lock:'먼저 달라진 곳 3개를 찾으세요. 지금 {n}개를 찾았어요.',
  q:'다리가 생기고 무엇이 달라졌을까요?',a1:'배가 모두 없어졌어요.',a2:'섬에 더 빨리, 쉽게 가요.',a3:'바다가 땅이 되었어요.',r1:'지금도 바다에 배가 있어요. 표를 다시 보세요.',r2:'맞아요! 다리가 있어서 학교, 병원, 시장에 가기 쉬워졌어요.',r3:'다리는 바다 위에 있어요. 바다는 그대로 있어요.'},
-en:{cam1:'Front seat view',cam0:'View from behind',title:'Yeosu Then and Now',tabA:'3D Time Machine',tabB:'Real Photos',aria3:'A 3D model of Yeosu built from its real coastline. Use arrow keys to turn it.',e0:'1970s',e1:'1984',e2:'2012',e3:'Today',timeA:'Choose a time',v_all:'Whole view',v_dsb:'Dolsan Bridge',v_expo:'Expo site',zi:'Zoom in',zo:'Zoom out',stop:'Stop ride',
+en:{badge0:'1970s: ferry boats',badge1:'1984: Dolsan Bridge opens',badge2:'2012: Geobukseon Bridge and Expo',badge3:'Today: marine cable car',cam1:'Front seat view',cam0:'View from behind',title:'Yeosu Then and Now',tabA:'3D Time Machine',tabB:'Real Photos',aria3:'A 3D model of Yeosu built from its real coastline. Use arrow keys to turn it.',e0:'1970s',e1:'1984',e2:'2012',e3:'Today',timeA:'Choose a time',v_all:'Whole view',v_dsb:'Dolsan Bridge',v_expo:'Expo site',zi:'Zoom in',zo:'Zoom out',stop:'Stop ride',
  note3:'※ The past 3D scenes are models recreated from records and the land.',osm:'Coastline: © OpenStreetMap, heights: SRTM (NASA)',
  sum0:'There was no bridge. People took a small boat to Dolsando.',sum1:'Dolsan Bridge opened. Cars could cross the sea.',sum2:'The World Expo and Geobukseon Bridge opened. The waterfront grew wider, too.',sum3:'Many visitors come to ride the cable car and cruise boat.',
  rd0:'Ride the small boat',rd1:'Cross Dolsan Bridge',rd2:'Cross the new bridge',rd3:'Ride the cable car',on0:'The small boat is slow and rocks on the waves.',on1:'Driving over Dolsan Bridge. The old boat route is below.',on2:'Crossing the new bridge. Now there are two roads.',on3:'Flying over the sea. Look for the bridge below.',
@@ -1788,6 +1833,20 @@ en:{cam1:'Front seat view',cam0:'View from behind',title:'Yeosu Then and Now',ta
  pP:'Past (recreated drawing)',p1:'Dolsan Bridge today',p2:'Cable car station',p3:'Geobukseon Bridge today',
  tip:'Tap the question marks to fill in the table. Slide the handle if you cannot see them.',tipD:'You found all three! Now answer the final question.',lock:'First find the 3 changes to fill in the table. You have found {n} so far.',
  q:'How did life change after the bridge was built?',a1:'All boats disappeared, so no one can go to sea.',a2:'People travel to and from the island faster and more easily.',a3:'The sea turned into land and the island was gone.',r1:'Look at the table again. Fishing boats and cruise boats still sail today.',r2:'Right! The bridge made it easier to reach schools, hospitals and markets. When transport changes, life changes too.',r3:'The bridge stands over the sea. Dolsando is still an island.'}};
+
+/* 새 배지는 부모 교과서의 모든 언어 설정을 따라가요. 기존 UI는 영어를 대체 표시해요. */
+const BADGES={
+ zh:['1970年代：渡船','1984年：突山大桥通车','2012年：龟船大桥与世博会','如今：海上缆车'],
+ vi:['Thập niên 1970: đò ngang','1984: cầu Dolsan thông xe','2012: cầu Geobukseon và Expo','Ngày nay: cáp treo biển'],
+ ja:['1970年代：渡し船','1984年：突山大橋開通','2012年：亀船大橋と万博','現在：海上ケーブルカー'],
+ ru:['1970-е: переправа на лодке','1984: открытие моста Тольсан','2012: мост Кобуксон и ЭКСПО','Сегодня: морская канатная дорога'],
+ th:['ทศวรรษ 1970: เรือข้ามฟาก','1984: เปิดสะพานทลซัน','2012: สะพานคอบุกซอนและงานเอ็กซ์โป','ปัจจุบัน: กระเช้าข้ามทะเล'],
+ tl:['Dekada 1970: bangkang pantawid','1984: pagbubukas ng Dolsan Bridge','2012: Geobukseon Bridge at Expo','Ngayon: cable car sa dagat'],
+ km:['ទសវត្សរ៍ ១៩៧០៖ ទូកចម្លង','១៩៨៤៖ បើកស្ពាន Dolsan','២០១២៖ ស្ពាន Geobukseon និងពិព័រណ៍','បច្ចុប្បន្ន៖ ខ្សែកាបលើសមុទ្រ'],
+ mn:['1970-аад он: завин гарам','1984: Дольсан гүүр нээгдэв','2012: Гобүгсон гүүр ба ЭКСПО','Өнөөдөр: далайн дээгүүрх дүүжин тэрэг'],
+ uz:['1970-yillar: qayiqda kechish','1984: Dolsan ko‘prigi ochildi','2012: Geobukseon ko‘prigi va EXPO','Bugun: dengiz ustidagi kanat yo‘li']
+};
+for(const [code,labels] of Object.entries(BADGES)) I18N[code]={...I18N.en,...Object.fromEntries(labels.map((v,i)=>['badge'+i,v]))};
 /* ---------- 공통: 아이콘, 언어, 색약 모드, 캔버스 ---------- */
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,k)=>a+(b-a)*k,smooth=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
@@ -1992,7 +2051,7 @@ function make3D(cv){
   const ty=kind==='A'?2:1.95;for(const f of[.2,.8]){const s=l*f,W=w*.5+.05;if(kind==='A'){for(const o of[-1,1])g.push(beam(P(s,o*(W+.1),-.4),P(s,o*(W+.02),h),.085,col),beam(P(s,o*(W+.02),h),P(s,o*.04,ty),.085,col));g.push(beam(P(s,-W,h-.1),P(s,W,h-.1),.075,col),beam(P(s,0,ty-.35),P(s,0,ty+.16),.09,col))}else{for(const o of[-1,1])g.push(beam(P(s,o*(W+.05),-.4),P(s,o*W,ty),.085,col));g.push(beam(P(s,-W,ty-.1),P(s,W,ty-.1),.07,col),beam(P(s,-W,h-.1),P(s,W,h-.1),.075,col))}g.push([box(.4,.3,w+.35),'#CFC8BA',...P(s,0,-.05),0,-Math.atan2(uz,ux),0]);
    for(const sg of[-1,1])for(let i=1;i<=7;i++){const e=s+sg*i*l*.041;for(const o of[-1,1])q.push([i,[...P(s,kind==='A'?0:o*W,ty+.05-i*.035),...P(e,o*w*.47,h+.03)]])}}q.sort((a,b)=>a[0]-b[0]);dk.sort((a,b)=>a[0]-b[0]);
   /* 탑이 먼저 서고, 탑에서 양쪽으로 길이 뻗고, 마지막에 줄을 걸어요 */
-   const dg=pack(dk.flatMap(d=>d[1])),dn=dg.attributes.position.count/dk.length,deck=mesh(dg),lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(q.flatMap(v=>v[1]),3));const ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:col2}));grow(e0,[[g,0,.4]],k=>{const a=smooth(.32,.8,k),b=smooth(.74,1,k);deck.visible=a>.01;dg.setDrawRange(0,Math.round(a*dk.length)*dn);ln.visible=b>.01;lg.setDrawRange(0,Math.round(b*q.length)*2)}).add(deck,ln)}
+   const deck=new THREE.Group(),pieces=dk.map(d=>{const m=mesh(pack(d[1]));deck.add(m);return m}),lg=new THREE.BufferGeometry(),ends=q.flatMap(v=>v[1]),lp=new Float32Array(ends);lg.setAttribute('position',new THREE.BufferAttribute(lp,3));const ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:col2}));grow(e0,[[g,0,.4]],k=>{const a=smooth(.3,.83,k),b=smooth(.62,1,k);pieces.forEach((m,i)=>{const f=smooth(0,1,clamp(a*pieces.length-i,0,1));m.visible=f>.001;m.scale.y=Math.max(.001,f)});ln.visible=b>.001;for(let i=0;i<q.length;i++){const f=smooth(0,1,clamp(b*q.length-i,0,1)),j=i*6;for(let n=0;n<3;n++)lp[j+3+n]=lerp(ends[j+n],ends[j+3+n],f)}lg.attributes.position.needsUpdate=true}).add(deck,ln)}
  stay(DSB,0,'#D6493E','#B03A31','A');stay(GBB,1,'#F2F4F5','#8FA5AF','H');
  /* 박람회장: 빅오, 전시관, 스카이타워, 해양공원 */
  {const g=[],[bx,bz]=L(127.7493,34.7481);g.push([new THREE.TorusGeometry(.62,.085,12,48),'#F7F9FA',bx,.72,bz,0,.75,0],[cyl(.34,.42,.18,24),'#DDE6E8',bx,.02,bz]);for(let i=0;i<10;i++){const a=i/10*6.283;g.push([box(.05,.05,.12),'#4FB3C4',bx+Math.cos(a)*.62*Math.cos(.75),.72+Math.sin(a)*.62,bz-Math.cos(a)*.62*Math.sin(.75),0,.75,0])}
@@ -2001,7 +2060,7 @@ function make3D(cv){
   const[px,pz]=L(127.7378,34.7383);g.push([box(1,.06,.3),'#9CC97E',px,.19,pz,0,.05,0]);for(let i=0;i<4;i++)g.push([new THREE.ConeGeometry(.1,.16,4),'#FFFFFF',px-.36+i*.24,.34,pz,0,.78,0]);grow(1,[[g.slice(12,14),.2],[g.slice(14,16),.3],[g.slice(16,18),.4],[g.slice(0,12),.5],[g.slice(18,21),.56],[g.slice(21),.58]])}
  /* 케이블카 기둥, 정류장, 줄 */
  {const g=[],q=CAB.q;for(const i of[2,3]){const[x,y,z]=q[i],b=H(x,z)-.2;for(const a of[-1,1])for(const c of[-1,1])g.push(beam([x+a*.2,b,z+c*.2],[x+a*.06,y+.12,z+c*.06],.05,'#F4F6F6'));for(let k=1;k<5;k++){const f=k/5,s=lerp(.2,.06,f)*2,yy=lerp(b,y,f);g.push([box(s,.03,s),'#E05A4F',x,yy,z])}g.push([box(.5,.07,.14),'#E05A4F',x,y+.12,z,0,.78,0])}
-  for(const i of[0,4]){const[x,y,z]=q[i],b=H(x,z);g.push([box(.95,y-b+.05,.6),'#EFEDE6',x,(b+y)/2-.05,z,0,.75,0],[box(1.05,.08,.7),'#0F7B8A',x,y+.27,z,0,.75,0],[box(.85,.2,.5),'#9AD3DC',x,y+.12,z,0,.75,0])}const P=[],p=CAB.tr.p;for(let i=0;i<p.length-1;i++)for(const o of[-.16,.16])for(const a of[p[i],p[i+1]]){const d=p[i+1],n=Math.hypot(d[0]-p[i][0],d[2]-p[i][2])||1;P.push(a[0]-(d[2]-p[i][2])/n*o,a[1]+.02,a[2]+(d[0]-p[i][0])/n*o)}const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(P,3));const ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:'#4B5B62'})),n=P.length/3;grow(2,[[g.slice(0,9),0,.45],[g.slice(9,18),.12,.45],[g.slice(18,21),.3,.3],[g.slice(21),.36,.3]],k=>{const f=smooth(.6,1,k);ln.visible=f>.01;lg.setDrawRange(0,Math.round(f*n/4)*4)}).add(ln)}
+  for(const i of[0,4]){const[x,y,z]=q[i],b=H(x,z);g.push([box(.95,y-b+.05,.6),'#EFEDE6',x,(b+y)/2-.05,z,0,.75,0],[box(1.05,.08,.7),'#0F7B8A',x,y+.27,z,0,.75,0],[box(.85,.2,.5),'#9AD3DC',x,y+.12,z,0,.75,0])}const P=[],p=CAB.tr.p;for(let i=0;i<p.length-1;i++)for(const o of[-.16,.16])for(const a of[p[i],p[i+1]]){const d=p[i+1],n=Math.hypot(d[0]-p[i][0],d[2]-p[i][2])||1;P.push(a[0]-(d[2]-p[i][2])/n*o,a[1]+.02,a[2]+(d[0]-p[i][0])/n*o)}const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(P,3));const ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:'#4B5B62'})),n=P.length/3;grow(2,[[g.slice(0,9),0,.45],[g.slice(9,18),.12,.45],[g.slice(18,21),.3,.3],[g.slice(21),.36,.3]],k=>{const f=smooth(.6,1,k);ln.visible=f>.001;const a=lg.attributes.position.array;for(let i=0;i<n/2;i++){const v=clamp(f*(n/2)-i,0,1),j=i*6;for(let h=0;h<3;h++)a[j+3+h]=lerp(P[j+h],P[j+3+h],v)}lg.attributes.position.needsUpdate=true}).add(ln)}
   /* 공사 장면: 바다 위 크레인 배와 반짝이는 먼지 */
   const WK=[[[DSB.A[0]+DSB.ux*DSB.l*.5,DSB.A[1]+DSB.l*.5*DSB.uz+1.1,2.4],[9.6,-13.6,1.6]],[[GBB.A[0]+GBB.ux*GBB.l*.5+1.2,GBB.A[1]+GBB.l*.5*GBB.uz,3],[5.4,-11.6,3]],[[(CAB.q[2][0]+CAB.q[3][0])/2-1.3,(CAB.q[2][2]+CAB.q[3][2])/2,3.4]]],crG=pack([[box(1.1,.16,.6),'#D9A441',0,.05,0],[box(.3,.26,.3),'#F4F6F6',-.3,.25,0],beam([.1,.1,0],[.1,1.7,0],.09,'#E05A4F'),beam([.1,1.2,0],[1.15,2.1,0],.06,'#E05A4F'),beam([.1,1.7,0],[1.15,2.1,0],.025,'#4B5B62'),beam([1.15,2.1,0],[1.15,.9,0],.02,'#4B5B62'),[box(.22,.12,.16),'#69747B',1.15,.86,0]]),CR=[0,1].map(()=>{const o=mesh(crG);o.visible=false;sc.add(o);return o});
   const DN=150,dp=new Float32Array(DN*3),dg0=new THREE.BufferGeometry();dg0.setAttribute('position',new THREE.BufferAttribute(dp,3));const dc=document.createElement('canvas');dc.width=dc.height=32;{const c=dc.getContext('2d'),g=c.createRadialGradient(16,16,1,16,16,16);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,240,190,.85)');g.addColorStop(1,'rgba(255,220,130,0)');c.fillStyle=g;c.fillRect(0,0,32,32)}const dM=new THREE.PointsMaterial({size:.3,map:new THREE.CanvasTexture(dc),transparent:true,depthWrite:false,opacity:0}),dust=new THREE.Points(dg0,dM);dust.frustumCulled=false;dust.visible=false;dust.renderOrder=4;sc.add(dust);
@@ -2073,7 +2132,7 @@ function view3(k){stopRide();const v=VIEW[k];Object.assign(E3.g,{at:[...v.at],pi
 const vbtn=()=>$$('#vs .btn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===E3.view));
 function goEra(i,keep){stopRide();E3.to=i;setEra(i);E3.msg=null;if(!keep){if(i===0)view3('all');if(i===3)view3('cab');if(i===1)view3('dsb');if(i===2)view3('expo')}say3()}
 function setEra(i){if(i!==E3.era){E3.era=i;E3.msg=null}PG.vis[i]=1;save();eras();say3()}
-function say3(){const r=E3.ride,s=r?t('on'+r.id):E3.msg?t(E3.msg):t('sum'+E3.era);if($('#sum').textContent!==s)$('#sum').textContent=s;const set=(b,i,k)=>{b.innerHTML=ico(i)+'<span></span>';b.lastChild.textContent=t(k)},b=$('#rd'),c=CAN[E3.era];set(b,r?'close':RICO[c[0]],r?'stop':'rd'+c[0]);b.classList.toggle('act',!r);const b2=$('#rd2');b2.hidden=!!r||c.length<2;if(c[1])set(b2,RICO[c[1]],'rd'+c[1]);const m=$('#cm');m.hidden=!r;set(m,'eye',E3.fp?'cam0':'cam1');m.setAttribute('aria-pressed',!!E3.fp)}
+function say3(){$('#eraBadge').textContent=t('badge'+E3.era);const r=E3.ride,s=r?t('on'+r.id):E3.msg?t(E3.msg):t('sum'+E3.era);if($('#sum').textContent!==s)$('#sum').textContent=s;const set=(b,i,k)=>{b.innerHTML=ico(i)+'<span></span>';b.lastChild.textContent=t(k)},b=$('#rd'),c=CAN[E3.era];set(b,r?'close':RICO[c[0]],r?'stop':'rd'+c[0]);b.classList.toggle('act',!r);const b2=$('#rd2');b2.hidden=!!r||c.length<2;if(c[1])set(b2,RICO[c[1]],'rd'+c[1]);const m=$('#cm');m.hidden=!r;set(m,'eye',E3.fp?'cam0':'cam1');m.setAttribute('aria-pressed',!!E3.fp)}
 function eras(){$$('#er .btn').forEach((b,i)=>{b.setAttribute('aria-pressed',i===E3.era);b.classList.toggle('done',!!E3.seen[i]);b.innerHTML=(E3.seen[i]?'<span class="stamp">'+ico('check')+'</span>':'')+'<span></span>';b.lastChild.textContent=t('e'+i)})}
 function stopRide(){if(!E3.ride)return;E3.ride=null;E3.g.dist=Math.max(E3.g.dist,9);say3()}
 function startRide(n){if(E3.ride){stopRide();view3('all');return}const id=CAN[E3.era][n];if(id==null)return;E3.to=E3.era;E3.ride={...RIDE[id],id,t:0,cam:null};PG.ride=1;save();E3.msg=null;E3.view=null;vbtn();say3()}
@@ -2114,6 +2173,7 @@ $('#tr').oninput=e=>{stopRide();E3.drag3=true;E3.to=e.target.value/100;setRange(
 $('#tr').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(d){e.preventDefault();goEra(clamp(E3.era+d,0,3))}});
 $$('#er .btn').forEach((b,i)=>b.onclick=()=>goEra(i));
 new ResizeObserver(size3).observe(st3);
+new ResizeObserver(()=>{$('#eraBadge').style.top=($('#sum').offsetTop+$('#sum').offsetHeight+6)+'px'}).observe($('#sum'));
 hooks.lang.push(()=>{mkTags();eras();say3()});hooks.cvd.push(()=>{});
 /* ==================== 2. 실제 사진 비교 ==================== */
 /* 재현 그림 좌표는 1344 x 756 기준. p는 설명 창에 보여 줄 부분(x, y, 너비), R과 D는 물음표 자리(%) */
@@ -2234,7 +2294,7 @@ input[type=range]::-moz-range-thumb{width:19px;height:19px;border-radius:50%;bac
 .list{display:grid;gap:6px}
 .row{display:flex;align-items:center;gap:9px;width:100%;min-height:42px;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:5px 10px;font-weight:700;font-size:13.5px;line-height:1.3}
 .row:hover{border-color:var(--sea)}.row.sel{border-color:var(--sea);background:var(--sea-soft)}
-.ctl{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.xr{flex:1 1 130px;min-width:0;display:flex;align-items:center;gap:8px}.xr output{min-width:42px;text-align:right;font-weight:800;color:var(--coral-deep)}
+.xr-status{flex:1 1 100%;margin:-4px 0 0;color:var(--sea-deep);font-size:12px;font-weight:700;line-height:1.3}.ctl{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.xr{flex:1 1 130px;min-width:0;display:flex;align-items:center;gap:8px}.xr output{min-width:42px;text-align:right;font-weight:800;color:var(--coral-deep)}
 .ships{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ships .btn{padding:3px 6px;gap:4px}.ships canvas{width:44px;height:28px;flex:none}
 #v3{gap:8px}.steps{display:flex;gap:6px;align-items:center;font-weight:800;font-size:13.5px;color:var(--muted)}.steps span{display:flex;align-items:center;gap:6px;flex:1;padding:4px 8px;border-bottom:3px solid var(--line);line-height:1.3}.steps .cur{color:var(--sea-deep);border-color:var(--sea)}
 #pl{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
@@ -2274,11 +2334,11 @@ input[type=range]::-moz-range-thumb{width:19px;height:19px;border-radius:50%;bac
 .memo-wrap textarea:focus{outline:none;border-color:var(--sea)}
 @media (max-width:480px){.zctl{right:5px;top:5px}.zctl .btn{min-height:28px;min-width:28px;padding:2px 4px}.memo-wrap textarea{min-height:36px;font-size:12px;padding:4px 7px}}
 </style>
-<script src="assets/three.min.js" onerror="var s=document.createElement('script');s.src='three.min.js';document.head.appendChild(s);"><\/script>
+<script src="./three.min.js"><\/script>
 </head><body>
 <div class="app"><header class="head" data-i="pavilion"><h1 data-i18n="title"></h1><div class="tabs" role="tablist"><button class="btn" id="t1" role="tab" aria-controls="v1" data-i="eye"><span data-i18n="tab1"></span></button><button class="btn" id="t2" role="tab" aria-controls="v2" data-i="ship"><span data-i18n="tab2"></span></button><button class="btn" id="t3" role="tab" aria-controls="v3" data-i="list"><span data-i18n="tab3"></span></button></div></header>
 <section class="view" id="v1" role="tabpanel" aria-labelledby="t1"><div class="main"><div class="duo"><div class="stage"><div id="gl1" class="gl1" aria-hidden="true"></div><canvas id="c1" role="img" data-aria="aria1"></canvas><div class="zctl" id="zctl"><button class="btn" id="zin" data-i="plus" data-aria="zoomIn" title="확대"></button><button class="btn" id="zout" data-i="minus" data-aria="zoomOut" title="축소"></button><button class="btn" id="zrst" data-i="reset" data-aria="zoomReset" title="처음 각도"></button></div><p class="nt" data-i18n="note1"></p><div id="hs"></div></div><div class="stage" id="real" hidden><img id="ri" alt=""><span class="pm">1</span><span class="pm">2</span><span class="cap" id="rc"></span><button class="btn" id="rb" data-i="search"><span data-i18n="big"></span></button></div></div>
-<aside class="panel"><div><h2 data-i18n="hX"></h2><div class="ctl"><div class="xr"><input type="range" id="xr" min="0" max="100" value="0" data-aria="hX"><output id="xo"></output></div><button class="btn cnt" id="cnt" data-i="count"><span data-i18n="count"></span></button><button class="btn" id="cmp" data-i="photo" aria-pressed="false"><span data-i18n="cmp"></span></button></div></div>
+<aside class="panel"><div><h2 data-i18n="hX"></h2><div class="ctl"><div class="xr"><input type="range" id="xr" min="0" max="100" value="0" data-aria="hX"><output id="xo"></output></div><p class="xr-status" id="xrStatus" aria-live="polite"></p><button class="btn cnt" id="cnt" data-i="count"><span data-i18n="count"></span></button><button class="btn" id="cmp" data-i="photo" aria-pressed="false"><span data-i18n="cmp"></span></button></div></div>
 <div><h2 data-i18n="hP"></h2><div class="list" id="l1"></div></div><div class="msg" id="m1" aria-live="polite"></div></aside></div></section>
 <section class="view" id="v2" role="tabpanel" aria-labelledby="t2" hidden><div class="main"><div class="stage"><canvas id="c2" tabindex="0" role="application" data-aria="aria2"></canvas><p class="nt" data-i18n="note2"></p></div>
 <aside class="panel"><div><h2 data-i18n="hS"></h2><div class="ships"><button class="btn" id="s0"><canvas width="88" height="56"></canvas><span data-i18n="turtle"></span></button><button class="btn" id="s1"><canvas width="88" height="56"></canvas><span data-i18n="pan"></span></button></div></div>
@@ -2460,7 +2520,7 @@ function makeTileTex(THREE){
  for(let i=0;i<16;i++){
   const x=i*16;
   const g=c.createLinearGradient(x,0,x+16,0);
-  g.addColorStop(0,'#394249');g.addColorStop(.35,'#6B767F');g.addColorStop(.7,'#525C64');g.addColorStop(1,'#323A40');
+  g.addColorStop(0,'#283740');g.addColorStop(.35,'#83939C');g.addColorStop(.7,'#53636D');g.addColorStop(1,'#26343D');
   c.fillStyle=g;c.fillRect(x,0,16,256);
  }
  c.strokeStyle='rgba(28,34,39,.35)';c.lineWidth=1.5;
@@ -2507,14 +2567,14 @@ function initJ3D(){
   J3D.v3=new THREE.Vector3();
 
   /* 조명 */
-  const hemi=new THREE.HemisphereLight('#F2FAFF','#6B7D5A',.82);scene.add(hemi);
-  const sun=new THREE.DirectionalLight('#FFF5DE',1.15);
+  const hemi=new THREE.HemisphereLight('#FFF8E8','#667461',.72);scene.add(hemi);
+  const sun=new THREE.DirectionalLight('#FFE7BB',1.5);
   sun.position.set(42,68,54);sun.castShadow=true;
-  sun.shadow.mapSize.set(1024,1024);
+  sun.shadow.mapSize.set(2048,2048);
   sun.shadow.camera.left=-48;sun.shadow.camera.right=48;sun.shadow.camera.top=36;sun.shadow.camera.bottom=-36;
   sun.shadow.camera.near=10;sun.shadow.camera.far=180;sun.shadow.bias=-.0008;
   scene.add(sun);
-  const fill=new THREE.DirectionalLight('#B8E2EC',.35);fill.position.set(-40,26,-35);scene.add(fill);
+  const fill=new THREE.DirectionalLight('#C2DFE4',.3);fill.position.set(-40,26,-35);scene.add(fill);
 
   /* 남쪽 여수 바다 */
   const seaGeo=new THREE.PlaneGeometry(520,420,44,32);seaGeo.rotateX(-Math.PI/2);
@@ -2629,9 +2689,9 @@ function initJ3D(){
   /* 청록 단청 들보 / 창방 + 내부 대들보 구조 */
   const danTex=makeDancheongTex(THREE,false);
   const beamMat=new THREE.MeshStandardMaterial({map:danTex,color:'#FFFFFF',roughness:.7});
-  const innerWoodMat=new THREE.MeshStandardMaterial({color:'#9C6942',roughness:.78});
+  const innerWoodMat=new THREE.MeshStandardMaterial({color:'#875333',roughness:.78,emissive:'#7B3F1D',emissiveIntensity:0});
   const bracketMat=new THREE.MeshStandardMaterial({color:'#377D6C',roughness:.75});
-  J3D.beamMats=[beamMat,bracketMat];
+  J3D.beamMats=[beamMat,bracketMat,innerWoodMat];
   /* 바깥 4면 창방 */
   const bF1=new THREE.Mesh(new THREE.BoxGeometry(BW*2+1.2,1.15,.95),beamMat);bF1.position.set(0,7.25,BD);bF1.castShadow=true;scene.add(bF1);
   const bF2=bF1.clone();bF2.position.z=-BD;scene.add(bF2);
@@ -2656,6 +2716,11 @@ function initJ3D(){
   });
   const ridgeBeam=new THREE.Mesh(new THREE.BoxGeometry(45,.55,.55),innerWoodMat);
   ridgeBeam.position.set(0,11.6,0);scene.add(ridgeBeam);
+  /* ?? ??? ???: ??? ???? ???? ?? ??? ????. */
+  for(let i=-12;i<=12;i++)for(const side of [-1,1]){
+   const r=new THREE.Mesh(new THREE.BoxGeometry(.28,.3,7.7),innerWoodMat);
+   r.position.set(i*1.8,10.05,side*3.45);r.rotation.x=side*.38;r.castShadow=true;scene.add(r);
+  }
 
   /* 웅장한 겹처마 팔작지붕 (roofGroup: 투명도 + 상향 분해 리프트) */
   const roofGroup=new THREE.Group();
@@ -2764,6 +2829,7 @@ function updateJ3D(dt,T){
  J3D.roofMats.forEach(m=>{m.transparent=x>.01;m.opacity=op;m.depthWrite=x<.08});
  J3D.roofGhostMats[0].opacity=smooth(.1,.75,x)*.45;
  J3D.gridMat.opacity=smooth(.15,.75,x)*.82;
+ J3D.beamMats[2].emissiveIntensity=smooth(.1,.8,x)*.24;
 
  /* 68개 기둥 카운트 하이라이트 & 배흘림 펄스 */
  const redOut=cvd?0xC75A10:0xB5483C,redIn=cvd?0x8F4520:0x9F3E34,inX=cvd?0x5A3F7A:0x7A3A5C;
@@ -2899,7 +2965,10 @@ function draw1(dt,T){
  /* 누르는 점 */
  const P3=[Q(4,RY-1,0),Q(-12,4.4,(V.ca>0?-1:1)*BD),Q(-31,-3,-11)];$$('.hs').forEach((b,i)=>{b.style.left=clamp(P3[i][0],22,W-22)+'px';b.style.top=clamp(P3[i][1],22,H-22)+'px'})}
 function say1(k,a){A.msg=k;A.arg=a||null;$('#m1').textContent=t(k,a)}
-function xr(v){A.to=v/100;setRange($('#xr'),v);$('#xo').textContent=v+'%';if(v>=60)notifyComplete1()}
+const xrLabels={"ko":["겉모습","지붕 투시","내부 기둥 68개"],"ko-easy":["겉모습","지붕 속 보기","안쪽 기둥 68개"],"en":["Outside","See through roof","68 pillars inside"],"ja":["外観","屋根を透視","内部の柱68本"],"zh":["外观","透视屋顶","内部68根柱子"],"es":["Exterior","Ver bajo el tejado","68 pilares interiores"],"fr":["Extérieur","Voir sous le toit","68 piliers intérieurs"],"de":["Außenansicht","Dach durchsichtig","68 Säulen im Inneren"],"vi":["Bên ngoài","Nhìn xuyên mái","68 cột bên trong"],"th":["ภายนอก","มองทะลุหลังคา","เสา 68 ต้นด้านใน"],"id":["Tampak luar","Tembus atap","68 tiang di dalam"],"ar":["المظهر الخارجي","رؤية ما تحت السقف","68 عمودًا في الداخل"],"ru":["Снаружи","Сквозь крышу","68 колонн внутри"],"tl":["Panlabas","Silip sa bubong","68 haligi sa loob"],"km":["ខាងក្រៅ","មើលឆ្លងដំបូល","សសរខាងក្នុង 68"],"mn":["Гадна тал","Дээврийг нэвт харах","Доторх 68 багана"],"uz":["Tashqi ko‘rinish","Shaffof tom","Ichkaridagi 68 ustun"]};
+for(const code of Object.keys(xrLabels))if(!I18N[code])I18N[code]={...I18N.en};
+function updateXrStatus(v){const labels=xrLabels[lang]||xrLabels.en;const text=v+'%: '+labels[v===0?0:v===100?2:1];$('#xrStatus').textContent=text;$('#xr').setAttribute('aria-valuetext',text)}
+function xr(v){A.to=v/100;setRange($('#xr'),v);$('#xo').textContent=v+'%';updateXrStatus(v);if(v>=60)notifyComplete1()}
 function stamp1(i,msg){const n=A.done[i]?-1:i;A.sel=i;A.done[i]=1;say1(msg);ui1(n);saveLab1()}
 function pick1(i){
  A.cnt=-1;A.n=i===1?A.n:0;
@@ -3056,17 +3125,2502 @@ function drawPlan(){if(!PC||!PC.clientWidth)return;const w=PC.clientWidth,h=PC.c
  const bx=P.map(p=>[p[0]-14,p[1]-14,28,28]);P.forEach((p,i)=>{c.font='700 12.5px '+FONT;const x=t('e_'+EP[G.pick[i]][0]),W=c.measureText(x).width+14;for(const o of[[0,-25],[0,25],[W/2+18,0],[-W/2-18,0],[W/2+8,-22],[-W/2-8,-22],[W/2+8,22],[-W/2-8,22],[0,-48],[0,48]]){const k=[clamp(p[0]+o[0],W/2+3,w-W/2-3)-W/2,p[1]+o[1]-11,W,22];if(k[1]<2||k[1]>h-24||bx.some(z=>k[0]<z[0]+z[2]&&k[0]+k[2]>z[0]&&k[1]<z[1]+z[3]&&k[1]+k[3]>z[1]))continue;bx.push(k);pill(c,x,k[0]+W/2,k[1]+11,{maxW:w});break}});
  P.forEach((p,i)=>{c.beginPath();c.arc(p[0],p[1],12,0,7);c.fillStyle=cvd?'#9A4300':'#B23A30';c.fill();c.lineWidth=2.5;c.strokeStyle='#fff';c.stroke();c.fillStyle='#fff';c.font='800 13px '+FONT;c.textAlign='center';c.textBaseline='middle';c.fillText(i+1,p[0],p[1]+.5)})}
 
-hooks.lang.push(()=>{cmpText();plan();ui1();ui2();say1(A.msg,A.arg);say2(B.msg,B.msg2)});hooks.cvd.push(ui2,()=>drawPlan());
+hooks.lang.push(()=>{cmpText();plan();ui1();ui2();say1(A.msg,A.arg);say2(B.msg,B.msg2);updateXrStatus(+$('#xr').value)});hooks.cvd.push(ui2,()=>drawPlan());
 loadLab1();
 if(getTHREE()){J3D.tried=true;initJ3D()}else{let tries=0;const tm=setInterval(()=>{tries++;if(getTHREE()){clearInterval(tm);J3D.tried=true;initJ3D()}else if(tries>20)clearInterval(tm)},150)}
 xr(0);setTab(1);setLang('ko');loop((dt,T)=>tab===1?draw1(dt,REDUCED?0:T):tab===2?draw2(dt,T):0);
 <\/script></body></html>
+</script>
+<script type="text/plain" id="motion-yeosu-rias.html">
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>리아스식 해안과 다도해는 어떻게 만들어졌을까?</title>
+<style>
+  :root {
+    --teal: #0F7B8A;
+    --teal-dark: #0B4F5A;
+    --teal-soft: #E6F4F6;
+    --paper: #FCFBF7;
+    --paper-deep: #F3EFE4;
+    --coral: #E05A4F;
+    --sun: #F4B942;
+    --ink: #1D2A30;
+    --ink-muted: #51656E;
+    --border: #D9E2E5;
+    --badge-peninsula: #0B4F5A;
+    --badge-bay: #0F7B8A;
+    --badge-rias: #E05A4F;
+    --badge-arch: #B87B00;
+  }
+
+  body.cvd-mode {
+    --teal: #0072B2;
+    --teal-dark: #004A75;
+    --teal-soft: #E5F1FA;
+    --coral: #D55E00;
+    --sun: #E69F00;
+    --ink: #111827;
+    --ink-muted: #374151;
+    --border: #9CA3AF;
+    --badge-peninsula: #004A75;
+    --badge-bay: #0072B2;
+    --badge-rias: #D55E00;
+    --badge-arch: #CC79A7;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100dvh;
+    padding: clamp(6px, 1.2vh, 12px) clamp(8px, 1.6vw, 16px);
+    gap: clamp(6px, 1vh, 10px);
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 6px 12px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .title-icon {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: var(--teal-soft);
+    border-radius: 8px;
+    color: var(--teal-dark);
+  }
+
+  .title-text {
+    font-size: clamp(13px, 1.8vw, 16px);
+    font-weight: 800;
+    color: var(--teal-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .sea-meter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--teal-soft);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: clamp(11px, 1.3vw, 12.5px);
+    font-weight: 700;
+    color: var(--teal-dark);
+  }
+
+  .sea-bar-track {
+    width: clamp(42px, 6vw, 68px);
+    height: 7px;
+    background: #FFFFFF;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid rgba(11, 79, 90, 0.2);
+  }
+
+  .sea-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--teal);
+    border-radius: 999px;
+    transition: width 0.08s linear;
+  }
+
+  .stage-pill {
+    background: var(--teal-dark);
+    color: #FFFFFF;
+    font-size: clamp(11px, 1.2vw, 12px);
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Main Stage */
+  .stage-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    background: #E9F4F6;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  canvas#sceneCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  svg#labelOverlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .svg-label-group {
+    transition: opacity 0.45s ease;
+  }
+
+  /* Caption */
+  .caption-box {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: clamp(6px, 1vh, 10px) 14px;
+    min-height: clamp(38px, 5.5vh, 48px);
+  }
+
+  .caption-badge {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--teal-dark);
+    background: var(--teal-soft);
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .caption-text {
+    font-size: clamp(12.5px, 1.55vw, 14.5px);
+    font-weight: 600;
+    line-height: 1.38;
+    color: var(--ink);
+  }
+
+  /* Controls */
+  .controls {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: var(--paper-deep);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 6px 10px;
+  }
+
+  .ctrl-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1.5px solid var(--border);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: clamp(11.5px, 1.35vw, 13px);
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    white-space: nowrap;
+  }
+
+  .btn:hover {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    border-color: var(--teal-dark);
+    color: #FFFFFF;
+  }
+
+  .btn-primary:hover {
+    background: var(--teal-dark);
+    color: #FFFFFF;
+  }
+
+  .stage-buttons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+
+  .stage-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 9px;
+    border: 1.5px solid var(--border);
+    background: #FFFFFF;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: clamp(11px, 1.3vw, 12.5px);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .stage-btn .num {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: var(--paper-deep);
+    color: var(--ink-muted);
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .stage-btn.active {
+    background: var(--teal-soft);
+    border-color: var(--teal);
+    color: var(--teal-dark);
+  }
+
+  .stage-btn.active .num {
+    background: var(--teal);
+    color: #FFFFFF;
+  }
+
+  .progress-rail {
+    width: 100%;
+    height: 4px;
+    background: rgba(11, 79, 90, 0.12);
+    border-radius: 999px;
+    overflow: hidden;
+    flex-basis: 100%;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--teal), var(--coral));
+    border-radius: 999px;
+  }
+
+  @media (max-width: 640px) {
+    .sea-bar-track {
+      display: none;
+    }
+    .stage-btn .label-text {
+      display: none;
+    }
+    .stage-btn::after {
+      content: attr(data-short);
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <header class="header">
+    <div class="title-wrap">
+      <div class="title-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 16c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/>
+          <path d="M2 20c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/>
+          <path d="M5 13l4.5-7 3.5 5 2.5-3.5L19 13"/>
+        </svg>
+      </div>
+      <h1 class="title-text" id="uiTitle">리아스식 해안과 다도해는 어떻게 만들어졌을까?</h1>
+    </div>
+    <div class="header-meta">
+      <div class="sea-meter">
+        <span id="uiSeaLabel">해수면</span>
+        <div class="sea-bar-track"><div class="sea-bar-fill" id="seaBarFill"></div></div>
+        <span id="seaPct">0%</span>
+      </div>
+      <div class="stage-pill" id="stagePill">1단계 / 3</div>
+    </div>
+  </header>
+
+  <!-- Main Interactive Canvas + SVG Overlay -->
+  <main class="stage-wrap" id="stageWrap">
+    <canvas id="sceneCanvas"></canvas>
+    <svg id="labelOverlay" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true"></svg>
+  </main>
+
+  <!-- Textbook Caption -->
+  <section class="caption-box" aria-live="polite">
+    <span class="caption-badge" id="captionBadge">1단계</span>
+    <p class="caption-text" id="captionText">아주 옛날, 여수 땅에는 높고 낮은 산과 깊은 골짜기가 이어져 있었습니다.</p>
+  </section>
+
+  <!-- Controls -->
+  <footer class="controls">
+    <div class="ctrl-left">
+      <button type="button" class="btn btn-primary" id="btnPlayPause">
+        <svg id="iconPause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        <svg id="iconPlay" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none"><polygon points="6,4 20,12 6,20"/></svg>
+        <span id="uiPlayLabel">일시정지</span>
+      </button>
+      <button type="button" class="btn" id="btnRestart">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+        <span id="uiRestartLabel">처음부터</span>
+      </button>
+    </div>
+
+    <div class="stage-buttons" role="tablist" aria-label="단계 선택">
+      <button type="button" class="stage-btn active" data-stage="0" data-short="1단계">
+        <span class="num">1</span>
+        <span class="label-text" id="uiStageBtn0">산과 골짜기</span>
+      </button>
+      <button type="button" class="stage-btn" data-stage="1" data-short="2단계">
+        <span class="num">2</span>
+        <span class="label-text" id="uiStageBtn1">바닷물 유입</span>
+      </button>
+      <button type="button" class="stage-btn" data-stage="2" data-short="3단계">
+        <span class="num">3</span>
+        <span class="label-text" id="uiStageBtn2">리아스식 해안과 다도해</span>
+      </button>
+    </div>
+
+    <div class="progress-rail">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // --- Internationalization (ko, ko-easy, en; others fallback to en) ---
+  var I18N = {
+    ko: {
+      title: "리아스식 해안과 다도해는 어떻게 만들어졌을까?",
+      seaLevel: "해수면",
+      play: "재생",
+      pause: "일시정지",
+      restart: "처음부터",
+      stageCount: function (n) { return n + "단계 / 3"; },
+      stageBadge: function (n) { return n + "단계"; },
+      stageNames: ["산과 골짜기", "바닷물 유입", "리아스식 해안과 다도해"],
+      captions: [
+        "아주 옛날, 여수 땅에는 높고 낮은 산과 깊은 골짜기가 길게 이어져 있었습니다.",
+        "시간이 지나며 바닷물이 서서히 올라와 낮은 골짜기마다 바닷물이 들어왔습니다.",
+        "산봉우리는 바다 위 365개 섬(다도해)이 되고, 바닷물이 들어온 골짜기는 구불구불한 만과 여수반도가 되었습니다."
+      ],
+      labels: {
+        mountain: "높은 산봉우리",
+        valley: "깊은 골짜기",
+        inflow: "바닷물 유입",
+        peninsula: "반도 (여수반도)",
+        bay: "만",
+        rias: "리아스식 해안",
+        archipelago: "다도해 (365개 섬)"
+      }
+    },
+    "ko-easy": {
+      title: "여수의 구불구불한 바다와 섬은 어떻게 생겼을까?",
+      seaLevel: "바닷물 높이",
+      play: "재생",
+      pause: "잠깐 멈춤",
+      restart: "처음부터",
+      stageCount: function (n) { return n + "단계 / 3"; },
+      stageBadge: function (n) { return n + "단계"; },
+      stageNames: ["산과 골짜기", "바닷물이 들어옴", "섬과 구불구불한 해안"],
+      captions: [
+        "옛날에는 바다 없이 높은 산과 깊은 골짜기만 있었습니다.",
+        "바닷물이 조금씩 높아져서 낮은 골짜기로 물이 들어왔습니다.",
+        "산 꼭대기는 365개 섬(다도해)이 되었고, 육지 끝은 구불구불한 리아스식 해안과 여수반도가 되었습니다."
+      ],
+      labels: {
+        mountain: "높은 산",
+        valley: "낮은 골짜기",
+        inflow: "바닷물이 들어와요",
+        peninsula: "반도 (여수반도)",
+        bay: "만 (들어간 바다)",
+        rias: "리아스식 해안",
+        archipelago: "다도해 (여러 섬)"
+      }
+    },
+    en: {
+      title: "How Were Yeosu's Rias Coast and Archipelago Formed?",
+      seaLevel: "Sea Level",
+      play: "Play",
+      pause: "Pause",
+      restart: "Restart",
+      stageCount: function (n) { return "Step " + n + " / 3"; },
+      stageBadge: function (n) { return "Step " + n; },
+      stageNames: ["Mountains & Valleys", "Rising Sea Water", "Rias Coast & Archipelago"],
+      captions: [
+        "Long ago, Yeosu was a land of tall mountain ridges and deep winding valleys.",
+        "Over time, sea levels slowly rose and ocean water flowed into the low valleys.",
+        "Mountain peaks became 365 islands (archipelago), while flooded valleys formed bays and the Yeosu Peninsula."
+      ],
+      labels: {
+        mountain: "Mountain Peaks",
+        valley: "Deep Valleys",
+        inflow: "Seawater Flowing In",
+        peninsula: "Peninsula (Yeosu)",
+        bay: "Bay",
+        rias: "Rias Coast",
+        archipelago: "Archipelago (365 Islands)"
+      }
+    }
+  };
+
+  var state = {
+    lang: "ko",
+    cvd: false,
+    playing: true,
+    // timeline: 0.0 -> 1.0 over TOTAL_DURATION seconds
+    // 0.00 - 0.30: Stage 1 (mountain & valley, sea 0% -> 8%)
+    // 0.30 - 0.68: Stage 2 (rising water, sea 8% -> 85%)
+    // 0.68 - 1.00: Stage 3 (rias coast & archipelago, sea 85% -> 100%)
+    progress: 0,
+    totalDuration: 16.0,
+    waterLevel: 0,
+    stage: 0,
+    wavePhase: 0,
+    lastTs: 0
+  };
+
+  function getLangPack() {
+    if (I18N[state.lang]) return I18N[state.lang];
+    return state.lang && state.lang.indexOf("ko") === 0 ? I18N.ko : I18N.en;
+  }
+
+  // --- Palettes ---
+  function getPalette() {
+    if (state.cvd) {
+      return {
+        skyTop: "#DCEEFB",
+        skyBot: "#F4F9FD",
+        sun: "#E69F00",
+        sunHalo: "rgba(230, 159, 0, 0.25)",
+        landDeep: "#8C6D00",
+        landMid: "#C99A00",
+        landHigh: "#E6B800",
+        landPeak: "#F0E442",
+        valleyDry: "#A88B32",
+        rockFront: "#4B5563",
+        soilTop: "#92702A",
+        seaDeep: "#004A75",
+        seaMid: "#0072B2",
+        seaShallow: "#56B4E9",
+        foam: "#FFFFFF",
+        arrow: "#D55E00",
+        boatHull: "#D55E00",
+        boatSail: "#FFFFFF",
+        badgePeninsula: "#004A75",
+        badgeBay: "#0072B2",
+        badgeRias: "#D55E00",
+        badgeArch: "#CC79A7",
+        badgeNeutral: "#1F2937"
+      };
+    }
+    return {
+      skyTop: "#CFEBF0",
+      skyBot: "#F8F6EE",
+      sun: "#F4B942",
+      sunHalo: "rgba(244, 185, 66, 0.28)",
+      landDeep: "#477844",
+      landMid: "#629756",
+      landHigh: "#82B366",
+      landPeak: "#A9CE7E",
+      valleyDry: "#8B9E63",
+      rockFront: "#6D5B4B",
+      soilTop: "#9E8464",
+      seaDeep: "#0B4F5A",
+      seaMid: "#0F7B8A",
+      seaShallow: "#39A6B5",
+      foam: "#FFFFFF",
+      arrow: "#E05A4F",
+      boatHull: "#E05A4F",
+      boatSail: "#FCFBF7",
+      badgePeninsula: "#0B4F5A",
+      badgeBay: "#0F7B8A",
+      badgeRias: "#E05A4F",
+      badgeArch: "#B87B00",
+      badgeNeutral: "#2A3E45"
+    };
+  }
+
+  // --- DOM Elements ---
+  var canvas = document.getElementById("sceneCanvas");
+  var ctx = canvas.getContext("2d");
+  var svgOverlay = document.getElementById("labelOverlay");
+  var stageWrap = document.getElementById("stageWrap");
+
+  var uiTitle = document.getElementById("uiTitle");
+  var uiSeaLabel = document.getElementById("uiSeaLabel");
+  var seaBarFill = document.getElementById("seaBarFill");
+  var seaPct = document.getElementById("seaPct");
+  var stagePill = document.getElementById("stagePill");
+  var captionBadge = document.getElementById("captionBadge");
+  var captionText = document.getElementById("captionText");
+  var btnPlayPause = document.getElementById("btnPlayPause");
+  var iconPlay = document.getElementById("iconPlay");
+  var iconPause = document.getElementById("iconPause");
+  var uiPlayLabel = document.getElementById("uiPlayLabel");
+  var btnRestart = document.getElementById("btnRestart");
+  var uiRestartLabel = document.getElementById("uiRestartLabel");
+  var progressFill = document.getElementById("progressFill");
+  var stageBtns = Array.prototype.slice.call(document.querySelectorAll(".stage-btn"));
+
+  // --- Terrain Diorama Geometry (Normalized 0..1000 x 0..560 coordinate system) ---
+  // We model a 3D oblique grid of terrain points so the rising sea floods valleys organically
+  // and reveals the Yeosu Peninsula, deep winding bays (rias coast), and scattered islands (archipelago).
+  var GRID_COLS = 96;
+  var GRID_ROWS = 52;
+  var heightMap = new Float32Array(GRID_COLS * GRID_ROWS);
+
+  function gauss(x, y, cx, cy, sx, sy, amp) {
+    var dx = (x - cx) / sx;
+    var dy = (y - cy) / sy;
+    return amp * Math.exp(-0.5 * (dx * dx + dy * dy));
+  }
+
+  function buildHeightMap() {
+    for (var r = 0; r < GRID_ROWS; r++) {
+      var v = r / (GRID_ROWS - 1); // 0 = back (north), 1 = front (south)
+      for (var c = 0; c < GRID_COLS; c++) {
+        var u = c / (GRID_COLS - 1); // 0 = left (west), 1 = right (east)
+
+        var h = 0.08;
+
+        // 1. Main Yeosu Peninsula mass (upper-left to center-left with 3 protruding fingers)
+        h += gauss(u, v, 0.16, 0.24, 0.20, 0.24, 0.88);
+        h += gauss(u, v, 0.34, 0.20, 0.12, 0.16, 0.65);
+        // Finger 1 (upper cape)
+        h += gauss(u, v, 0.48, 0.26, 0.09, 0.065, 0.54);
+        // Finger 2 (middle cape - Yeosu peninsula core)
+        h += gauss(u, v, 0.36, 0.48, 0.11, 0.08, 0.62);
+        h += gauss(u, v, 0.47, 0.54, 0.075, 0.055, 0.46);
+        // Finger 3 (lower-left peninsula tip)
+        h += gauss(u, v, 0.20, 0.68, 0.10, 0.11, 0.58);
+        h += gauss(u, v, 0.30, 0.78, 0.075, 0.065, 0.44);
+
+        // Carve deep winding valleys (which become bays!) between the fingers
+        h -= gauss(u, v, 0.41, 0.36, 0.09, 0.048, 0.42); // upper bay valley
+        h -= gauss(u, v, 0.36, 0.64, 0.095, 0.052, 0.46); // middle bay valley
+        h -= gauss(u, v, 0.26, 0.43, 0.065, 0.04, 0.24); // inner cove
+
+        // 2. Offshore mountain peaks -> become Islands (Dadohae / Archipelago) when sea rises!
+        // Large island (like Dolsan-do)
+        h += gauss(u, v, 0.66, 0.52, 0.072, 0.09, 0.68);
+        h += gauss(u, v, 0.70, 0.60, 0.045, 0.055, 0.48);
+        // Medium islands
+        h += gauss(u, v, 0.62, 0.24, 0.042, 0.048, 0.56);
+        h += gauss(u, v, 0.78, 0.33, 0.048, 0.052, 0.62);
+        h += gauss(u, v, 0.85, 0.56, 0.042, 0.048, 0.58);
+        h += gauss(u, v, 0.55, 0.79, 0.046, 0.05, 0.55);
+        // Smaller archipelago islets
+        h += gauss(u, v, 0.74, 0.79, 0.032, 0.036, 0.49);
+        h += gauss(u, v, 0.88, 0.76, 0.030, 0.035, 0.47);
+        h += gauss(u, v, 0.90, 0.24, 0.032, 0.034, 0.46);
+        h += gauss(u, v, 0.45, 0.84, 0.026, 0.028, 0.43);
+
+        // Low saddles connecting islands to mainland in Stage 1 (submerged in Stage 2/3)
+        h += gauss(u, v, 0.55, 0.49, 0.08, 0.07, 0.14);
+        h += gauss(u, v, 0.73, 0.44, 0.08, 0.08, 0.12);
+
+        // Gentle deterministic terrain texture
+        var ripple = Math.sin(u * 29.0 + v * 11.0) * 0.014 + Math.cos(u * 17.0 - v * 23.0) * 0.012;
+        h += ripple;
+
+        // Slight slope down toward bottom-right ocean entry
+        h -= (u * 0.07 + v * 0.05);
+
+        heightMap[r * GRID_COLS + c] = Math.max(0.02, Math.min(1.0, h));
+      }
+    }
+  }
+  buildHeightMap();
+
+  function sampleHeight(u, v) {
+    var fc = Math.max(0, Math.min(GRID_COLS - 1, u * (GRID_COLS - 1)));
+    var fr = Math.max(0, Math.min(GRID_ROWS - 1, v * (GRID_ROWS - 1)));
+    var c0 = Math.floor(fc);
+    var r0 = Math.floor(fr);
+    var c1 = Math.min(GRID_COLS - 1, c0 + 1);
+    var r1 = Math.min(GRID_ROWS - 1, r0 + 1);
+    var tc = fc - c0;
+    var tr = fr - r0;
+    var h00 = heightMap[r0 * GRID_COLS + c0];
+    var h10 = heightMap[r0 * GRID_COLS + c1];
+    var h01 = heightMap[r1 * GRID_COLS + c0];
+    var h11 = heightMap[r1 * GRID_COLS + c1];
+    var hx0 = h00 + (h10 - h00) * tc;
+    var hx1 = h01 + (h11 - h01) * tc;
+    return hx0 + (hx1 - hx0) * tr;
+  }
+
+  // Convert normalized terrain (u, v, elev) to canvas coordinates (1000 x 560 virtual space)
+  function project(u, v, elev) {
+    // Subtle perspective trapezoid for diorama feel
+    var topY = 104;
+    var botY = 478;
+    var yBase = topY + v * (botY - topY);
+    var spread = 0.84 + v * 0.16;
+    var xBase = 500 + (u - 0.5) * 920 * spread;
+    var zLift = elev * 102;
+    return { x: xBase, y: yBase - zLift };
+  }
+
+  // --- Stage Calculation from Progress ---
+  function computeStageFromProgress(p) {
+    if (p < 0.30) return 0;
+    if (p < 0.68) return 1;
+    return 2;
+  }
+
+  function computeWaterLevel(p) {
+    // Actual threshold in heightMap is around 0.0 to 0.38
+    if (p < 0.24) {
+      return 0.02 + (p / 0.24) * 0.04;
+    }
+    if (p < 0.72) {
+      var t = (p - 0.24) / 0.48;
+      // Smooth ease-in-out
+      var eased = t * t * (3 - 2 * t);
+      return 0.06 + eased * 0.31;
+    }
+    var t2 = (p - 0.72) / 0.28;
+    return 0.37 + Math.min(1, t2) * 0.02;
+  }
+
+  // --- Resize Canvas ---
+  function resizeCanvas() {
+    var rect = stageWrap.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+  }
+
+  // --- Render Scene ---
+  function renderScene() {
+    var cw = canvas.width;
+    var ch = canvas.height;
+    if (cw === 0 || ch === 0) return;
+
+    var pal = getPalette();
+    ctx.save();
+    ctx.scale(cw / 1000, ch / 560);
+
+    // 1. Sky background
+    var skyGrad = ctx.createLinearGradient(0, 0, 0, 180);
+    skyGrad.addColorStop(0, pal.skyTop);
+    skyGrad.addColorStop(1, pal.skyBot);
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, 1000, 560);
+
+    // Soft distant horizon glow & sun
+    ctx.fillStyle = pal.sunHalo;
+    ctx.beginPath();
+    ctx.arc(855, 58, 38, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = pal.sun;
+    ctx.beginPath();
+    ctx.arc(855, 58, 22, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Gentle clouds
+    drawCloud(150 + Math.sin(state.wavePhase * 0.15) * 14, 48, 0.85);
+    drawCloud(480 + Math.cos(state.wavePhase * 0.12) * 18, 36, 0.72);
+    drawCloud(720 + Math.sin(state.wavePhase * 0.10 + 1.2) * 12, 54, 0.65);
+
+    // 2. Render Diorama Terrain Strip-by-Strip (back to front painter's algorithm)
+    var wl = state.waterLevel;
+    var seaDisplayPct = Math.round(Math.max(0, Math.min(100, ((wl - 0.04) / 0.34) * 100)));
+    seaBarFill.style.width = seaDisplayPct + "%";
+    seaPct.textContent = seaDisplayPct + "%";
+
+    // Draw rows from back (r=0) to front (r=GRID_ROWS-2)
+    for (var r = 0; r < GRID_ROWS - 1; r++) {
+      var v0 = r / (GRID_ROWS - 1);
+      var v1 = (r + 1) / (GRID_ROWS - 1);
+
+      for (var c = 0; c < GRID_COLS - 1; c++) {
+        var u0 = c / (GRID_COLS - 1);
+        var u1 = (c + 1) / (GRID_COLS - 1);
+
+        var h00 = heightMap[r * GRID_COLS + c];
+        var h10 = heightMap[r * GRID_COLS + c + 1];
+        var h01 = heightMap[(r + 1) * GRID_COLS + c];
+        var h11 = heightMap[(r + 1) * GRID_COLS + c + 1];
+        var hAvg = (h00 + h10 + h01 + h11) * 0.25;
+
+        var isWater = hAvg < wl;
+
+        var e00 = Math.max(h00, wl);
+        var e10 = Math.max(h10, wl);
+        var e01 = Math.max(h01, wl);
+        var e11 = Math.max(h11, wl);
+
+        if (isWater && wl > 0.03) {
+          var wave = Math.sin(state.wavePhase * 2.4 + u0 * 24 + v0 * 16) * 0.0045;
+          e00 = wl + wave;
+          e10 = wl + wave;
+          e01 = wl - wave;
+          e11 = wl - wave;
+        }
+
+        var p00 = project(u0, v0, e00);
+        var p10 = project(u1, v0, e10);
+        var p11 = project(u1, v1, e11);
+        var p01 = project(u0, v1, e01);
+
+        if (isWater && wl > 0.03) {
+          var depth = wl - hAvg;
+          if (depth < 0.025) {
+            ctx.fillStyle = pal.foam;
+          } else if (depth < 0.095) {
+            ctx.fillStyle = pal.seaShallow;
+          } else if (depth < 0.19) {
+            ctx.fillStyle = pal.seaMid;
+          } else {
+            ctx.fillStyle = pal.seaDeep;
+          }
+        } else {
+          // Simple directional shading from top-left sun
+          var slopeX = (h10 - h00);
+          var slopeY = (h01 - h00);
+          var relH = hAvg - wl;
+          if (relH < 0.022 && wl > 0.08) {
+            // Sandy / coastal shoreline rim
+            ctx.fillStyle = state.cvd ? "#F3E8C8" : "#E5D3A8";
+          } else if (hAvg > 0.66) {
+            ctx.fillStyle = slopeX > 0.008 ? pal.landHigh : pal.landPeak;
+          } else if (hAvg > 0.44) {
+            ctx.fillStyle = slopeX > 0.01 ? pal.landDeep : pal.landHigh;
+          } else if (hAvg > 0.24) {
+            ctx.fillStyle = slopeY > 0.012 ? pal.landDeep : pal.landMid;
+          } else {
+            ctx.fillStyle = pal.valleyDry;
+          }
+        }
+
+        ctx.beginPath();
+        ctx.moveTo(p00.x, p00.y);
+        ctx.lineTo(p10.x + 0.6, p10.y);
+        ctx.lineTo(p11.x + 0.6, p11.y + 0.6);
+        ctx.lineTo(p01.x, p01.y + 0.6);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+
+    // 3. Dry valley stream lines in Stage 1 (fade out as water floods)
+    if (wl < 0.24) {
+      var streamAlpha = Math.max(0, 1 - (wl - 0.06) / 0.18);
+      ctx.save();
+      ctx.globalAlpha = streamAlpha * 0.65;
+      ctx.strokeStyle = pal.seaShallow;
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = "round";
+      drawValleyStream([
+        [0.26, 0.36], [0.35, 0.37], [0.43, 0.36], [0.54, 0.38], [0.68, 0.42]
+      ]);
+      drawValleyStream([
+        [0.28, 0.60], [0.36, 0.64], [0.45, 0.66], [0.57, 0.68], [0.70, 0.71]
+      ]);
+      ctx.restore();
+    }
+
+    // 4. Water sparkle ripples when water is present
+    if (wl > 0.10) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.42)";
+      ctx.lineWidth = 1.6;
+      ctx.lineCap = "round";
+      var rippleSeeds = [
+        [0.44, 0.36], [0.56, 0.41], [0.39, 0.64], [0.53, 0.66],
+        [0.77, 0.46], [0.64, 0.73], [0.83, 0.69], [0.72, 0.25], [0.48, 0.74]
+      ];
+      for (var i = 0; i < rippleSeeds.length; i++) {
+        var ru = rippleSeeds[i][0];
+        var rv = rippleSeeds[i][1];
+        if (sampleHeight(ru, rv) < wl - 0.03) {
+          var rp = project(ru, rv, wl);
+          var shift = Math.sin(state.wavePhase * 2.2 + i * 1.4) * 5;
+          ctx.beginPath();
+          ctx.moveTo(rp.x - 10 + shift, rp.y);
+          ctx.quadraticCurveTo(rp.x + shift, rp.y - 2.5, rp.x + 10 + shift, rp.y);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    // 5. Little boats & seagulls in Stage 3 (when bays & archipelago are formed)
+    if (wl > 0.31) {
+      var lifeAlpha = Math.min(1, (wl - 0.31) / 0.06);
+      ctx.save();
+      ctx.globalAlpha = lifeAlpha;
+      var bob1 = Math.sin(state.wavePhase * 2.6) * 2;
+      var pBoat1 = project(0.54 + Math.sin(state.wavePhase * 0.35) * 0.02, 0.43, wl);
+      drawLittleBoat(pBoat1.x, pBoat1.y + bob1, pal.boatHull, pal.boatSail);
+
+      var bob2 = Math.cos(state.wavePhase * 2.3 + 1.0) * 2;
+      var pBoat2 = project(0.75 + Math.cos(state.wavePhase * 0.28) * 0.02, 0.67, wl);
+      drawLittleBoat(pBoat2.x, pBoat2.y + bob2, pal.boatHull, pal.boatSail);
+      ctx.restore();
+    }
+
+    // 6. Front Cross-Section Cutaway Block (shows soil + rising sea water level clearly)
+    drawFrontCutaway(wl, pal);
+
+    ctx.restore();
+  }
+
+  function drawCloud(x, y, s) {
+    ctx.save();
+    ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
+    ctx.translate(x, y);
+    ctx.scale(s, s);
+    ctx.beginPath();
+    ctx.arc(0, 0, 16, 0, Math.PI * 2);
+    ctx.arc(18, -5, 20, 0, Math.PI * 2);
+    ctx.arc(38, 0, 15, 0, Math.PI * 2);
+    ctx.arc(18, 6, 16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawValleyStream(pts) {
+    ctx.beginPath();
+    for (var i = 0; i < pts.length; i++) {
+      var u = pts[i][0];
+      var v = pts[i][1];
+      var p = project(u, v, sampleHeight(u, v) + 0.005);
+      if (i === 0) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    }
+    ctx.stroke();
+  }
+
+  function drawLittleBoat(x, y, hullColor, sailColor) {
+    ctx.save();
+    ctx.translate(x, y);
+    // Hull
+    ctx.fillStyle = hullColor;
+    ctx.beginPath();
+    ctx.moveTo(-10, 0);
+    ctx.lineTo(10, 0);
+    ctx.lineTo(7, 5);
+    ctx.lineTo(-7, 5);
+    ctx.closePath();
+    ctx.fill();
+    // Sail
+    ctx.fillStyle = sailColor;
+    ctx.beginPath();
+    ctx.moveTo(0, -1);
+    ctx.lineTo(0, -12);
+    ctx.lineTo(8, -2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawFrontCutaway(wl, pal) {
+    var baseBottomY = 532;
+    var r = GRID_ROWS - 1;
+
+    // 1. Soil / Rock cutaway silhouette
+    ctx.beginPath();
+    var pStart = project(0, 1, heightMap[r * GRID_COLS]);
+    ctx.moveTo(pStart.x, baseBottomY);
+    for (var c = 0; c < GRID_COLS; c++) {
+      var u = c / (GRID_COLS - 1);
+      var p = project(u, 1, heightMap[r * GRID_COLS + c]);
+      ctx.lineTo(p.x, p.y);
+    }
+    var pEnd = project(1, 1, heightMap[r * GRID_COLS + GRID_COLS - 1]);
+    ctx.lineTo(pEnd.x, baseBottomY);
+    ctx.closePath();
+
+    var soilGrad = ctx.createLinearGradient(0, 440, 0, baseBottomY);
+    soilGrad.addColorStop(0, pal.soilTop);
+    soilGrad.addColorStop(1, pal.rockFront);
+    ctx.fillStyle = soilGrad;
+    ctx.fill();
+
+    // 2. Water cross-section where sea sits above front terrain
+    if (wl > 0.04) {
+      ctx.save();
+      ctx.beginPath();
+      var pW0 = project(0, 1, wl);
+      var pW1 = project(1, 1, wl);
+      ctx.moveTo(pW0.x, pW0.y);
+      ctx.lineTo(pW1.x, pW1.y);
+      ctx.lineTo(pEnd.x, baseBottomY);
+      ctx.lineTo(pStart.x, baseBottomY);
+      ctx.closePath();
+      ctx.clip();
+
+      // Draw translucent sea over the lower terrain pockets only
+      ctx.beginPath();
+      ctx.moveTo(pW0.x, pW0.y);
+      ctx.lineTo(pW1.x, pW1.y);
+      for (var c2 = GRID_COLS - 1; c2 >= 0; c2--) {
+        var u2 = c2 / (GRID_COLS - 1);
+        var h2 = heightMap[r * GRID_COLS + c2];
+        var p2 = project(u2, 1, Math.min(h2, wl));
+        ctx.lineTo(p2.x, p2.y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = state.cvd ? "rgba(0, 114, 178, 0.78)" : "rgba(15, 123, 138, 0.78)";
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Crisp bottom rim
+    ctx.strokeStyle = "rgba(0, 0, 0, 0.25)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(pStart.x, baseBottomY);
+    ctx.lineTo(pEnd.x, baseBottomY);
+    ctx.stroke();
+  }
+
+  // --- SVG Callout Labels ---
+  function renderSvgLabels() {
+    var pack = getLangPack();
+    var L = pack.labels;
+    var pal = getPalette();
+    var st = state.stage;
+    var cvd = state.cvd;
+
+    function badge(x, y, tx, ty, text, bg, symbol) {
+      var labelText = cvd && symbol ? (symbol + " " + text) : text;
+      var approxW = Math.max(84, labelText.length * 10.5 + 26);
+      var h = 30;
+      var bx = Math.max(10, Math.min(1000 - approxW - 10, x - approxW / 2));
+      var by = Math.max(10, Math.min(545 - h, y - h / 2));
+      return (
+        '<g class="svg-label-group">' +
+          '<line x1="' + x + '" y1="' + y + '" x2="' + tx + '" y2="' + ty + '" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>' +
+          '<line x1="' + x + '" y1="' + y + '" x2="' + tx + '" y2="' + ty + '" stroke="' + bg + '" stroke-width="2.2" stroke-linecap="round"/>' +
+          '<circle cx="' + tx + '" cy="' + ty + '" r="5" fill="' + bg + '" stroke="#FFFFFF" stroke-width="2"/>' +
+          '<rect x="' + bx + '" y="' + by + '" width="' + approxW + '" height="' + h + '" rx="15" fill="' + bg + '" stroke="#FFFFFF" stroke-width="2"/>' +
+          '<text x="' + (bx + approxW / 2) + '" y="' + (by + 20) + '" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="800" font-family="Pretendard, Noto Sans KR, Malgun Gothic, sans-serif">' + escapeXml(labelText) + '</text>' +
+        '</g>'
+      );
+    }
+
+    var html = '<defs>' +
+      '<marker id="flowArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">' +
+        '<path d="M 0 1 L 10 5 L 0 9 z" fill="' + pal.arrow + '"/>' +
+      '</marker>' +
+    '</defs>';
+
+    if (st === 0) {
+      var pPeak = project(0.18, 0.24, sampleHeight(0.18, 0.24));
+      var pPeak2 = project(0.66, 0.52, sampleHeight(0.66, 0.52));
+      var pVal = project(0.41, 0.36, sampleHeight(0.41, 0.36));
+      html += badge(220, 42, pPeak.x, pPeak.y, L.mountain, pal.badgePeninsula, "▲");
+      html += badge(680, 150, pPeak2.x, pPeak2.y, L.mountain, pal.badgePeninsula, "▲");
+      html += badge(475, 290, pVal.x, pVal.y, L.valley, pal.badgeNeutral, "▼");
+    } else if (st === 1) {
+      // Animated water inflow arrows from ocean into valleys
+      var pA1 = project(0.60, 0.38, state.waterLevel + 0.02);
+      var pA2 = project(0.39, 0.36, state.waterLevel + 0.02);
+      var pB1 = project(0.58, 0.68, state.waterLevel + 0.02);
+      var pB2 = project(0.35, 0.64, state.waterLevel + 0.02);
+      html += '<path d="M ' + pA1.x + ' ' + pA1.y + ' Q ' + ((pA1.x + pA2.x) / 2) + ' ' + (pA1.y - 18) + ' ' + pA2.x + ' ' + pA2.y + '" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/>';
+      html += '<path d="M ' + pA1.x + ' ' + pA1.y + ' Q ' + ((pA1.x + pA2.x) / 2) + ' ' + (pA1.y - 18) + ' ' + pA2.x + ' ' + pA2.y + '" fill="none" stroke="' + pal.arrow + '" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="8 6" marker-end="url(#flowArrow)"/>';
+
+      html += '<path d="M ' + pB1.x + ' ' + pB1.y + ' Q ' + ((pB1.x + pB2.x) / 2) + ' ' + (pB1.y - 16) + ' ' + pB2.x + ' ' + pB2.y + '" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/>';
+      html += '<path d="M ' + pB1.x + ' ' + pB1.y + ' Q ' + ((pB1.x + pB2.x) / 2) + ' ' + (pB1.y - 16) + ' ' + pB2.x + ' ' + pB2.y + '" fill="none" stroke="' + pal.arrow + '" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="8 6" marker-end="url(#flowArrow)"/>';
+
+      html += badge(515, 115, (pA1.x + pA2.x) / 2, pA1.y - 12, L.inflow, pal.badgeRias, "→");
+    } else {
+      // Stage 3: Key Geography Terms (Peninsula, Bay, Rias Coast, Archipelago)
+      var ptPen = project(0.20, 0.30, sampleHeight(0.20, 0.30));
+      var ptBay = project(0.41, 0.36, state.waterLevel);
+      var ptRias = project(0.38, 0.61, state.waterLevel + 0.01);
+      var ptArch = project(0.75, 0.45, sampleHeight(0.75, 0.45));
+
+      html += badge(185, 76, ptPen.x, ptPen.y, L.peninsula, pal.badgePeninsula, "■");
+      html += badge(510, 92, ptBay.x, ptBay.y, L.bay, pal.badgeBay, "●");
+      html += badge(285, 442, ptRias.x, ptRias.y, L.rias, pal.badgeRias, "▲");
+      html += badge(785, 132, ptArch.x, ptArch.y, L.archipelago, pal.badgeArch, "◆");
+    }
+
+    svgOverlay.innerHTML = html;
+  }
+
+  function escapeXml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // --- UI Sync ---
+  var lastRenderedStage = -1;
+  var lastRenderedLang = "";
+  var lastRenderedCvd = null;
+
+  function syncUI(force) {
+    var pack = getLangPack();
+    var st = state.stage;
+
+    if (force || lastRenderedLang !== state.lang) {
+      uiTitle.textContent = pack.title;
+      uiSeaLabel.textContent = pack.seaLevel;
+      uiRestartLabel.textContent = pack.restart;
+      for (var i = 0; i < 3; i++) {
+        var el = document.getElementById("uiStageBtn" + i);
+        if (el) el.textContent = pack.stageNames[i];
+        stageBtns[i].setAttribute("data-short", pack.stageBadge(i + 1));
+      }
+      document.documentElement.lang = state.lang === "en" ? "en" : "ko";
+    }
+
+    uiPlayLabel.textContent = state.playing ? pack.pause : pack.play;
+    iconPause.style.display = state.playing ? "block" : "none";
+    iconPlay.style.display = state.playing ? "none" : "block";
+    progressFill.style.width = (state.progress * 100).toFixed(1) + "%";
+
+    if (force || lastRenderedStage !== st || lastRenderedLang !== state.lang || lastRenderedCvd !== state.cvd) {
+      stagePill.textContent = pack.stageCount(st + 1);
+      captionBadge.textContent = pack.stageBadge(st + 1);
+      captionText.textContent = pack.captions[st];
+
+      for (var j = 0; j < stageBtns.length; j++) {
+        stageBtns[j].classList.toggle("active", j === st);
+      }
+      renderSvgLabels();
+      lastRenderedStage = st;
+      lastRenderedLang = state.lang;
+      lastRenderedCvd = state.cvd;
+    }
+  }
+
+  // --- Main Loop ---
+  function tick(ts) {
+    if (!state.lastTs) state.lastTs = ts;
+    var dt = Math.min(0.05, (ts - state.lastTs) / 1000);
+    state.lastTs = ts;
+
+    state.wavePhase += dt;
+
+    if (state.playing) {
+      state.progress += dt / state.totalDuration;
+      if (state.progress >= 1) {
+        state.progress = 1;
+        state.playing = false;
+      }
+    }
+
+    state.waterLevel = computeWaterLevel(state.progress);
+    state.stage = computeStageFromProgress(state.progress);
+
+    renderScene();
+    syncUI(false);
+    requestAnimationFrame(tick);
+  }
+
+  // --- Controls ---
+  btnPlayPause.addEventListener("click", function () {
+    if (state.progress >= 1) {
+      state.progress = 0;
+      state.playing = true;
+    } else {
+      state.playing = !state.playing;
+    }
+    syncUI(true);
+  });
+
+  btnRestart.addEventListener("click", function () {
+    state.progress = 0;
+    state.playing = true;
+    syncUI(true);
+  });
+
+  var stageAnchors = [0.02, 0.48, 0.90];
+  stageBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var idx = parseInt(btn.getAttribute("data-stage"), 10);
+      state.progress = stageAnchors[idx];
+      state.waterLevel = computeWaterLevel(state.progress);
+      state.stage = idx;
+      syncUI(true);
+    });
+  });
+
+  // --- Parent Frame Messaging (set-cvd, set-lang) ---
+  window.addEventListener("message", function (ev) {
+    var d = ev && ev.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "set-cvd") {
+      var enabled = Boolean(d.cvd !== undefined ? d.cvd : d.enabled);
+      state.cvd = enabled;
+      document.body.classList.toggle("cvd-mode", enabled);
+      syncUI(true);
+    } else if (d.type === "set-lang" && typeof d.lang === "string") {
+      state.lang = d.lang;
+      syncUI(true);
+    }
+  });
+
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
+  syncUI(true);
+  requestAnimationFrame(tick);
+})();
+<\/script>
+</body>
+</html>
+</script>
+<script type="text/plain" id="motion-yeosu-transport.html">
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>돌산대교가 놓이기 전과 후, 돌산갓은 어떻게 시장에 갔을까?</title>
+<style>
+  :root {
+    --teal: #0F7B8A;
+    --teal-dark: #0B4F5A;
+    --teal-soft: #E6F4F6;
+    --paper: #FCFBF7;
+    --paper-deep: #F3EFE4;
+    --coral: #E05A4F;
+    --coral-soft: #FDECEB;
+    --sun: #F4B942;
+    --ink: #1D2A30;
+    --ink-muted: #51656E;
+    --border: #D9E2E5;
+  }
+
+  body.cvd-mode {
+    --teal: #0072B2;
+    --teal-dark: #004A75;
+    --teal-soft: #E5F1FA;
+    --coral: #D55E00;
+    --coral-soft: #FDF0E6;
+    --sun: #E69F00;
+    --ink: #111827;
+    --ink-muted: #374151;
+    --border: #9CA3AF;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100dvh;
+    padding: clamp(6px, 1.1vh, 11px) clamp(8px, 1.5vw, 15px);
+    gap: clamp(5px, 0.9vh, 9px);
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 6px 12px;
+    flex-wrap: wrap;
+  }
+
+  .title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 200px;
+  }
+
+  .title-icon {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: var(--teal-soft);
+    border-radius: 8px;
+    color: var(--teal-dark);
+  }
+
+  .title-text {
+    font-size: clamp(12.5px, 1.65vw, 15.5px);
+    font-weight: 800;
+    color: var(--teal-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mode-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--paper-deep);
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: clamp(11px, 1.25vw, 12.5px);
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .mode-btn.active {
+    background: var(--teal);
+    color: #FFFFFF;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Canvas Stage */
+  .stage-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  canvas#compareCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Real-time Time Comparison Bars */
+  .meter-panel {
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    padding: clamp(6px, 0.9vh, 9px) 12px;
+  }
+
+  .meter-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .meter-card.dimmed {
+    opacity: 0.35;
+  }
+
+  .meter-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: clamp(11px, 1.25vw, 12.5px);
+    font-weight: 800;
+  }
+
+  .meter-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dot-past {
+    color: var(--coral);
+  }
+
+  .dot-present {
+    color: var(--teal);
+  }
+
+  .meter-time {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .meter-track {
+    width: 100%;
+    height: 10px;
+    background: var(--paper-deep);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .meter-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+  }
+
+  .meter-fill.past {
+    background: var(--coral);
+  }
+
+  .meter-fill.present {
+    background: var(--teal);
+  }
+
+  /* Bottom Bar: Caption + Controls */
+  .bottom-row {
+    flex-shrink: 0;
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .caption-box {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: clamp(6px, 0.9vh, 9px) 12px;
+  }
+
+  .caption-text {
+    font-size: clamp(12px, 1.4vw, 14px);
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .ctrl-group {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1.5px solid var(--border);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: clamp(11.5px, 1.3vw, 13px);
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .btn:hover {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    border-color: var(--teal-dark);
+    color: #FFFFFF;
+  }
+
+  .btn-primary:hover {
+    background: var(--teal-dark);
+    color: #FFFFFF;
+  }
+
+  @media (max-width: 640px) {
+    .bottom-row {
+      flex-direction: column;
+    }
+    .ctrl-group {
+      justify-content: flex-end;
+    }
+    .meter-panel {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <header class="header">
+    <div class="title-wrap">
+      <div class="title-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 16h20"/>
+          <path d="M6 16V6l6 10"/>
+          <path d="M18 16V6l-6 10"/>
+          <path d="M2 20c2-1.2 4-1.2 6 0s4 1.2 6 0 4-1.2 6 0"/>
+        </svg>
+      </div>
+      <h1 class="title-text" id="uiTitle">돌산대교가 놓이기 전과 후, 돌산갓은 어떻게 시장에 갔을까?</h1>
+    </div>
+
+    <div class="mode-tabs" role="tablist" aria-label="보기 모드">
+      <button type="button" class="mode-btn active" data-mode="both" id="modeBoth">함께 비교</button>
+      <button type="button" class="mode-btn" data-mode="past" id="modePast">1970년대 나룻배</button>
+      <button type="button" class="mode-btn" data-mode="present" id="modePresent">오늘날 돌산대교</button>
+    </div>
+  </header>
+
+  <!-- Main Comparison Canvas -->
+  <main class="stage-wrap" id="stageWrap">
+    <canvas id="compareCanvas"></canvas>
+  </main>
+
+  <!-- Real-time Elapsed Time Comparison -->
+  <section class="meter-panel" aria-label="소요 시간 비교">
+    <div class="meter-card" id="meterPastCard">
+      <div class="meter-head">
+        <span class="meter-name dot-past" id="labelPastMeter">1970년대 나룻배</span>
+        <span class="meter-time dot-past" id="timePast">0분</span>
+      </div>
+      <div class="meter-track">
+        <div class="meter-fill past" id="barPast"></div>
+      </div>
+    </div>
+
+    <div class="meter-card" id="meterPresentCard">
+      <div class="meter-head">
+        <span class="meter-name dot-present" id="labelPresentMeter">오늘날 돌산대교</span>
+        <span class="meter-time dot-present" id="timePresent">0분</span>
+      </div>
+      <div class="meter-track">
+        <div class="meter-fill present" id="barPresent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Caption & Controls -->
+  <footer class="bottom-row">
+    <div class="caption-box" aria-live="polite">
+      <p class="caption-text" id="captionText">돌산 밭에서 갓을 수확해 동시에 시장으로 출발합니다.</p>
+    </div>
+    <div class="ctrl-group">
+      <button type="button" class="btn btn-primary" id="btnPlayPause">
+        <svg id="iconPause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        <svg id="iconPlay" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none"><polygon points="6,4 20,12 6,20"/></svg>
+        <span id="uiPlayLabel">일시정지</span>
+      </button>
+      <button type="button" class="btn" id="btnReplay">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+        <span id="uiReplayLabel">다시 보기</span>
+      </button>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var I18N = {
+    ko: {
+      title: "돌산대교가 놓이기 전과 후, 돌산갓은 어떻게 시장에 갔을까?",
+      modes: { both: "함께 비교", past: "1970년대 나룻배", present: "오늘날 돌산대교" },
+      play: "재생",
+      pause: "일시정지",
+      replay: "다시 보기",
+      pastTrack: "1970년대 나룻배",
+      presentTrack: "오늘날 돌산대교",
+      minutes: function (m) { return m + "분"; },
+      pastDone: "90분 (도착)",
+      presentDone: "15분 (도착 완료!)",
+      nodes: {
+        field: "돌산 밭",
+        pier: "나루터",
+        sea: "바다 건넘",
+        bridge: "돌산대교",
+        port: "여수항 하역",
+        market: "여수 시장"
+      },
+      statusPast: {
+        harvest: "갓 수확 중",
+        wait: "배 기다리는 중...",
+        ferry: "나룻배로 건너는 중",
+        unload: "여수항에서 내리는 중",
+        done: "시장 도착 (오래 걸림)"
+      },
+      statusPresent: {
+        harvest: "갓 수확 및 적재",
+        bridge: "돌산대교를 빠르게 건너는 중",
+        done: "시장 도착! (빠르고 신선함)"
+      },
+      captions: {
+        start: "돌산 밭에서 신선한 돌산갓을 수확해 동시에 여수 시장으로 출발합니다.",
+        midBoth: "오늘날 트럭은 돌산대교를 건너 벌써 도착했지만, 1970년대에는 나루터에서 배를 기다려야 했습니다.",
+        lateBoth: "1970년대에는 나룻배로 바다를 건너 여수항에서 다시 짐을 내려 시장까지 옮겨야 했습니다.",
+        endBoth: "돌산대교가 놓인 뒤 배를 기다리지 않고 바로 갈 수 있어, 돌산갓을 6배나 빠르고 신선하게 전할 수 있습니다.",
+        pastOnly: "1970년대에는 나루터에서 배를 기다리고 여수항에서 다시 옮겨 실어야 해서 약 90분이 걸렸습니다.",
+        presentOnly: "오늘날에는 트럭에 갓을 싣고 돌산대교를 바로 건너 약 15분 만에 신선하게 시장에 도착합니다."
+      }
+    },
+    "ko-easy": {
+      title: "돌산대교 전과 후, 돌산갓은 어떻게 시장에 갔을까?",
+      modes: { both: "같이 보기", past: "옛날 나룻배", present: "오늘날 돌산대교" },
+      play: "재생",
+      pause: "잠깐 멈춤",
+      replay: "다시 보기",
+      pastTrack: "1970년대 나룻배",
+      presentTrack: "오늘날 돌산대교",
+      minutes: function (m) { return m + "분"; },
+      pastDone: "90분 (도착)",
+      presentDone: "15분 (먼저 도착!)",
+      nodes: {
+        field: "돌산 밭",
+        pier: "나루터",
+        sea: "바다",
+        bridge: "돌산대교",
+        port: "여수항",
+        market: "시장"
+      },
+      statusPast: {
+        harvest: "갓을 따요",
+        wait: "배를 기다려요",
+        ferry: "배를 타고 건너요",
+        unload: "짐을 내려요",
+        done: "시장 도착 (오래 걸려요)"
+      },
+      statusPresent: {
+        harvest: "트럭에 실어요",
+        bridge: "다리를 씽씽 건너요",
+        done: "시장 도착! (빠르고 신선해요)"
+      },
+      captions: {
+        start: "돌산 밭에서 갓을 따서 옛날과 오늘날이 함께 출발합니다.",
+        midBoth: "트럭은 돌산대교를 건너 벌써 도착했는데, 옛날에는 배를 기다려야 했습니다.",
+        lateBoth: "옛날에는 배를 타고 건넌 뒤 항구에서 또 짐을 내려야 했습니다.",
+        endBoth: "돌산대교 덕분에 배를 기다리지 않고 훨씬 빠르고 신선하게 시장에 갈 수 있습니다.",
+        pastOnly: "옛날에는 배를 기다리고 짐을 옮기느라 90분이나 걸렸습니다.",
+        presentOnly: "오늘날에는 돌산대교를 바로 건너 15분 만에 시장에 도착합니다."
+      }
+    },
+    en: {
+      title: "Before & After Dolsan Bridge: How Did Dolsan-gat Reach the Market?",
+      modes: { both: "Compare Both", past: "1970s Ferry", present: "Today's Bridge" },
+      play: "Play",
+      pause: "Pause",
+      replay: "Replay",
+      pastTrack: "1970s Ferry",
+      presentTrack: "Today's Dolsan Bridge",
+      minutes: function (m) { return m + " min"; },
+      pastDone: "90 min (Arrived)",
+      presentDone: "15 min (Arrived!)",
+      nodes: {
+        field: "Dolsan Farm",
+        pier: "Ferry Pier",
+        sea: "Sea Crossing",
+        bridge: "Dolsan Bridge",
+        port: "Yeosu Port",
+        market: "Market"
+      },
+      statusPast: {
+        harvest: "Harvesting",
+        wait: "Waiting for ferry...",
+        ferry: "Crossing by ferry",
+        unload: "Unloading at port",
+        done: "Arrived (Took long)"
+      },
+      statusPresent: {
+        harvest: "Loading truck",
+        bridge: "Crossing Dolsan Bridge",
+        done: "Arrived! (Fast & Fresh)"
+      },
+      captions: {
+        start: "Fresh Dolsan-gat mustard greens leave the farm at the same time in both eras.",
+        midBoth: "Today's truck already crossed Dolsan Bridge, while the 1970s farmer waits for the ferry.",
+        lateBoth: "In the 1970s, goods had to cross by boat and be unloaded again at Yeosu Port.",
+        endBoth: "With Dolsan Bridge, trucks deliver Dolsan-gat 6 times faster and much fresher without waiting.",
+        pastOnly: "In the 1970s, waiting for the ferry and unloading at the port took about 90 minutes.",
+        presentOnly: "Today, trucks drive straight across Dolsan Bridge and reach the market in just 15 minutes."
+      }
+    }
+  };
+
+  var state = {
+    lang: "ko",
+    cvd: false,
+    mode: "both", // "both" | "past" | "present"
+    playing: true,
+    // simMin: 0 -> 90 simulated minutes over 14 seconds real time
+    simMin: 0,
+    maxMin: 90,
+    realDuration: 13.5,
+    wavePhase: 0,
+    lastTs: 0
+  };
+
+  function getPack() {
+    if (I18N[state.lang]) return I18N[state.lang];
+    return state.lang && state.lang.indexOf("ko") === 0 ? I18N.ko : I18N.en;
+  }
+
+  function getPalette() {
+    if (state.cvd) {
+      return {
+        bgPast: "#FCF7F0",
+        bgPresent: "#F0F7FC",
+        skyPast: "#F5EBDD",
+        skyPresent: "#E1F0FA",
+        land: "#D6B24C",
+        landDark: "#A68422",
+        field: "#E69F00",
+        sea: "#0072B2",
+        seaLight: "#56B4E9",
+        road: "#4B5563",
+        bridge: "#004A75",
+        bridgeCable: "#0072B2",
+        pastAccent: "#D55E00",
+        presentAccent: "#0072B2",
+        sun: "#E69F00",
+        ink: "#111827",
+        muted: "#4B5563",
+        wood: "#8C4A1C",
+        truckBody: "#0072B2",
+        truckCargo: "#F0E442",
+        marketRoof: "#CC79A7"
+      };
+    }
+    return {
+      bgPast: "#FCF9F2",
+      bgPresent: "#F3FAFB",
+      skyPast: "#F7EFE0",
+      skyPresent: "#E2F3F6",
+      land: "#89B768",
+      landDark: "#5A8A45",
+      field: "#4B8E42",
+      sea: "#0F7B8A",
+      seaLight: "#3FA7B6",
+      road: "#54636B",
+      bridge: "#0B4F5A",
+      bridgeCable: "#0F7B8A",
+      pastAccent: "#E05A4F",
+      presentAccent: "#0F7B8A",
+      sun: "#F4B942",
+      ink: "#1D2A30",
+      muted: "#51656E",
+      wood: "#9A6237",
+      truckBody: "#0F7B8A",
+      truckCargo: "#82C066",
+      marketRoof: "#E05A4F"
+    };
+  }
+
+  // DOM
+  var canvas = document.getElementById("compareCanvas");
+  var ctx = canvas.getContext("2d");
+  var stageWrap = document.getElementById("stageWrap");
+
+  var uiTitle = document.getElementById("uiTitle");
+  var modeBtns = Array.prototype.slice.call(document.querySelectorAll(".mode-btn"));
+  var meterPastCard = document.getElementById("meterPastCard");
+  var meterPresentCard = document.getElementById("meterPresentCard");
+  var labelPastMeter = document.getElementById("labelPastMeter");
+  var labelPresentMeter = document.getElementById("labelPresentMeter");
+  var timePast = document.getElementById("timePast");
+  var timePresent = document.getElementById("timePresent");
+  var barPast = document.getElementById("barPast");
+  var barPresent = document.getElementById("barPresent");
+  var captionText = document.getElementById("captionText");
+  var btnPlayPause = document.getElementById("btnPlayPause");
+  var iconPlay = document.getElementById("iconPlay");
+  var iconPause = document.getElementById("iconPause");
+  var uiPlayLabel = document.getElementById("uiPlayLabel");
+  var btnReplay = document.getElementById("btnReplay");
+  var uiReplayLabel = document.getElementById("uiReplayLabel");
+
+  function resizeCanvas() {
+    var rect = stageWrap.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+  }
+
+  // --- Journey Kinematics ---
+  // Virtual horizontal coordinates:
+  // Farm: x=105 | Pier / Bridge Start: x=290 | Strait: 290..650 | Port / Bridge End: x=650 | Market: x=890
+  function getPastState(min) {
+    // 0..10: Farm -> Pier (walk/cart)
+    // 10..42: Waiting at Pier (clock spins, ferry approaches)
+    // 42..70: Ferry crosses sea (290 -> 650)
+    // 70..80: Unload at Yeosu Port (650 -> 690)
+    // 80..90: Carry to Market (690 -> 890)
+    if (min < 10) {
+      var t = min / 10;
+      return { phase: "harvest", x: 105 + t * 170, waiting: false, ferryX: 628 };
+    }
+    if (min < 42) {
+      var tw = (min - 10) / 32;
+      return { phase: "wait", x: 275, waiting: true, waitRatio: tw, ferryX: 628 - tw * 313 };
+    }
+    if (min < 70) {
+      var tf = (min - 42) / 28;
+      var fx = 315 + tf * 315;
+      return { phase: "ferry", x: fx, waiting: false, ferryX: fx };
+    }
+    if (min < 80) {
+      var tu = (min - 70) / 10;
+      return { phase: "unload", x: 650 + tu * 45, waiting: false, ferryX: 630 };
+    }
+    var tm = Math.min(1, (min - 80) / 10);
+    return { phase: min >= 90 ? "done" : "unload", x: 695 + tm * 195, waiting: false, ferryX: 630 };
+  }
+
+  function getPresentState(min) {
+    // 0..3: Farm load (105 -> 195)
+    // 3..15: Truck drives smoothly across Dolsan Bridge straight to Market (195 -> 890)
+    // 15..90: Arrived & fresh!
+    if (min < 3) {
+      var t = min / 3;
+      return { phase: "harvest", x: 105 + t * 90, arrived: false };
+    }
+    if (min < 15) {
+      var tb = (min - 3) / 12;
+      return { phase: "bridge", x: 195 + tb * 695, arrived: false };
+    }
+    return { phase: "done", x: 890, arrived: true };
+  }
+
+  // --- Drawing Helpers ---
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function drawPill(x, y, text, bg, fg, alignLeft) {
+    ctx.save();
+    ctx.font = "800 13px Pretendard, Noto Sans KR, Malgun Gothic, sans-serif";
+    var tw = ctx.measureText(text).width;
+    var pw = tw + 20;
+    var ph = 26;
+    var rx = alignLeft ? x : x - pw / 2;
+    var ry = y - ph / 2;
+    roundRect(rx, ry, pw, ph, 13);
+    ctx.fillStyle = bg;
+    ctx.fill();
+    ctx.fillStyle = fg;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, rx + pw / 2, y + 0.5);
+    ctx.restore();
+  }
+
+  function drawDolsanFarm(x, groundY, pal) {
+    ctx.save();
+    // Green furrows of Dolsan-gat
+    ctx.fillStyle = pal.field;
+    for (var row = 0; row < 3; row++) {
+      var ry = groundY - 4 + row * 7;
+      for (var i = 0; i < 6; i++) {
+        ctx.beginPath();
+        ctx.arc(x - 42 + i * 16, ry, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    // Small barn / storage roof
+    ctx.fillStyle = "#FCFBF7";
+    ctx.strokeStyle = pal.ink;
+    ctx.lineWidth = 1.5;
+    ctx.fillRect(x - 56, groundY - 30, 28, 22);
+    ctx.strokeRect(x - 56, groundY - 30, 28, 22);
+    ctx.fillStyle = pal.pastAccent;
+    ctx.beginPath();
+    ctx.moveTo(x - 60, groundY - 30);
+    ctx.lineTo(x - 42, groundY - 44);
+    ctx.lineTo(x - 24, groundY - 30);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawMarket(x, groundY, pal, arrived) {
+    ctx.save();
+    // Market building
+    ctx.fillStyle = "#FFFFFF";
+    ctx.strokeStyle = pal.ink;
+    ctx.lineWidth = 1.8;
+    roundRect(x - 32, groundY - 44, 68, 44, 5);
+    ctx.fill();
+    ctx.stroke();
+
+    // Striped awning
+    var stripes = 5;
+    var sw = 74 / stripes;
+    for (var i = 0; i < stripes; i++) {
+      ctx.fillStyle = i % 2 === 0 ? pal.marketRoof : "#FCFBF7";
+      ctx.fillRect(x - 35 + i * sw, groundY - 48, sw, 14);
+    }
+    ctx.strokeStyle = pal.ink;
+    ctx.lineWidth = 1.4;
+    ctx.strokeRect(x - 35, groundY - 48, 74, 14);
+
+    // Door & stall display
+    ctx.fillStyle = pal.sun;
+    ctx.fillRect(x - 20, groundY - 22, 18, 22);
+    ctx.fillStyle = pal.field;
+    ctx.beginPath();
+    ctx.arc(x + 14, groundY - 12, 8, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Arrival check sparkle
+    if (arrived) {
+      var pulse = 1 + Math.sin(state.wavePhase * 5) * 0.08;
+      ctx.save();
+      ctx.translate(x + 2, groundY - 64);
+      ctx.scale(pulse, pulse);
+      ctx.fillStyle = pal.presentAccent;
+      ctx.beginPath();
+      ctx.arc(0, 0, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(-5, 0);
+      ctx.lineTo(-1, 4);
+      ctx.lineTo(6, -4);
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawWaitingClock(x, y, ratio, pal) {
+    ctx.save();
+    ctx.translate(x, y);
+    // Outer ring
+    ctx.fillStyle = "#FFFFFF";
+    ctx.strokeStyle = pal.pastAccent;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(0, 0, 20, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Elapsed wedge
+    ctx.fillStyle = state.cvd ? "rgba(213, 94, 0, 0.25)" : "rgba(224, 90, 79, 0.25)";
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.arc(0, 0, 17, -Math.PI / 2, -Math.PI / 2 + ratio * Math.PI * 2);
+    ctx.closePath();
+    ctx.fill();
+
+    // Spinning minute hand
+    var ang = -Math.PI / 2 + ratio * Math.PI * 6;
+    ctx.strokeStyle = pal.ink;
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(Math.cos(ang) * 12, Math.sin(ang) * 12);
+    ctx.stroke();
+
+    // Hour hand
+    var angH = -Math.PI / 2 + ratio * Math.PI * 1.2;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(Math.cos(angH) * 8, Math.sin(angH) * 8);
+    ctx.stroke();
+
+    ctx.fillStyle = pal.pastAccent;
+    ctx.beginPath();
+    ctx.arc(0, 0, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawFerry(x, seaY, hasCargo, pal) {
+    var bob = Math.sin(state.wavePhase * 3.5) * 2.5;
+    ctx.save();
+    ctx.translate(x, seaY + bob);
+
+    // Cabin
+    ctx.fillStyle = "#FCFBF7";
+    ctx.strokeStyle = pal.ink;
+    ctx.lineWidth = 1.6;
+    roundRect(-14, -22, 24, 15, 3);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = pal.seaLight;
+    ctx.fillRect(-10, -19, 14, 7);
+
+    // Cargo baskets of Dolsan-gat
+    if (hasCargo) {
+      ctx.fillStyle = pal.wood;
+      ctx.fillRect(12, -14, 16, 8);
+      ctx.fillStyle = pal.field;
+      ctx.beginPath();
+      ctx.arc(20, -15, 6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Wooden hull
+    ctx.fillStyle = pal.wood;
+    ctx.beginPath();
+    ctx.moveTo(-30, -8);
+    ctx.lineTo(34, -8);
+    ctx.lineTo(25, 6);
+    ctx.lineTo(-24, 6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = pal.ink;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    // Accent stripe
+    ctx.fillStyle = pal.pastAccent;
+    ctx.fillRect(-26, -5, 55, 3.5);
+    ctx.restore();
+  }
+
+  function drawBasketCart(x, groundY, pal) {
+    ctx.save();
+    ctx.translate(x, groundY);
+    // Wooden handcart
+    ctx.fillStyle = pal.wood;
+    ctx.fillRect(-16, -15, 28, 9);
+    // Green Dolsan-gat mound
+    ctx.fillStyle = pal.field;
+    ctx.beginPath();
+    ctx.arc(-8, -17, 7, 0, Math.PI * 2);
+    ctx.arc(2, -18, 8, 0, Math.PI * 2);
+    ctx.fill();
+    // Wheel
+    ctx.fillStyle = pal.ink;
+    ctx.beginPath();
+    ctx.arc(-2, -4, 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawTruck(x, roadY, pal) {
+    ctx.save();
+    ctx.translate(x, roadY);
+
+    // Cargo box
+    ctx.fillStyle = "#FFFFFF";
+    ctx.strokeStyle = pal.truckBody;
+    ctx.lineWidth = 2;
+    roundRect(-30, -28, 36, 20, 4);
+    ctx.fill();
+    ctx.stroke();
+
+    // Fresh leaf emblem on truck side
+    ctx.fillStyle = pal.truckCargo;
+    ctx.beginPath();
+    ctx.ellipse(-12, -18, 9, 5, -0.25, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Cab
+    ctx.fillStyle = pal.truckBody;
+    roundRect(6, -24, 18, 16, 4);
+    ctx.fill();
+    ctx.fillStyle = "#E2F3F6";
+    ctx.fillRect(13, -21, 8, 7);
+
+    // Wheels
+    ctx.fillStyle = pal.ink;
+    ctx.beginPath();
+    ctx.arc(-18, -6, 6, 0, Math.PI * 2);
+    ctx.arc(14, -6, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#FFFFFF";
+    ctx.beginPath();
+    ctx.arc(-18, -6, 2.2, 0, Math.PI * 2);
+    ctx.arc(14, -6, 2.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawDolsanBridge(x1, x2, deckY, seaY, pal) {
+    ctx.save();
+    var p1 = x1 + (x2 - x1) * 0.24;
+    var p2 = x1 + (x2 - x1) * 0.76;
+    var towerTop = deckY - 68;
+
+    // Cable-stayed wires
+    ctx.strokeStyle = pal.bridgeCable;
+    ctx.lineWidth = 1.6;
+    for (var i = 1; i <= 5; i++) {
+      var off = i * 16;
+      // Tower 1 cables
+      ctx.beginPath();
+      ctx.moveTo(p1, towerTop + i * 5);
+      ctx.lineTo(p1 - off, deckY);
+      ctx.moveTo(p1, towerTop + i * 5);
+      ctx.lineTo(p1 + off, deckY);
+      ctx.stroke();
+      // Tower 2 cables
+      ctx.beginPath();
+      ctx.moveTo(p2, towerTop + i * 5);
+      ctx.lineTo(p2 - off, deckY);
+      ctx.moveTo(p2, towerTop + i * 5);
+      ctx.lineTo(p2 + off, deckY);
+      ctx.stroke();
+    }
+
+    // Twin iconic pylons
+    ctx.fillStyle = pal.bridge;
+    ctx.fillRect(p1 - 5, towerTop, 10, seaY - towerTop + 18);
+    ctx.fillRect(p2 - 5, towerTop, 10, seaY - towerTop + 18);
+    // Crossbars on pylons
+    ctx.fillRect(p1 - 9, towerTop + 10, 18, 4);
+    ctx.fillRect(p2 - 9, towerTop + 10, 18, 4);
+
+    // Bridge deck
+    ctx.fillStyle = pal.road;
+    ctx.fillRect(x1 - 8, deckY - 4, (x2 - x1) + 16, 10);
+    // Dashed road line
+    ctx.strokeStyle = "#FFFFFF";
+    ctx.lineWidth = 1.8;
+    ctx.setLineDash([10, 8]);
+    ctx.beginPath();
+    ctx.moveTo(x1, deckY + 1);
+    ctx.lineTo(x2, deckY + 1);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+  }
+
+  function drawSeaStrip(x1, x2, seaY, bottomY, pal) {
+    ctx.save();
+    ctx.fillStyle = pal.sea;
+    ctx.fillRect(x1, seaY, x2 - x1, bottomY - seaY);
+
+    // Animated waves
+    ctx.strokeStyle = "rgba(255,255,255,0.45)";
+    ctx.lineWidth = 1.8;
+    ctx.lineCap = "round";
+    for (var row = 0; row < 2; row++) {
+      var wy = seaY + 12 + row * 14;
+      for (var wx = x1 + 16; wx < x2 - 20; wx += 48) {
+        var shift = Math.sin(state.wavePhase * 2.5 + wx * 0.05 + row) * 6;
+        ctx.beginPath();
+        ctx.moveTo(wx + shift, wy);
+        ctx.quadraticCurveTo(wx + 10 + shift, wy - 3.5, wx + 20 + shift, wy);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawNodeLabels(y, items, pal) {
+    ctx.save();
+    ctx.font = "700 12px Pretendard, Noto Sans KR, Malgun Gothic, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      ctx.fillStyle = "rgba(255,255,255,0.88)";
+      var w = ctx.measureText(it.label).width + 14;
+      roundRect(it.x - w / 2, y - 10, w, 20, 10);
+      ctx.fill();
+      ctx.fillStyle = pal.ink;
+      ctx.fillText(it.label, it.x, y + 0.5);
+    }
+    ctx.restore();
+  }
+
+  function drawTrack(type, topY, trackH, pal, pack) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, topY, 1000, trackH);
+    ctx.clip();
+
+    var groundY = topY + trackH * 0.72;
+    var seaY = topY + trackH * 0.75;
+    var bottomY = topY + trackH;
+
+    // Background sky
+    var grad = ctx.createLinearGradient(0, topY, 0, groundY);
+    grad.addColorStop(0, type === "past" ? pal.skyPast : pal.skyPresent);
+    grad.addColorStop(1, type === "past" ? pal.bgPast : pal.bgPresent);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, topY, 1000, trackH);
+
+    // Sea Strait in middle (x: 265 .. 675, tucked under sloped shorelines to avoid white seams)
+    drawSeaStrip(265, 675, seaY, bottomY, pal);
+
+    // Left island (Dolsan-do)
+    ctx.fillStyle = pal.land;
+    ctx.beginPath();
+    ctx.moveTo(0, groundY - 6);
+    ctx.lineTo(270, groundY - 6);
+    ctx.lineTo(295, bottomY);
+    ctx.lineTo(0, bottomY);
+    ctx.closePath();
+    ctx.fill();
+
+    // Right mainland (Yeosu)
+    ctx.beginPath();
+    ctx.moveTo(645, bottomY);
+    ctx.lineTo(665, groundY - 6);
+    ctx.lineTo(1000, groundY - 6);
+    ctx.lineTo(1000, bottomY);
+    ctx.closePath();
+    ctx.fill();
+
+    // Road / Path strips on land
+    ctx.fillStyle = type === "past" ? "#CBB695" : pal.road;
+    ctx.fillRect(80, groundY - 4, 200, 9);
+    ctx.fillRect(660, groundY - 4, 270, 9);
+
+    // Landmarks
+    drawDolsanFarm(105, groundY, pal);
+
+    if (type === "past") {
+      // Wooden piers on both sides
+      ctx.fillStyle = pal.wood;
+      ctx.fillRect(265, groundY - 2, 42, 7);
+      ctx.fillRect(632, groundY - 2, 42, 7);
+
+      var ps = getPastState(state.simMin);
+      drawMarket(890, groundY, pal, ps.phase === "done");
+
+      // Ferry
+      drawFerry(ps.ferryX, seaY + 2, ps.phase === "ferry", pal);
+
+      // Cart on land before or after ferry
+      if (ps.phase === "harvest" || ps.phase === "wait") {
+        drawBasketCart(ps.x, groundY, pal);
+      } else if (ps.phase === "unload" || ps.phase === "done") {
+        drawBasketCart(ps.x, groundY, pal);
+      }
+
+      // Waiting clock indicator
+      if (ps.waiting) {
+        drawWaitingClock(275, groundY - 56, ps.waitRatio, pal);
+      }
+
+      // Track Header Badge + Live Status
+      var prefixP = state.cvd ? "▲ " : "";
+      drawPill(16, topY + 24, prefixP + pack.pastTrack, pal.pastAccent, "#FFFFFF", true);
+      var statusLabel = pack.statusPast[ps.phase];
+      drawPill(500, topY + 24, statusLabel, "#FFFFFF", pal.pastAccent, false);
+
+      // Node labels along bottom
+      drawNodeLabels(bottomY - 14, [
+        { x: 105, label: pack.nodes.field },
+        { x: 280, label: pack.nodes.pier },
+        { x: 470, label: pack.nodes.sea },
+        { x: 665, label: pack.nodes.port },
+        { x: 890, label: pack.nodes.market }
+      ], pal);
+    } else {
+      // Today: Cable-stayed Dolsan Bridge
+      drawDolsanBridge(275, 665, groundY - 2, seaY, pal);
+
+      var prs = getPresentState(state.simMin);
+      drawMarket(890, groundY, pal, prs.arrived);
+
+      // Delivery truck
+      drawTruck(prs.x, groundY + 2, pal);
+
+      // Track Header Badge + Live Status
+      var prefixC = state.cvd ? "● " : "";
+      drawPill(16, topY + 24, prefixC + pack.presentTrack, pal.presentAccent, "#FFFFFF", true);
+      var statusLabel2 = pack.statusPresent[prs.phase];
+      drawPill(500, topY + 24, statusLabel2, "#FFFFFF", pal.presentAccent, false);
+
+      drawNodeLabels(bottomY - 14, [
+        { x: 105, label: pack.nodes.field },
+        { x: 470, label: pack.nodes.bridge },
+        { x: 890, label: pack.nodes.market }
+      ], pal);
+    }
+
+    ctx.restore();
+  }
+
+  function render() {
+    var cw = canvas.width;
+    var ch = canvas.height;
+    if (cw === 0 || ch === 0) return;
+
+    var pal = getPalette();
+    var pack = getPack();
+
+    ctx.save();
+    ctx.scale(cw / 1000, ch / 520);
+    ctx.clearRect(0, 0, 1000, 520);
+
+    if (state.mode === "both") {
+      drawTrack("past", 0, 258, pal, pack);
+      // Divider
+      ctx.fillStyle = "#D9E2E5";
+      ctx.fillRect(0, 258, 1000, 4);
+      drawTrack("present", 262, 258, pal, pack);
+    } else if (state.mode === "past") {
+      drawTrack("past", 0, 520, pal, pack);
+    } else {
+      drawTrack("present", 0, 520, pal, pack);
+    }
+
+    ctx.restore();
+  }
+
+  function syncUI() {
+    var pack = getPack();
+    uiTitle.textContent = pack.title;
+    document.getElementById("modeBoth").textContent = pack.modes.both;
+    document.getElementById("modePast").textContent = pack.modes.past;
+    document.getElementById("modePresent").textContent = pack.modes.present;
+
+    var prefixP = state.cvd ? "▲ " : "";
+    var prefixC = state.cvd ? "● " : "";
+    labelPastMeter.textContent = prefixP + pack.pastTrack;
+    labelPresentMeter.textContent = prefixC + pack.presentTrack;
+
+    var pastMin = Math.round(state.simMin);
+    var presentMin = Math.round(Math.min(15, state.simMin));
+
+    timePast.textContent = pastMin >= 90 ? pack.pastDone : pack.minutes(pastMin);
+    timePresent.textContent = state.simMin >= 15 ? pack.presentDone : pack.minutes(presentMin);
+
+    barPast.style.width = ((state.simMin / 90) * 100).toFixed(1) + "%";
+    barPresent.style.width = ((Math.min(15, state.simMin) / 90) * 100).toFixed(1) + "%";
+
+    meterPastCard.classList.toggle("dimmed", state.mode === "present");
+    meterPresentCard.classList.toggle("dimmed", state.mode === "past");
+
+    // Dynamic textbook caption
+    if (state.mode === "past") {
+      captionText.textContent = pack.captions.pastOnly;
+    } else if (state.mode === "present") {
+      captionText.textContent = pack.captions.presentOnly;
+    } else if (state.simMin < 10) {
+      captionText.textContent = pack.captions.start;
+    } else if (state.simMin < 48) {
+      captionText.textContent = pack.captions.midBoth;
+    } else if (state.simMin < 86) {
+      captionText.textContent = pack.captions.lateBoth;
+    } else {
+      captionText.textContent = pack.captions.endBoth;
+    }
+
+    uiPlayLabel.textContent = state.playing ? pack.pause : pack.play;
+    uiReplayLabel.textContent = pack.replay;
+    iconPause.style.display = state.playing ? "block" : "none";
+    iconPlay.style.display = state.playing ? "none" : "block";
+    document.documentElement.lang = state.lang === "en" ? "en" : "ko";
+  }
+
+  function tick(ts) {
+    if (!state.lastTs) state.lastTs = ts;
+    var dt = Math.min(0.05, (ts - state.lastTs) / 1000);
+    state.lastTs = ts;
+    state.wavePhase += dt;
+
+    if (state.playing) {
+      var targetMax = state.mode === "present" ? 20 : state.maxMin;
+      var speed = state.mode === "present" ? (20 / 5.5) : (state.maxMin / state.realDuration);
+      state.simMin += dt * speed;
+      if (state.simMin >= targetMax) {
+        state.simMin = targetMax;
+        state.playing = false;
+      }
+    }
+
+    render();
+    syncUI();
+    requestAnimationFrame(tick);
+  }
+
+  // Controls
+  btnPlayPause.addEventListener("click", function () {
+    var targetMax = state.mode === "present" ? 20 : state.maxMin;
+    if (state.simMin >= targetMax) {
+      state.simMin = 0;
+      state.playing = true;
+    } else {
+      state.playing = !state.playing;
+    }
+    syncUI();
+  });
+
+  btnReplay.addEventListener("click", function () {
+    state.simMin = 0;
+    state.playing = true;
+    syncUI();
+  });
+
+  modeBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.mode = btn.getAttribute("data-mode");
+      modeBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+      state.simMin = 0;
+      state.playing = true;
+      syncUI();
+    });
+  });
+
+  // Parent Frame Messaging (set-cvd, set-lang)
+  window.addEventListener("message", function (ev) {
+    var d = ev && ev.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "set-cvd") {
+      var enabled = Boolean(d.cvd !== undefined ? d.cvd : d.enabled);
+      state.cvd = enabled;
+      document.body.classList.toggle("cvd-mode", enabled);
+      syncUI();
+    } else if (d.type === "set-lang" && typeof d.lang === "string") {
+      state.lang = d.lang;
+      syncUI();
+    }
+  });
+
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
+  syncUI();
+  requestAnimationFrame(tick);
+})();
+<\/script>
+</body>
+</html>
 </script>
 <script src="assets/social-icons.js"></script>
 <script src="assets/region-data.js"></script>
 <script src="assets/locales.js"></script>
 <script>
 // Short labels for this edition. The shared lesson dictionary stays unchanged.
+const filmTitles={
+  ko:['원리 영상: 리아스식 해안과 다도해','원리 영상: 돌산갓 이동 경로 비교'],
+  'ko-easy':['원리 영상: 구불구불한 해안과 많은 섬','원리 영상: 돌산갓을 옮기는 길 비교'],
+  en:['Video: Ria coasts and islands','Video: Comparing routes for Dolsan mustard greens'],
+  zh:['原理视频：里亚斯海岸与群岛','原理视频：比较突山芥菜的运输路线'],
+  vi:['Video: Bờ biển ria và các đảo','Video: So sánh đường vận chuyển cải Dolsan'],
+  ja:['解説動画：リアス海岸と多島海','解説動画：突山のカラシナを運ぶ道の比較'],
+  ru:['Видео: риасовые берега и острова','Видео: как перевозят листовую горчицу с острова Тольсан'],
+  th:['วิดีโอ: ชายฝั่งแบบเรียและหมู่เกาะ','วิดีโอ: เปรียบเทียบเส้นทางขนส่งผักกาดดอลซาน'],
+  tl:['Video: Baybaying ria at mga pulo','Video: Paghahambing ng mga ruta ng mustasa ng Dolsan'],
+  km:['វីដេអូ៖ ឆ្នេររីយ៉ា និងប្រជុំកោះ','វីដេអូ៖ ប្រៀបធៀបផ្លូវដឹកស្ពៃដុលសាន'],
+  mn:['Видео: Риа эрэг ба арлууд','Видео: Долсаны гичийн навч тээвэрлэх замууд'],
+  uz:['Video: Rias sohillari va orollar','Video: Dolsan xantalini tashish yo‘llarini taqqoslash']
+};
+for(const [code,[rias,transport]] of Object.entries(filmTitles)){
+  Object.assign(TEXTBOOK_LOCALES[code],{rias,transport});
+}
 const editionLabels={
   ko:'우리가 사는 고장|여수|지역화 교재|사진과 글 살펴보기|탐구실에서 직접 체험하기|배운 내용 확인하기|실제 사진 확대|크게 보는 탐구실|쉬운 말과 여러 나라 말|탐구 순서 보기',
   'ko-easy':'우리가 사는 곳|여수|우리 고장 책|사진과 글 보기|직접 해 보기|문제 풀기|사진 크게 보기|넓은 탐구실|쉬운 말과 다른 말|순서 보기',
@@ -3153,8 +5707,10 @@ function concept(n,icon){
     note(n===4?'safe':n===1?'tip':'note',T('side'+n),n===4?'safety':n===1?'tip':'','pin')+
     note('example',T('example'+n)+'<b>'+T('result'+n)+'</b>','','target')+jump(2*n+2,T('route')+I('arrow-next'),'solid'));
   const title='<div class="lesson-ribbon-header"><span class="num-frame">0'+n+'</span><h2>'+T('l'+n)+'</h2></div>';
+  const film=n===1?'rias':n===3?'transport':null;
+  const watch=film?'<button class="motion-play" data-film="'+film+'" aria-haspopup="dialog" aria-controls="motionModal">'+I('play-film')+T(film)+'</button>':'';
   const body=title+'<div class="ask"><b>'+I('question')+T('open')+'</b>'+T('think'+n)+'</div>'+
-    '<h3>'+T('title'+n)+'</h3><p>'+T('p'+n)+'</p>'+photo(mainPhotos[n-1])+'<p>'+T('p'+n+'2')+'</p><p>'+T('p'+n+'3')+'</p>';
+    '<h3>'+T('title'+n)+'</h3><p>'+T('p'+n)+'</p>'+photo(mainPhotos[n-1])+'<p>'+T('p'+n+'2')+'</p><p>'+T('p'+n+'3')+'</p>'+watch;
   const other='<div class="study"><div class="eyebrow">'+I(icon)+T('read')+'</div><h2>'+T('focus'+n)+'</h2>'+
     '<div class="'+(secondPhotos[n-1].length>1?'split':'photos')+'">'+secondPhotos[n-1].map(photo).join('')+'</div>'+
     '<p>'+T('p'+n+'4')+'</p>'+(n===3?timeline:'')+table(comparisons[n-1])+(n===4?trip:'')+note('core',T('r'+n),'','pin')+'</div>';
@@ -3213,7 +5769,7 @@ function viewPhoto(key){
 }
 $('#sources').onclick=()=>viewPhoto();
 all('.photo').forEach(b=>b.onclick=()=>viewPhoto(b.dataset.photo));
-const spreads=all('.spread'), frames=all('iframe');
+const spreads=all('.spread'), frames=all('.workshop iframe');
 spreads.forEach((s,i)=>s.id='spread-'+String(i).padStart(2,'0'));
 // The check mark is editable independently of a lab's completion stamp.
 const progressKey='yeosu_v4_progress';
@@ -3315,15 +5871,44 @@ function sync(frame){
   frame.contentWindow.postMessage({type:'set-lang',lang},'*');
   frame.contentWindow.postMessage({type:'set-cvd',cvd},'*');
 }
+// Both inline and separately hosted modules live relative to the assets folder.
+function loadModule(frame,file){
+  const source=document.getElementById(file)?.textContent.trim();
+  if(!source){frame.src='assets/'+file;return}
+  const threeURL=new URL('assets/three.min.js',document.baseURI).href;
+  const doc=source.replaceAll('<\\/script>', '</'+'script>')
+    .replace(/(<script\b[^>]*?\bsrc=["'])(?:assets\/|\.\/)?three\.min\.js(["'])/gi,(_,start,end)=>start+threeURL+end);
+  frame.srcdoc=/<head\b[^>]*>/i.test(doc)
+    ?doc.replace(/<head\b[^>]*>/i,'$&<base href="assets/">')
+    :doc.replace(/^(\s*(?:<!doctype[^>]*>)?)/i,'$1<base href="assets/">');
+}
+const motion=$('#motionModal');
+function syncMotion(){
+  const frame=motion.querySelector('iframe');
+  if(!frame)return;
+  $('#motionTitle').textContent=frame.title=t(frame.dataset.film);
+  sync(frame);
+}
+motion.querySelector('button').onclick=()=>motion.close();
+motion.addEventListener('close',()=>motion.querySelector('iframe')?.remove());
+for(const button of all('.motion-play'))button.onclick=()=>{
+  const film=button.dataset.film;
+  const frame=document.createElement('iframe');
+  frame.allowFullscreen=true;
+  frame.dataset.film=film;
+  $('#motionTitle').textContent=frame.title=t(film);
+  frame.onload=syncMotion;
+  loadModule(frame,'motion-yeosu-'+film+'.html');
+  motion.append(frame);
+  motion.showModal();
+};
 frames.forEach((frame,i)=>{
   const file=frame.dataset.inlineId+'.html';
-  const source=document.getElementById(file)?.textContent.trim();
   const dialog=frame.parentElement, pending=frame.nextElementSibling;
   const timer=setTimeout(()=>{pending.hidden=false},3500);
   frame.onload=()=>{clearTimeout(timer);pending.hidden=true;sync(frame)};
   frame.onerror=()=>{pending.hidden=false};
-  if(source) frame.srcdoc=source.replaceAll('<\\/script>', '</'+'script>').replace(/<head\b[^>]*>/i, '<head><base href="assets/">');
-  else frame.src='assets/'+file;
+  loadModule(frame,file);
   const expand=dialog.previousElementSibling.querySelector('.enlarge');
   expand.onclick=()=>{closeSteps();dialog.removeAttribute('open');dialog.showModal()};
   dialog.querySelector('button').onclick=()=>dialog.close();
@@ -3364,10 +5949,10 @@ function language(value){
   all('[data-alt]').forEach(el=>el.alt=t(el.dataset.alt));
   all('nav [data-go]').forEach((b,i)=>b.title=t(['cover','toc','unit','l1','l2','l3','l4','quiz'][i]));
   frames.forEach((frame,i)=>{frame.title=t('a'+(i+1));sync(frame)});
-  controls();grade();refreshRecords();restoreMarks();if(!current)$('output').value=t('cover');
+  syncMotion();controls();grade();refreshRecords();restoreMarks();if(!current)$('output').value=t('cover');
 }
 $('#pen').onclick=()=>{pen=!pen;controls()};
-$('#cvd').onclick=()=>{cvd=!cvd;controls();frames.forEach(sync)};
+$('#cvd').onclick=()=>{cvd=!cvd;controls();frames.forEach(sync);syncMotion()};
 $('#easy').onclick=()=>language(lang==='ko-easy'?previousLang:'ko-easy');
 $('select').onchange=e=>language(e.target.value);
 all('.reset').forEach((b,i)=>b.onclick=()=>{answers[i].length=0;grade();saveProgress()});

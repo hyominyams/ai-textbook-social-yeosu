@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>돌산대교가 놓이기 전과 후, 돌산갓은 어떻게 시장에 갔을까?</title>
+<style>
+  :root {
+    --teal: #0F7B8A;
+    --teal-dark: #0B4F5A;
+    --teal-soft: #E6F4F6;
+    --paper: #FCFBF7;
+    --paper-deep: #F3EFE4;
+    --coral: #E05A4F;
+    --coral-soft: #FDECEB;
+    --sun: #F4B942;
+    --ink: #1D2A30;
+    --ink-muted: #51656E;
+    --border: #D9E2E5;
+  }
+
+  body.cvd-mode {
+    --teal: #0072B2;
+    --teal-dark: #004A75;
+    --teal-soft: #E5F1FA;
+    --coral: #D55E00;
+    --coral-soft: #FDF0E6;
+    --sun: #E69F00;
+    --ink: #111827;
+    --ink-muted: #374151;
+    --border: #9CA3AF;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100dvh;
+    padding: clamp(6px, 1.1vh, 11px) clamp(8px, 1.5vw, 15px);
+    gap: clamp(5px, 0.9vh, 9px);
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 6px 12px;
+    flex-wrap: wrap;
+  }
+
+  .title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 200px;
+  }
+
+  .title-icon {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: var(--teal-soft);
+    border-radius: 8px;
+    color: var(--teal-dark);
+  }
+
+  .title-text {
+    font-size: clamp(12.5px, 1.65vw, 15.5px);
+    font-weight: 800;
+    color: var(--teal-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mode-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--paper-deep);
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: clamp(11px, 1.25vw, 12.5px);
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .mode-btn.active {
+    background: var(--teal);
+    color: #FFFFFF;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Canvas Stage */
+  .stage-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  canvas#compareCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Real-time Time Comparison Bars */
+  .meter-panel {
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    padding: clamp(6px, 0.9vh, 9px) 12px;
+  }
+
+  .meter-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .meter-card.dimmed {
+    opacity: 0.35;
+  }
+
+  .meter-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: clamp(11px, 1.25vw, 12.5px);
+    font-weight: 800;
+  }
+
+  .meter-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dot-past {
+    color: var(--coral);
+  }
+
+  .dot-present {
+    color: var(--teal);
+  }
+
+  .meter-time {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .meter-track {
+    width: 100%;
+    height: 10px;
+    background: var(--paper-deep);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .meter-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+  }
+
+  .meter-fill.past {
+    background: var(--coral);
+  }
+
+  .meter-fill.present {
+    background: var(--teal);
+  }
+
+  /* Bottom Bar: Caption + Controls */
+  .bottom-row {
+    flex-shrink: 0;
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .caption-box {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: clamp(6px, 0.9vh, 9px) 12px;
+  }
+
+  .caption-text {
+    font-size: clamp(12px, 1.4vw, 14px);
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .ctrl-group {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1.5px solid var(--border);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: clamp(11.5px, 1.3vw, 13px);
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .btn:hover {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    border-color: var(--teal-dark);
+    color: #FFFFFF;
+  }
+
+  .btn-primary:hover {
+    background: var(--teal-dark);
+    color: #FFFFFF;
+  }
+
+  @media (max-width: 640px) {
+    .bottom-row {
+      flex-direction: column;
+    }
+    .ctrl-group {
+      justify-content: flex-end;
+    }
+    .meter-panel {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <header class="header">
+    <div class="title-wrap">
+      <div class="title-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 16h20"/>
+          <path d="M6 16V6l6 10"/>
+          <path d="M18 16V6l-6 10"/>
+          <path d="M2 20c2-1.2 4-1.2 6 0s4 1.2 6 0 4-1.2 6 0"/>
+        </svg>
+      </div>
+      <h1 class="title-text" id="uiTitle">돌산대교가 놓이기 전과 후, 돌산갓은 어떻게 시장에 갔을까?</h1>
+    </div>
+
+    <div class="mode-tabs" role="tablist" aria-label="보기 모드">
+      <button type="button" class="mode-btn active" data-mode="both" id="modeBoth">함께 비교</button>
+      <button type="button" class="mode-btn" data-mode="past" id="modePast">1970년대 나룻배</button>
+      <button type="button" class="mode-btn" data-mode="present" id="modePresent">오늘날 돌산대교</button>
+    </div>
+  </header>
+
+  <!-- Main Comparison Canvas -->
+  <main class="stage-wrap" id="stageWrap">
+    <canvas id="compareCanvas"></canvas>
+  </main>
+
+  <!-- Real-time Elapsed Time Comparison -->
+  <section class="meter-panel" aria-label="소요 시간 비교">
+    <div class="meter-card" id="meterPastCard">
+      <div class="meter-head">
+        <span class="meter-name dot-past" id="labelPastMeter">1970년대 나룻배</span>
+        <span class="meter-time dot-past" id="timePast">0분</span>
+      </div>
+      <div class="meter-track">
+        <div class="meter-fill past" id="barPast"></div>
+      </div>
+    </div>
+
+    <div class="meter-card" id="meterPresentCard">
+      <div class="meter-head">
+        <span class="meter-name dot-present" id="labelPresentMeter">오늘날 돌산대교</span>
+        <span class="meter-time dot-present" id="timePresent">0분</span>
+      </div>
+      <div class="meter-track">
+        <div class="meter-fill present" id="barPresent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Caption & Controls -->
+  <footer class="bottom-row">
+    <div class="caption-box" aria-live="polite">
+      <p class="caption-text" id="captionText">돌산 밭에서 갓을 수확해 동시에 시장으로 출발합니다.</p>
+    </div>
+    <div class="ctrl-group">
+      <button type="button" class="btn btn-primary" id="btnPlayPause">
+        <svg id="iconPause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        <svg id="iconPlay" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none"><polygon points="6,4 20,12 6,20"/></svg>
+        <span id="uiPlayLabel">일시정지</span>
+      </button>
+      <button type="button" class="btn" id="btnReplay">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+        <span id="uiReplayLabel">다시 보기</span>
+      </button>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var I18N = {
+    ko: {
+      title: "돌산대교가 놓이기 전과 후, 돌산갓은 어떻게 시장에 갔을까?",
+      modes: { both: "함께 비교", past: "1970년대 나룻배", present: "오늘날 돌산대교" },
+      play: "재생",
+      pause: "일시정지",
+      replay: "다시 보기",
+      pastTrack: "1970년대 나룻배",
+      presentTrack: "오늘날 돌산대교",
+      minutes: function (m) { return m + "분"; },
+      pastDone: "90분 (도착)",
+      presentDone: "15분 (도착 완료!)",
+      nodes: {
+        field: "돌산 밭",
+        pier: "나루터",
+        sea: "바다 건넘",
+        bridge: "돌산대교",
+        port: "여수항 하역",
+        market: "여수 시장"
+      },
+      statusPast: {
+        harvest: "갓 수확 중",
+        wait: "배 기다리는 중...",
+        ferry: "나룻배로 건너는 중",
+        unload: "여수항에서 내리는 중",
+        done: "시장 도착 (오래 걸림)"
+      },
+      statusPresent: {
+        harvest: "갓 수확 및 적재",
+        bridge: "돌산대교를 빠르게 건너는 중",
+        done: "시장 도착! (빠르고 신선함)"
+      },
+      captions: {
+        start: "돌산 밭에서 신선한 돌산갓을 수확해 동시에 여수 시장으로 출발합니다.",
+        midBoth: "오늘날 트럭은 돌산대교를 건너 벌써 도착했지만, 1970년대에는 나루터에서 배를 기다려야 했습니다.",
+        lateBoth: "1970년대에는 나룻배로 바다를 건너 여수항에서 다시 짐을 내려 시장까지 옮겨야 했습니다.",
+        endBoth: "돌산대교가 놓인 뒤 배를 기다리지 않고 바로 갈 수 있어, 돌산갓을 6배나 빠르고 신선하게 전할 수 있습니다.",
+        pastOnly: "1970년대에는 나루터에서 배를 기다리고 여수항에서 다시 옮겨 실어야 해서 약 90분이 걸렸습니다.",
+        presentOnly: "오늘날에는 트럭에 갓을 싣고 돌산대교를 바로 건너 약 15분 만에 신선하게 시장에 도착합니다."
+      }
+    },
+    "ko-easy": {
+      title: "돌산대교 전과 후, 돌산갓은 어떻게 시장에 갔을까?",
+      modes: { both: "같이 보기", past: "옛날 나룻배", present: "오늘날 돌산대교" },
+      play: "재생",
+      pause: "잠깐 멈춤",
+      replay: "다시 보기",
+      pastTrack: "1970년대 나룻배",
+      presentTrack: "오늘날 돌산대교",
+      minutes: function (m) { return m + "분"; },
+      pastDone: "90분 (도착)",
+      presentDone: "15분 (먼저 도착!)",
+      nodes: {
+        field: "돌산 밭",
+        pier: "나루터",
+        sea: "바다",
+        bridge: "돌산대교",
+        port: "여수항",
+        market: "시장"
+      },
+      statusPast: {
+        harvest: "갓을 따요",
+        wait: "배를 기다려요",
+        ferry: "배를 타고 건너요",
+        unload: "짐을 내려요",
+        done: "시장 도착 (오래 걸려요)"
+      },
+      statusPresent: {
+        harvest: "트럭에 실어요",
+        bridge: "다리를 씽씽 건너요",
+        done: "시장 도착! (빠르고 신선해요)"
+      },
+      captions: {
+        start: "돌산 밭에서 갓을 따서 옛날과 오늘날이 함께 출발합니다.",
+        midBoth: "트럭은 돌산대교를 건너 벌써 도착했는데, 옛날에는 배를 기다려야 했습니다.",
+        lateBoth: "옛날에는 배를 타고 건넌 뒤 항구에서 또 짐을 내려야 했습니다.",
+        endBoth: "돌산대교 덕분에 배를 기다리지 않고 훨씬 빠르고 신선하게 시장에 갈 수 있습니다.",
+        pastOnly: "옛날에는 배를 기다리고 짐을 옮기느라 90분이나 걸렸습니다.",
+        presentOnly: "오늘날에는 돌산대교를 바로 건너 15분 만에 시장에 도착합니다."
+      }
+    },
+    en: {
+      title: "Before & After Dolsan Bridge: How Did Dolsan-gat Reach the Market?",
+      modes: { both: "Compare Both", past: "1970s Ferry", present: "Today's Bridge" },
+      play: "Play",
+      pause: "Pause",
+      replay: "Replay",
+      pastTrack: "1970s Ferry",
+      presentTrack: "Today's Dolsan Bridge",
+      minutes: function (m) { return m + " min"; },
+      pastDone: "90 min (Arrived)",
+      presentDone: "15 min (Arrived!)",
+      nodes: {
+        field: "Dolsan Farm",
+        pier: "Ferry Pier",
+        sea: "Sea Crossing",
+        bridge: "Dolsan Bridge",
+        port: "Yeosu Port",
+        market: "Market"
+      },
+      statusPast: {
+        harvest: "Harvesting",
+        wait: "Waiting for ferry...",
+        ferry: "Crossing by ferry",
+        unload: "Unloading at port",
+        done: "Arrived (Took long)"
+      },
+      statusPresent: {
+        harvest: "Loading truck",
+        bridge: "Crossing Dolsan Bridge",
+        done: "Arrived! (Fast & Fresh)"
+      },
+      captions: {
+        start: "Fresh Dolsan-gat mustard greens leave the farm at the same time in both eras.",
+        midBoth: "Today's truck already crossed Dolsan Bridge, while the 1970s farmer waits for the ferry.",
+        lateBoth: "In the 1970s, goods had to cross by boat and be unloaded again at Yeosu Port.",
+        endBoth: "With Dolsan Bridge, trucks deliver Dolsan-gat 6 times faster and much fresher without waiting.",
+        pastOnly: "In the 1970s, waiting for the ferry and unloading at the port took about 90 minutes.",
+        presentOnly: "Today, trucks drive straight across Dolsan Bridge and reach the market in just 15 minutes."
+      }
+    }
+  };
+
+  var state = {
+    lang: "ko",
+    cvd: false,
+    mode: "both", // "both" | "past" | "present"
+    playing: true,
+    // simMin: 0 -> 90 simulated minutes over 14 seconds real time
+    simMin: 0,
+    maxMin: 90,
+    realDuration: 13.5,
+    wavePhase: 0,
+    lastTs: 0
+  };
+
+  function getPack() {
+    if (I18N[state.lang]) return I18N[state.lang];
+    return state.lang && state.lang.indexOf("ko") === 0 ? I18N.ko : I18N.en;
+  }
+
+  function getPalette() {
+    if (state.cvd) {
+      return {
+        bgPast: "#FCF7F0",
+        bgPresent: "#F0F7FC",
+        skyPast: "#F5EBDD",
+        skyPresent: "#E1F0FA",
+        land: "#D6B24C",
+        landDark: "#A68422",
+        field: "#E69F00",
+        sea: "#0072B2",
+        seaLight: "#56B4E9",
+        road: "#4B5563",
+        bridge: "#004A75",
+        bridgeCable: "#0072B2",
+        pastAccent: "#D55E00",
+        presentAccent: "#0072B2",
+        sun: "#E69F00",
+        ink: "#111827",
+        muted: "#4B5563",
+        wood: "#8C4A1C",
+        truckBody: "#0072B2",
+        truckCargo: "#F0E442",
+        marketRoof: "#CC79A7"
+      };
+    }
+    return {
+      bgPast: "#FCF9F2",
+      bgPresent: "#F3FAFB",
+      skyPast: "#F7EFE0",
+      skyPresent: "#E2F3F6",
+      land: "#89B768",
+      landDark: "#5A8A45",
+      field: "#4B8E42",
+      sea: "#0F7B8A",
+      seaLight: "#3FA7B6",
+      road: "#54636B",
+      bridge: "#0B4F5A",
+      bridgeCable: "#0F7B8A",
+      pastAccent: "#E05A4F",
+      presentAccent: "#0F7B8A",
+      sun: "#F4B942",
+      ink: "#1D2A30",
+      muted: "#51656E",
+      wood: "#9A6237",
+      truckBody: "#0F7B8A",
+      truckCargo: "#82C066",
+      marketRoof: "#E05A4F"
+    };
+  }
+
+  // DOM
+  var canvas = document.getElementById("compareCanvas");
+  var ctx = canvas.getContext("2d");
+  var stageWrap = document.getElementById("stageWrap");
+
+  var uiTitle = document.getElementById("uiTitle");
+  var modeBtns = Array.prototype.slice.call(document.querySelectorAll(".mode-btn"));
+  var meterPastCard = document.getElementById("meterPastCard");
+  var meterPresentCard = document.getElementById("meterPresentCard");
+  var labelPastMeter = document.getElementById("labelPastMeter");
+  var labelPresentMeter = document.getElementById("labelPresentMeter");
+  var timePast = document.getElementById("timePast");
+  var timePresent = document.getElementById("timePresent");
+  var barPast = document.getElementById("barPast");
+  var barPresent = document.getElementById("barPresent");
+  var captionText = document.getElementById("captionText");
+  var btnPlayPause = document.getElementById("btnPlayPause");
+  var iconPlay = document.getElementById("iconPlay");
+  var iconPause = document.getElementById("iconPause");
+  var uiPlayLabel = document.getElementById("uiPlayLabel");
+  var btnReplay = document.getElementById("btnReplay");
+  var uiReplayLabel = document.getElementById("uiReplayLabel");
+
+  function resizeCanvas() {
+    var rect = stageWrap.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+  }
+
+  // --- Journey Kinematics ---
+  // Virtual horizontal coordinates:
+  // Farm: x=105 | Pier / Bridge Start: x=290 | Strait: 290..650 | Port / Bridge End: x=650 | Market: x=890
+  function getPastState(min) {
+    // 0..10: Farm -> Pier (walk/cart)
+    // 10..42: Waiting at Pier (clock spins, ferry approaches)
+    // 42..70: Ferry crosses sea (290 -> 650)
+    // 70..80: Unload at Yeosu Port (650 -> 690)
+    // 80..90: Carry to Market (690 -> 890)
+    if (min < 10) {
+      var t = min / 10;
+      return { phase: "harvest", x: 105 + t * 170, waiting: false, ferryX: 628 };
+    }
+    if (min < 42) {
+      var tw = (min - 10) / 32;
+      return { phase: "wait", x: 275, waiting: true, waitRatio: tw, ferryX: 628 - tw * 313 };
+    }
+    if (min < 70) {
+      var tf = (min - 42) / 28;
+      var fx = 315 + tf * 315;
+      return { phase: "ferry", x: fx, waiting: false, ferryX: fx };
+    }
+    if (min < 80) {
+      var tu = (min - 70) / 10;
+      return { phase: "unload", x: 650 + tu * 45, waiting: false, ferryX: 630 };
+    }
+    var tm = Math.min(1, (min - 80) / 10);
+    return { phase: min >= 90 ? "done" : "unload", x: 695 + tm * 195, waiting: false, ferryX: 630 };
+  }
+
+  function getPresentState(min) {
+    // 0..3: Farm load (105 -> 195)
+    // 3..15: Truck drives smoothly across Dolsan Bridge straight to Market (195 -> 890)
+    // 15..90: Arrived & fresh!
+    if (min < 3) {
+      var t = min / 3;
+      return { phase: "harvest", x: 105 + t * 90, arrived: false };
+    }
+    if (min < 15) {
+      var tb = (min - 3) / 12;
+      return { phase: "bridge", x: 195 + tb * 695, arrived: false };
+    }
+    return { phase: "done", x: 890, arrived: true };
+  }
+
+  // --- Drawing Helpers ---
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function drawPill(x, y, text, bg, fg, alignLeft) {
+    ctx.save();
+    ctx.font = "800 13px Pretendard, Noto Sans KR, Malgun Gothic, sans-serif";
+    var tw = ctx.measureText(text).width;
+    var pw = tw + 20;
+    var ph = 26;
+    var rx = alignLeft ? x : x - pw / 2;
+    var ry = y - ph / 2;
+    roundRect(rx, ry, pw, ph, 13);
+    ctx.fillStyle = bg;
+    ctx.fill();
+    ctx.fillStyle = fg;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, rx + pw / 2, y + 0.5);
+    ctx.restore();
+  }
+
+  function drawDolsanFarm(x, groundY, pal) {
+    ctx.save();
+    // Green furrows of Dolsan-gat
+    ctx.fillStyle = pal.field;
+    for (var row = 0; row < 3; row++) {
+      var ry = groundY - 4 + row * 7;
+      for (var i = 0; i < 6; i++) {
+        ctx.beginPath();
+        ctx.arc(x - 42 + i * 16, ry, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    // Small barn / storage roof
+    ctx.fillStyle = "#FCFBF7";
+    ctx.strokeStyle = pal.ink;
+    ctx.lineWidth = 1.5;
+    ctx.fillRect(x - 56, groundY - 30, 28, 22);
+    ctx.strokeRect(x - 56, groundY - 30, 28, 22);
+    ctx.fillStyle = pal.pastAccent;
+    ctx.beginPath();
+    ctx.moveTo(x - 60, groundY - 30);
+    ctx.lineTo(x - 42, groundY - 44);
+    ctx.lineTo(x - 24, groundY - 30);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawMarket(x, groundY, pal, arrived) {
+    ctx.save();
+    // Market building
+    ctx.fillStyle = "#FFFFFF";
+    ctx.strokeStyle = pal.ink;
+    ctx.lineWidth = 1.8;
+    roundRect(x - 32, groundY - 44, 68, 44, 5);
+    ctx.fill();
+    ctx.stroke();
+
+    // Striped awning
+    var stripes = 5;
+    var sw = 74 / stripes;
+    for (var i = 0; i < stripes; i++) {
+      ctx.fillStyle = i % 2 === 0 ? pal.marketRoof : "#FCFBF7";
+      ctx.fillRect(x - 35 + i * sw, groundY - 48, sw, 14);
+    }
+    ctx.strokeStyle = pal.ink;
+    ctx.lineWidth = 1.4;
+    ctx.strokeRect(x - 35, groundY - 48, 74, 14);
+
+    // Door & stall display
+    ctx.fillStyle = pal.sun;
+    ctx.fillRect(x - 20, groundY - 22, 18, 22);
+    ctx.fillStyle = pal.field;
+    ctx.beginPath();
+    ctx.arc(x + 14, groundY - 12, 8, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Arrival check sparkle
+    if (arrived) {
+      var pulse = 1 + Math.sin(state.wavePhase * 5) * 0.08;
+      ctx.save();
+      ctx.translate(x + 2, groundY - 64);
+      ctx.scale(pulse, pulse);
+      ctx.fillStyle = pal.presentAccent;
+      ctx.beginPath();
+      ctx.arc(0, 0, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(-5, 0);
+      ctx.lineTo(-1, 4);
+      ctx.lineTo(6, -4);
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawWaitingClock(x, y, ratio, pal) {
+    ctx.save();
+    ctx.translate(x, y);
+    // Outer ring
+    ctx.fillStyle = "#FFFFFF";
+    ctx.strokeStyle = pal.pastAccent;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(0, 0, 20, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Elapsed wedge
+    ctx.fillStyle = state.cvd ? "rgba(213, 94, 0, 0.25)" : "rgba(224, 90, 79, 0.25)";
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.arc(0, 0, 17, -Math.PI / 2, -Math.PI / 2 + ratio * Math.PI * 2);
+    ctx.closePath();
+    ctx.fill();
+
+    // Spinning minute hand
+    var ang = -Math.PI / 2 + ratio * Math.PI * 6;
+    ctx.strokeStyle = pal.ink;
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(Math.cos(ang) * 12, Math.sin(ang) * 12);
+    ctx.stroke();
+
+    // Hour hand
+    var angH = -Math.PI / 2 + ratio * Math.PI * 1.2;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(Math.cos(angH) * 8, Math.sin(angH) * 8);
+    ctx.stroke();
+
+    ctx.fillStyle = pal.pastAccent;
+    ctx.beginPath();
+    ctx.arc(0, 0, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawFerry(x, seaY, hasCargo, pal) {
+    var bob = Math.sin(state.wavePhase * 3.5) * 2.5;
+    ctx.save();
+    ctx.translate(x, seaY + bob);
+
+    // Cabin
+    ctx.fillStyle = "#FCFBF7";
+    ctx.strokeStyle = pal.ink;
+    ctx.lineWidth = 1.6;
+    roundRect(-14, -22, 24, 15, 3);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = pal.seaLight;
+    ctx.fillRect(-10, -19, 14, 7);
+
+    // Cargo baskets of Dolsan-gat
+    if (hasCargo) {
+      ctx.fillStyle = pal.wood;
+      ctx.fillRect(12, -14, 16, 8);
+      ctx.fillStyle = pal.field;
+      ctx.beginPath();
+      ctx.arc(20, -15, 6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Wooden hull
+    ctx.fillStyle = pal.wood;
+    ctx.beginPath();
+    ctx.moveTo(-30, -8);
+    ctx.lineTo(34, -8);
+    ctx.lineTo(25, 6);
+    ctx.lineTo(-24, 6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = pal.ink;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    // Accent stripe
+    ctx.fillStyle = pal.pastAccent;
+    ctx.fillRect(-26, -5, 55, 3.5);
+    ctx.restore();
+  }
+
+  function drawBasketCart(x, groundY, pal) {
+    ctx.save();
+    ctx.translate(x, groundY);
+    // Wooden handcart
+    ctx.fillStyle = pal.wood;
+    ctx.fillRect(-16, -15, 28, 9);
+    // Green Dolsan-gat mound
+    ctx.fillStyle = pal.field;
+    ctx.beginPath();
+    ctx.arc(-8, -17, 7, 0, Math.PI * 2);
+    ctx.arc(2, -18, 8, 0, Math.PI * 2);
+    ctx.fill();
+    // Wheel
+    ctx.fillStyle = pal.ink;
+    ctx.beginPath();
+    ctx.arc(-2, -4, 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawTruck(x, roadY, pal) {
+    ctx.save();
+    ctx.translate(x, roadY);
+
+    // Cargo box
+    ctx.fillStyle = "#FFFFFF";
+    ctx.strokeStyle = pal.truckBody;
+    ctx.lineWidth = 2;
+    roundRect(-30, -28, 36, 20, 4);
+    ctx.fill();
+    ctx.stroke();
+
+    // Fresh leaf emblem on truck side
+    ctx.fillStyle = pal.truckCargo;
+    ctx.beginPath();
+    ctx.ellipse(-12, -18, 9, 5, -0.25, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Cab
+    ctx.fillStyle = pal.truckBody;
+    roundRect(6, -24, 18, 16, 4);
+    ctx.fill();
+    ctx.fillStyle = "#E2F3F6";
+    ctx.fillRect(13, -21, 8, 7);
+
+    // Wheels
+    ctx.fillStyle = pal.ink;
+    ctx.beginPath();
+    ctx.arc(-18, -6, 6, 0, Math.PI * 2);
+    ctx.arc(14, -6, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#FFFFFF";
+    ctx.beginPath();
+    ctx.arc(-18, -6, 2.2, 0, Math.PI * 2);
+    ctx.arc(14, -6, 2.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawDolsanBridge(x1, x2, deckY, seaY, pal) {
+    ctx.save();
+    var p1 = x1 + (x2 - x1) * 0.24;
+    var p2 = x1 + (x2 - x1) * 0.76;
+    var towerTop = deckY - 68;
+
+    // Cable-stayed wires
+    ctx.strokeStyle = pal.bridgeCable;
+    ctx.lineWidth = 1.6;
+    for (var i = 1; i <= 5; i++) {
+      var off = i * 16;
+      // Tower 1 cables
+      ctx.beginPath();
+      ctx.moveTo(p1, towerTop + i * 5);
+      ctx.lineTo(p1 - off, deckY);
+      ctx.moveTo(p1, towerTop + i * 5);
+      ctx.lineTo(p1 + off, deckY);
+      ctx.stroke();
+      // Tower 2 cables
+      ctx.beginPath();
+      ctx.moveTo(p2, towerTop + i * 5);
+      ctx.lineTo(p2 - off, deckY);
+      ctx.moveTo(p2, towerTop + i * 5);
+      ctx.lineTo(p2 + off, deckY);
+      ctx.stroke();
+    }
+
+    // Twin iconic pylons
+    ctx.fillStyle = pal.bridge;
+    ctx.fillRect(p1 - 5, towerTop, 10, seaY - towerTop + 18);
+    ctx.fillRect(p2 - 5, towerTop, 10, seaY - towerTop + 18);
+    // Crossbars on pylons
+    ctx.fillRect(p1 - 9, towerTop + 10, 18, 4);
+    ctx.fillRect(p2 - 9, towerTop + 10, 18, 4);
+
+    // Bridge deck
+    ctx.fillStyle = pal.road;
+    ctx.fillRect(x1 - 8, deckY - 4, (x2 - x1) + 16, 10);
+    // Dashed road line
+    ctx.strokeStyle = "#FFFFFF";
+    ctx.lineWidth = 1.8;
+    ctx.setLineDash([10, 8]);
+    ctx.beginPath();
+    ctx.moveTo(x1, deckY + 1);
+    ctx.lineTo(x2, deckY + 1);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+  }
+
+  function drawSeaStrip(x1, x2, seaY, bottomY, pal) {
+    ctx.save();
+    ctx.fillStyle = pal.sea;
+    ctx.fillRect(x1, seaY, x2 - x1, bottomY - seaY);
+
+    // Animated waves
+    ctx.strokeStyle = "rgba(255,255,255,0.45)";
+    ctx.lineWidth = 1.8;
+    ctx.lineCap = "round";
+    for (var row = 0; row < 2; row++) {
+      var wy = seaY + 12 + row * 14;
+      for (var wx = x1 + 16; wx < x2 - 20; wx += 48) {
+        var shift = Math.sin(state.wavePhase * 2.5 + wx * 0.05 + row) * 6;
+        ctx.beginPath();
+        ctx.moveTo(wx + shift, wy);
+        ctx.quadraticCurveTo(wx + 10 + shift, wy - 3.5, wx + 20 + shift, wy);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawNodeLabels(y, items, pal) {
+    ctx.save();
+    ctx.font = "700 12px Pretendard, Noto Sans KR, Malgun Gothic, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      ctx.fillStyle = "rgba(255,255,255,0.88)";
+      var w = ctx.measureText(it.label).width + 14;
+      roundRect(it.x - w / 2, y - 10, w, 20, 10);
+      ctx.fill();
+      ctx.fillStyle = pal.ink;
+      ctx.fillText(it.label, it.x, y + 0.5);
+    }
+    ctx.restore();
+  }
+
+  function drawTrack(type, topY, trackH, pal, pack) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, topY, 1000, trackH);
+    ctx.clip();
+
+    var groundY = topY + trackH * 0.72;
+    var seaY = topY + trackH * 0.75;
+    var bottomY = topY + trackH;
+
+    // Background sky
+    var grad = ctx.createLinearGradient(0, topY, 0, groundY);
+    grad.addColorStop(0, type === "past" ? pal.skyPast : pal.skyPresent);
+    grad.addColorStop(1, type === "past" ? pal.bgPast : pal.bgPresent);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, topY, 1000, trackH);
+
+    // Sea Strait in middle (x: 265 .. 675, tucked under sloped shorelines to avoid white seams)
+    drawSeaStrip(265, 675, seaY, bottomY, pal);
+
+    // Left island (Dolsan-do)
+    ctx.fillStyle = pal.land;
+    ctx.beginPath();
+    ctx.moveTo(0, groundY - 6);
+    ctx.lineTo(270, groundY - 6);
+    ctx.lineTo(295, bottomY);
+    ctx.lineTo(0, bottomY);
+    ctx.closePath();
+    ctx.fill();
+
+    // Right mainland (Yeosu)
+    ctx.beginPath();
+    ctx.moveTo(645, bottomY);
+    ctx.lineTo(665, groundY - 6);
+    ctx.lineTo(1000, groundY - 6);
+    ctx.lineTo(1000, bottomY);
+    ctx.closePath();
+    ctx.fill();
+
+    // Road / Path strips on land
+    ctx.fillStyle = type === "past" ? "#CBB695" : pal.road;
+    ctx.fillRect(80, groundY - 4, 200, 9);
+    ctx.fillRect(660, groundY - 4, 270, 9);
+
+    // Landmarks
+    drawDolsanFarm(105, groundY, pal);
+
+    if (type === "past") {
+      // Wooden piers on both sides
+      ctx.fillStyle = pal.wood;
+      ctx.fillRect(265, groundY - 2, 42, 7);
+      ctx.fillRect(632, groundY - 2, 42, 7);
+
+      var ps = getPastState(state.simMin);
+      drawMarket(890, groundY, pal, ps.phase === "done");
+
+      // Ferry
+      drawFerry(ps.ferryX, seaY + 2, ps.phase === "ferry", pal);
+
+      // Cart on land before or after ferry
+      if (ps.phase === "harvest" || ps.phase === "wait") {
+        drawBasketCart(ps.x, groundY, pal);
+      } else if (ps.phase === "unload" || ps.phase === "done") {
+        drawBasketCart(ps.x, groundY, pal);
+      }
+
+      // Waiting clock indicator
+      if (ps.waiting) {
+        drawWaitingClock(275, groundY - 56, ps.waitRatio, pal);
+      }
+
+      // Track Header Badge + Live Status
+      var prefixP = state.cvd ? "▲ " : "";
+      drawPill(16, topY + 24, prefixP + pack.pastTrack, pal.pastAccent, "#FFFFFF", true);
+      var statusLabel = pack.statusPast[ps.phase];
+      drawPill(500, topY + 24, statusLabel, "#FFFFFF", pal.pastAccent, false);
+
+      // Node labels along bottom
+      drawNodeLabels(bottomY - 14, [
+        { x: 105, label: pack.nodes.field },
+        { x: 280, label: pack.nodes.pier },
+        { x: 470, label: pack.nodes.sea },
+        { x: 665, label: pack.nodes.port },
+        { x: 890, label: pack.nodes.market }
+      ], pal);
+    } else {
+      // Today: Cable-stayed Dolsan Bridge
+      drawDolsanBridge(275, 665, groundY - 2, seaY, pal);
+
+      var prs = getPresentState(state.simMin);
+      drawMarket(890, groundY, pal, prs.arrived);
+
+      // Delivery truck
+      drawTruck(prs.x, groundY + 2, pal);
+
+      // Track Header Badge + Live Status
+      var prefixC = state.cvd ? "● " : "";
+      drawPill(16, topY + 24, prefixC + pack.presentTrack, pal.presentAccent, "#FFFFFF", true);
+      var statusLabel2 = pack.statusPresent[prs.phase];
+      drawPill(500, topY + 24, statusLabel2, "#FFFFFF", pal.presentAccent, false);
+
+      drawNodeLabels(bottomY - 14, [
+        { x: 105, label: pack.nodes.field },
+        { x: 470, label: pack.nodes.bridge },
+        { x: 890, label: pack.nodes.market }
+      ], pal);
+    }
+
+    ctx.restore();
+  }
+
+  function render() {
+    var cw = canvas.width;
+    var ch = canvas.height;
+    if (cw === 0 || ch === 0) return;
+
+    var pal = getPalette();
+    var pack = getPack();
+
+    ctx.save();
+    ctx.scale(cw / 1000, ch / 520);
+    ctx.clearRect(0, 0, 1000, 520);
+
+    if (state.mode === "both") {
+      drawTrack("past", 0, 258, pal, pack);
+      // Divider
+      ctx.fillStyle = "#D9E2E5";
+      ctx.fillRect(0, 258, 1000, 4);
+      drawTrack("present", 262, 258, pal, pack);
+    } else if (state.mode === "past") {
+      drawTrack("past", 0, 520, pal, pack);
+    } else {
+      drawTrack("present", 0, 520, pal, pack);
+    }
+
+    ctx.restore();
+  }
+
+  function syncUI() {
+    var pack = getPack();
+    uiTitle.textContent = pack.title;
+    document.getElementById("modeBoth").textContent = pack.modes.both;
+    document.getElementById("modePast").textContent = pack.modes.past;
+    document.getElementById("modePresent").textContent = pack.modes.present;
+
+    var prefixP = state.cvd ? "▲ " : "";
+    var prefixC = state.cvd ? "● " : "";
+    labelPastMeter.textContent = prefixP + pack.pastTrack;
+    labelPresentMeter.textContent = prefixC + pack.presentTrack;
+
+    var pastMin = Math.round(state.simMin);
+    var presentMin = Math.round(Math.min(15, state.simMin));
+
+    timePast.textContent = pastMin >= 90 ? pack.pastDone : pack.minutes(pastMin);
+    timePresent.textContent = state.simMin >= 15 ? pack.presentDone : pack.minutes(presentMin);
+
+    barPast.style.width = ((state.simMin / 90) * 100).toFixed(1) + "%";
+    barPresent.style.width = ((Math.min(15, state.simMin) / 90) * 100).toFixed(1) + "%";
+
+    meterPastCard.classList.toggle("dimmed", state.mode === "present");
+    meterPresentCard.classList.toggle("dimmed", state.mode === "past");
+
+    // Dynamic textbook caption
+    if (state.mode === "past") {
+      captionText.textContent = pack.captions.pastOnly;
+    } else if (state.mode === "present") {
+      captionText.textContent = pack.captions.presentOnly;
+    } else if (state.simMin < 10) {
+      captionText.textContent = pack.captions.start;
+    } else if (state.simMin < 48) {
+      captionText.textContent = pack.captions.midBoth;
+    } else if (state.simMin < 86) {
+      captionText.textContent = pack.captions.lateBoth;
+    } else {
+      captionText.textContent = pack.captions.endBoth;
+    }
+
+    uiPlayLabel.textContent = state.playing ? pack.pause : pack.play;
+    uiReplayLabel.textContent = pack.replay;
+    iconPause.style.display = state.playing ? "block" : "none";
+    iconPlay.style.display = state.playing ? "none" : "block";
+    document.documentElement.lang = state.lang === "en" ? "en" : "ko";
+  }
+
+  function tick(ts) {
+    if (!state.lastTs) state.lastTs = ts;
+    var dt = Math.min(0.05, (ts - state.lastTs) / 1000);
+    state.lastTs = ts;
+    state.wavePhase += dt;
+
+    if (state.playing) {
+      var targetMax = state.mode === "present" ? 20 : state.maxMin;
+      var speed = state.mode === "present" ? (20 / 5.5) : (state.maxMin / state.realDuration);
+      state.simMin += dt * speed;
+      if (state.simMin >= targetMax) {
+        state.simMin = targetMax;
+        state.playing = false;
+      }
+    }
+
+    render();
+    syncUI();
+    requestAnimationFrame(tick);
+  }
+
+  // Controls
+  btnPlayPause.addEventListener("click", function () {
+    var targetMax = state.mode === "present" ? 20 : state.maxMin;
+    if (state.simMin >= targetMax) {
+      state.simMin = 0;
+      state.playing = true;
+    } else {
+      state.playing = !state.playing;
+    }
+    syncUI();
+  });
+
+  btnReplay.addEventListener("click", function () {
+    state.simMin = 0;
+    state.playing = true;
+    syncUI();
+  });
+
+  modeBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.mode = btn.getAttribute("data-mode");
+      modeBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+      state.simMin = 0;
+      state.playing = true;
+      syncUI();
+    });
+  });
+
+  // Parent Frame Messaging (set-cvd, set-lang)
+  window.addEventListener("message", function (ev) {
+    var d = ev && ev.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "set-cvd") {
+      var enabled = Boolean(d.cvd !== undefined ? d.cvd : d.enabled);
+      state.cvd = enabled;
+      document.body.classList.toggle("cvd-mode", enabled);
+      syncUI();
+    } else if (d.type === "set-lang" && typeof d.lang === "string") {
+      state.lang = d.lang;
+      syncUI();
+    }
+  });
+
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
+  syncUI();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

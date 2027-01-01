@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>리아스식 해안과 다도해는 어떻게 만들어졌을까?</title>
+<style>
+  :root {
+    --teal: #0F7B8A;
+    --teal-dark: #0B4F5A;
+    --teal-soft: #E6F4F6;
+    --paper: #FCFBF7;
+    --paper-deep: #F3EFE4;
+    --coral: #E05A4F;
+    --sun: #F4B942;
+    --ink: #1D2A30;
+    --ink-muted: #51656E;
+    --border: #D9E2E5;
+    --badge-peninsula: #0B4F5A;
+    --badge-bay: #0F7B8A;
+    --badge-rias: #E05A4F;
+    --badge-arch: #B87B00;
+  }
+
+  body.cvd-mode {
+    --teal: #0072B2;
+    --teal-dark: #004A75;
+    --teal-soft: #E5F1FA;
+    --coral: #D55E00;
+    --sun: #E69F00;
+    --ink: #111827;
+    --ink-muted: #374151;
+    --border: #9CA3AF;
+    --badge-peninsula: #004A75;
+    --badge-bay: #0072B2;
+    --badge-rias: #D55E00;
+    --badge-arch: #CC79A7;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100dvh;
+    padding: clamp(6px, 1.2vh, 12px) clamp(8px, 1.6vw, 16px);
+    gap: clamp(6px, 1vh, 10px);
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 6px 12px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .title-icon {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: var(--teal-soft);
+    border-radius: 8px;
+    color: var(--teal-dark);
+  }
+
+  .title-text {
+    font-size: clamp(13px, 1.8vw, 16px);
+    font-weight: 800;
+    color: var(--teal-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .sea-meter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--teal-soft);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: clamp(11px, 1.3vw, 12.5px);
+    font-weight: 700;
+    color: var(--teal-dark);
+  }
+
+  .sea-bar-track {
+    width: clamp(42px, 6vw, 68px);
+    height: 7px;
+    background: #FFFFFF;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid rgba(11, 79, 90, 0.2);
+  }
+
+  .sea-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--teal);
+    border-radius: 999px;
+    transition: width 0.08s linear;
+  }
+
+  .stage-pill {
+    background: var(--teal-dark);
+    color: #FFFFFF;
+    font-size: clamp(11px, 1.2vw, 12px);
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Main Stage */
+  .stage-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    background: #E9F4F6;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  canvas#sceneCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  svg#labelOverlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .svg-label-group {
+    transition: opacity 0.45s ease;
+  }
+
+  /* Caption */
+  .caption-box {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: clamp(6px, 1vh, 10px) 14px;
+    min-height: clamp(38px, 5.5vh, 48px);
+  }
+
+  .caption-badge {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--teal-dark);
+    background: var(--teal-soft);
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .caption-text {
+    font-size: clamp(12.5px, 1.55vw, 14.5px);
+    font-weight: 600;
+    line-height: 1.38;
+    color: var(--ink);
+  }
+
+  /* Controls */
+  .controls {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: var(--paper-deep);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 6px 10px;
+  }
+
+  .ctrl-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1.5px solid var(--border);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: clamp(11.5px, 1.35vw, 13px);
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    white-space: nowrap;
+  }
+
+  .btn:hover {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    border-color: var(--teal-dark);
+    color: #FFFFFF;
+  }
+
+  .btn-primary:hover {
+    background: var(--teal-dark);
+    color: #FFFFFF;
+  }
+
+  .stage-buttons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+
+  .stage-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 9px;
+    border: 1.5px solid var(--border);
+    background: #FFFFFF;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: clamp(11px, 1.3vw, 12.5px);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .stage-btn .num {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: var(--paper-deep);
+    color: var(--ink-muted);
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .stage-btn.active {
+    background: var(--teal-soft);
+    border-color: var(--teal);
+    color: var(--teal-dark);
+  }
+
+  .stage-btn.active .num {
+    background: var(--teal);
+    color: #FFFFFF;
+  }
+
+  .progress-rail {
+    width: 100%;
+    height: 4px;
+    background: rgba(11, 79, 90, 0.12);
+    border-radius: 999px;
+    overflow: hidden;
+    flex-basis: 100%;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--teal), var(--coral));
+    border-radius: 999px;
+  }
+
+  @media (max-width: 640px) {
+    .sea-bar-track {
+      display: none;
+    }
+    .stage-btn .label-text {
+      display: none;
+    }
+    .stage-btn::after {
+      content: attr(data-short);
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <header class="header">
+    <div class="title-wrap">
+      <div class="title-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 16c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/>
+          <path d="M2 20c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/>
+          <path d="M5 13l4.5-7 3.5 5 2.5-3.5L19 13"/>
+        </svg>
+      </div>
+      <h1 class="title-text" id="uiTitle">리아스식 해안과 다도해는 어떻게 만들어졌을까?</h1>
+    </div>
+    <div class="header-meta">
+      <div class="sea-meter">
+        <span id="uiSeaLabel">해수면</span>
+        <div class="sea-bar-track"><div class="sea-bar-fill" id="seaBarFill"></div></div>
+        <span id="seaPct">0%</span>
+      </div>
+      <div class="stage-pill" id="stagePill">1단계 / 3</div>
+    </div>
+  </header>
+
+  <!-- Main Interactive Canvas + SVG Overlay -->
+  <main class="stage-wrap" id="stageWrap">
+    <canvas id="sceneCanvas"></canvas>
+    <svg id="labelOverlay" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true"></svg>
+  </main>
+
+  <!-- Textbook Caption -->
+  <section class="caption-box" aria-live="polite">
+    <span class="caption-badge" id="captionBadge">1단계</span>
+    <p class="caption-text" id="captionText">아주 옛날, 여수 땅에는 높고 낮은 산과 깊은 골짜기가 이어져 있었습니다.</p>
+  </section>
+
+  <!-- Controls -->
+  <footer class="controls">
+    <div class="ctrl-left">
+      <button type="button" class="btn btn-primary" id="btnPlayPause">
+        <svg id="iconPause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        <svg id="iconPlay" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none"><polygon points="6,4 20,12 6,20"/></svg>
+        <span id="uiPlayLabel">일시정지</span>
+      </button>
+      <button type="button" class="btn" id="btnRestart">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+        <span id="uiRestartLabel">처음부터</span>
+      </button>
+    </div>
+
+    <div class="stage-buttons" role="tablist" aria-label="단계 선택">
+      <button type="button" class="stage-btn active" data-stage="0" data-short="1단계">
+        <span class="num">1</span>
+        <span class="label-text" id="uiStageBtn0">산과 골짜기</span>
+      </button>
+      <button type="button" class="stage-btn" data-stage="1" data-short="2단계">
+        <span class="num">2</span>
+        <span class="label-text" id="uiStageBtn1">바닷물 유입</span>
+      </button>
+      <button type="button" class="stage-btn" data-stage="2" data-short="3단계">
+        <span class="num">3</span>
+        <span class="label-text" id="uiStageBtn2">리아스식 해안과 다도해</span>
+      </button>
+    </div>
+
+    <div class="progress-rail">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // --- Internationalization (ko, ko-easy, en; others fallback to en) ---
+  var I18N = {
+    ko: {
+      title: "리아스식 해안과 다도해는 어떻게 만들어졌을까?",
+      seaLevel: "해수면",
+      play: "재생",
+      pause: "일시정지",
+      restart: "처음부터",
+      stageCount: function (n) { return n + "단계 / 3"; },
+      stageBadge: function (n) { return n + "단계"; },
+      stageNames: ["산과 골짜기", "바닷물 유입", "리아스식 해안과 다도해"],
+      captions: [
+        "아주 옛날, 여수 땅에는 높고 낮은 산과 깊은 골짜기가 길게 이어져 있었습니다.",
+        "시간이 지나며 바닷물이 서서히 올라와 낮은 골짜기마다 바닷물이 들어왔습니다.",
+        "산봉우리는 바다 위 365개 섬(다도해)이 되고, 바닷물이 들어온 골짜기는 구불구불한 만과 여수반도가 되었습니다."
+      ],
+      labels: {
+        mountain: "높은 산봉우리",
+        valley: "깊은 골짜기",
+        inflow: "바닷물 유입",
+        peninsula: "반도 (여수반도)",
+        bay: "만",
+        rias: "리아스식 해안",
+        archipelago: "다도해 (365개 섬)"
+      }
+    },
+    "ko-easy": {
+      title: "여수의 구불구불한 바다와 섬은 어떻게 생겼을까?",
+      seaLevel: "바닷물 높이",
+      play: "재생",
+      pause: "잠깐 멈춤",
+      restart: "처음부터",
+      stageCount: function (n) { return n + "단계 / 3"; },
+      stageBadge: function (n) { return n + "단계"; },
+      stageNames: ["산과 골짜기", "바닷물이 들어옴", "섬과 구불구불한 해안"],
+      captions: [
+        "옛날에는 바다 없이 높은 산과 깊은 골짜기만 있었습니다.",
+        "바닷물이 조금씩 높아져서 낮은 골짜기로 물이 들어왔습니다.",
+        "산 꼭대기는 365개 섬(다도해)이 되었고, 육지 끝은 구불구불한 리아스식 해안과 여수반도가 되었습니다."
+      ],
+      labels: {
+        mountain: "높은 산",
+        valley: "낮은 골짜기",
+        inflow: "바닷물이 들어와요",
+        peninsula: "반도 (여수반도)",
+        bay: "만 (들어간 바다)",
+        rias: "리아스식 해안",
+        archipelago: "다도해 (여러 섬)"
+      }
+    },
+    en: {
+      title: "How Were Yeosu's Rias Coast and Archipelago Formed?",
+      seaLevel: "Sea Level",
+      play: "Play",
+      pause: "Pause",
+      restart: "Restart",
+      stageCount: function (n) { return "Step " + n + " / 3"; },
+      stageBadge: function (n) { return "Step " + n; },
+      stageNames: ["Mountains & Valleys", "Rising Sea Water", "Rias Coast & Archipelago"],
+      captions: [
+        "Long ago, Yeosu was a land of tall mountain ridges and deep winding valleys.",
+        "Over time, sea levels slowly rose and ocean water flowed into the low valleys.",
+        "Mountain peaks became 365 islands (archipelago), while flooded valleys formed bays and the Yeosu Peninsula."
+      ],
+      labels: {
+        mountain: "Mountain Peaks",
+        valley: "Deep Valleys",
+        inflow: "Seawater Flowing In",
+        peninsula: "Peninsula (Yeosu)",
+        bay: "Bay",
+        rias: "Rias Coast",
+        archipelago: "Archipelago (365 Islands)"
+      }
+    }
+  };
+
+  var state = {
+    lang: "ko",
+    cvd: false,
+    playing: true,
+    // timeline: 0.0 -> 1.0 over TOTAL_DURATION seconds
+    // 0.00 - 0.30: Stage 1 (mountain & valley, sea 0% -> 8%)
+    // 0.30 - 0.68: Stage 2 (rising water, sea 8% -> 85%)
+    // 0.68 - 1.00: Stage 3 (rias coast & archipelago, sea 85% -> 100%)
+    progress: 0,
+    totalDuration: 16.0,
+    waterLevel: 0,
+    stage: 0,
+    wavePhase: 0,
+    lastTs: 0
+  };
+
+  function getLangPack() {
+    if (I18N[state.lang]) return I18N[state.lang];
+    return state.lang && state.lang.indexOf("ko") === 0 ? I18N.ko : I18N.en;
+  }
+
+  // --- Palettes ---
+  function getPalette() {
+    if (state.cvd) {
+      return {
+        skyTop: "#DCEEFB",
+        skyBot: "#F4F9FD",
+        sun: "#E69F00",
+        sunHalo: "rgba(230, 159, 0, 0.25)",
+        landDeep: "#8C6D00",
+        landMid: "#C99A00",
+        landHigh: "#E6B800",
+        landPeak: "#F0E442",
+        valleyDry: "#A88B32",
+        rockFront: "#4B5563",
+        soilTop: "#92702A",
+        seaDeep: "#004A75",
+        seaMid: "#0072B2",
+        seaShallow: "#56B4E9",
+        foam: "#FFFFFF",
+        arrow: "#D55E00",
+        boatHull: "#D55E00",
+        boatSail: "#FFFFFF",
+        badgePeninsula: "#004A75",
+        badgeBay: "#0072B2",
+        badgeRias: "#D55E00",
+        badgeArch: "#CC79A7",
+        badgeNeutral: "#1F2937"
+      };
+    }
+    return {
+      skyTop: "#CFEBF0",
+      skyBot: "#F8F6EE",
+      sun: "#F4B942",
+      sunHalo: "rgba(244, 185, 66, 0.28)",
+      landDeep: "#477844",
+      landMid: "#629756",
+      landHigh: "#82B366",
+      landPeak: "#A9CE7E",
+      valleyDry: "#8B9E63",
+      rockFront: "#6D5B4B",
+      soilTop: "#9E8464",
+      seaDeep: "#0B4F5A",
+      seaMid: "#0F7B8A",
+      seaShallow: "#39A6B5",
+      foam: "#FFFFFF",
+      arrow: "#E05A4F",
+      boatHull: "#E05A4F",
+      boatSail: "#FCFBF7",
+      badgePeninsula: "#0B4F5A",
+      badgeBay: "#0F7B8A",
+      badgeRias: "#E05A4F",
+      badgeArch: "#B87B00",
+      badgeNeutral: "#2A3E45"
+    };
+  }
+
+  // --- DOM Elements ---
+  var canvas = document.getElementById("sceneCanvas");
+  var ctx = canvas.getContext("2d");
+  var svgOverlay = document.getElementById("labelOverlay");
+  var stageWrap = document.getElementById("stageWrap");
+
+  var uiTitle = document.getElementById("uiTitle");
+  var uiSeaLabel = document.getElementById("uiSeaLabel");
+  var seaBarFill = document.getElementById("seaBarFill");
+  var seaPct = document.getElementById("seaPct");
+  var stagePill = document.getElementById("stagePill");
+  var captionBadge = document.getElementById("captionBadge");
+  var captionText = document.getElementById("captionText");
+  var btnPlayPause = document.getElementById("btnPlayPause");
+  var iconPlay = document.getElementById("iconPlay");
+  var iconPause = document.getElementById("iconPause");
+  var uiPlayLabel = document.getElementById("uiPlayLabel");
+  var btnRestart = document.getElementById("btnRestart");
+  var uiRestartLabel = document.getElementById("uiRestartLabel");
+  var progressFill = document.getElementById("progressFill");
+  var stageBtns = Array.prototype.slice.call(document.querySelectorAll(".stage-btn"));
+
+  // --- Terrain Diorama Geometry (Normalized 0..1000 x 0..560 coordinate system) ---
+  // We model a 3D oblique grid of terrain points so the rising sea floods valleys organically
+  // and reveals the Yeosu Peninsula, deep winding bays (rias coast), and scattered islands (archipelago).
+  var GRID_COLS = 96;
+  var GRID_ROWS = 52;
+  var heightMap = new Float32Array(GRID_COLS * GRID_ROWS);
+
+  function gauss(x, y, cx, cy, sx, sy, amp) {
+    var dx = (x - cx) / sx;
+    var dy = (y - cy) / sy;
+    return amp * Math.exp(-0.5 * (dx * dx + dy * dy));
+  }
+
+  function buildHeightMap() {
+    for (var r = 0; r < GRID_ROWS; r++) {
+      var v = r / (GRID_ROWS - 1); // 0 = back (north), 1 = front (south)
+      for (var c = 0; c < GRID_COLS; c++) {
+        var u = c / (GRID_COLS - 1); // 0 = left (west), 1 = right (east)
+
+        var h = 0.08;
+
+        // 1. Main Yeosu Peninsula mass (upper-left to center-left with 3 protruding fingers)
+        h += gauss(u, v, 0.16, 0.24, 0.20, 0.24, 0.88);
+        h += gauss(u, v, 0.34, 0.20, 0.12, 0.16, 0.65);
+        // Finger 1 (upper cape)
+        h += gauss(u, v, 0.48, 0.26, 0.09, 0.065, 0.54);
+        // Finger 2 (middle cape - Yeosu peninsula core)
+        h += gauss(u, v, 0.36, 0.48, 0.11, 0.08, 0.62);
+        h += gauss(u, v, 0.47, 0.54, 0.075, 0.055, 0.46);
+        // Finger 3 (lower-left peninsula tip)
+        h += gauss(u, v, 0.20, 0.68, 0.10, 0.11, 0.58);
+        h += gauss(u, v, 0.30, 0.78, 0.075, 0.065, 0.44);
+
+        // Carve deep winding valleys (which become bays!) between the fingers
+        h -= gauss(u, v, 0.41, 0.36, 0.09, 0.048, 0.42); // upper bay valley
+        h -= gauss(u, v, 0.36, 0.64, 0.095, 0.052, 0.46); // middle bay valley
+        h -= gauss(u, v, 0.26, 0.43, 0.065, 0.04, 0.24); // inner cove
+
+        // 2. Offshore mountain peaks -> become Islands (Dadohae / Archipelago) when sea rises!
+        // Large island (like Dolsan-do)
+        h += gauss(u, v, 0.66, 0.52, 0.072, 0.09, 0.68);
+        h += gauss(u, v, 0.70, 0.60, 0.045, 0.055, 0.48);
+        // Medium islands
+        h += gauss(u, v, 0.62, 0.24, 0.042, 0.048, 0.56);
+        h += gauss(u, v, 0.78, 0.33, 0.048, 0.052, 0.62);
+        h += gauss(u, v, 0.85, 0.56, 0.042, 0.048, 0.58);
+        h += gauss(u, v, 0.55, 0.79, 0.046, 0.05, 0.55);
+        // Smaller archipelago islets
+        h += gauss(u, v, 0.74, 0.79, 0.032, 0.036, 0.49);
+        h += gauss(u, v, 0.88, 0.76, 0.030, 0.035, 0.47);
+        h += gauss(u, v, 0.90, 0.24, 0.032, 0.034, 0.46);
+        h += gauss(u, v, 0.45, 0.84, 0.026, 0.028, 0.43);
+
+        // Low saddles connecting islands to mainland in Stage 1 (submerged in Stage 2/3)
+        h += gauss(u, v, 0.55, 0.49, 0.08, 0.07, 0.14);
+        h += gauss(u, v, 0.73, 0.44, 0.08, 0.08, 0.12);
+
+        // Gentle deterministic terrain texture
+        var ripple = Math.sin(u * 29.0 + v * 11.0) * 0.014 + Math.cos(u * 17.0 - v * 23.0) * 0.012;
+        h += ripple;
+
+        // Slight slope down toward bottom-right ocean entry
+        h -= (u * 0.07 + v * 0.05);
+
+        heightMap[r * GRID_COLS + c] = Math.max(0.02, Math.min(1.0, h));
+      }
+    }
+  }
+  buildHeightMap();
+
+  function sampleHeight(u, v) {
+    var fc = Math.max(0, Math.min(GRID_COLS - 1, u * (GRID_COLS - 1)));
+    var fr = Math.max(0, Math.min(GRID_ROWS - 1, v * (GRID_ROWS - 1)));
+    var c0 = Math.floor(fc);
+    var r0 = Math.floor(fr);
+    var c1 = Math.min(GRID_COLS - 1, c0 + 1);
+    var r1 = Math.min(GRID_ROWS - 1, r0 + 1);
+    var tc = fc - c0;
+    var tr = fr - r0;
+    var h00 = heightMap[r0 * GRID_COLS + c0];
+    var h10 = heightMap[r0 * GRID_COLS + c1];
+    var h01 = heightMap[r1 * GRID_COLS + c0];
+    var h11 = heightMap[r1 * GRID_COLS + c1];
+    var hx0 = h00 + (h10 - h00) * tc;
+    var hx1 = h01 + (h11 - h01) * tc;
+    return hx0 + (hx1 - hx0) * tr;
+  }
+
+  // Convert normalized terrain (u, v, elev) to canvas coordinates (1000 x 560 virtual space)
+  function project(u, v, elev) {
+    // Subtle perspective trapezoid for diorama feel
+    var topY = 104;
+    var botY = 478;
+    var yBase = topY + v * (botY - topY);
+    var spread = 0.84 + v * 0.16;
+    var xBase = 500 + (u - 0.5) * 920 * spread;
+    var zLift = elev * 102;
+    return { x: xBase, y: yBase - zLift };
+  }
+
+  // --- Stage Calculation from Progress ---
+  function computeStageFromProgress(p) {
+    if (p < 0.30) return 0;
+    if (p < 0.68) return 1;
+    return 2;
+  }
+
+  function computeWaterLevel(p) {
+    // Actual threshold in heightMap is around 0.0 to 0.38
+    if (p < 0.24) {
+      return 0.02 + (p / 0.24) * 0.04;
+    }
+    if (p < 0.72) {
+      var t = (p - 0.24) / 0.48;
+      // Smooth ease-in-out
+      var eased = t * t * (3 - 2 * t);
+      return 0.06 + eased * 0.31;
+    }
+    var t2 = (p - 0.72) / 0.28;
+    return 0.37 + Math.min(1, t2) * 0.02;
+  }
+
+  // --- Resize Canvas ---
+  function resizeCanvas() {
+    var rect = stageWrap.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+  }
+
+  // --- Render Scene ---
+  function renderScene() {
+    var cw = canvas.width;
+    var ch = canvas.height;
+    if (cw === 0 || ch === 0) return;
+
+    var pal = getPalette();
+    ctx.save();
+    ctx.scale(cw / 1000, ch / 560);
+
+    // 1. Sky background
+    var skyGrad = ctx.createLinearGradient(0, 0, 0, 180);
+    skyGrad.addColorStop(0, pal.skyTop);
+    skyGrad.addColorStop(1, pal.skyBot);
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, 1000, 560);
+
+    // Soft distant horizon glow & sun
+    ctx.fillStyle = pal.sunHalo;
+    ctx.beginPath();
+    ctx.arc(855, 58, 38, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = pal.sun;
+    ctx.beginPath();
+    ctx.arc(855, 58, 22, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Gentle clouds
+    drawCloud(150 + Math.sin(state.wavePhase * 0.15) * 14, 48, 0.85);
+    drawCloud(480 + Math.cos(state.wavePhase * 0.12) * 18, 36, 0.72);
+    drawCloud(720 + Math.sin(state.wavePhase * 0.10 + 1.2) * 12, 54, 0.65);
+
+    // 2. Render Diorama Terrain Strip-by-Strip (back to front painter's algorithm)
+    var wl = state.waterLevel;
+    var seaDisplayPct = Math.round(Math.max(0, Math.min(100, ((wl - 0.04) / 0.34) * 100)));
+    seaBarFill.style.width = seaDisplayPct + "%";
+    seaPct.textContent = seaDisplayPct + "%";
+
+    // Draw rows from back (r=0) to front (r=GRID_ROWS-2)
+    for (var r = 0; r < GRID_ROWS - 1; r++) {
+      var v0 = r / (GRID_ROWS - 1);
+      var v1 = (r + 1) / (GRID_ROWS - 1);
+
+      for (var c = 0; c < GRID_COLS - 1; c++) {
+        var u0 = c / (GRID_COLS - 1);
+        var u1 = (c + 1) / (GRID_COLS - 1);
+
+        var h00 = heightMap[r * GRID_COLS + c];
+        var h10 = heightMap[r * GRID_COLS + c + 1];
+        var h01 = heightMap[(r + 1) * GRID_COLS + c];
+        var h11 = heightMap[(r + 1) * GRID_COLS + c + 1];
+        var hAvg = (h00 + h10 + h01 + h11) * 0.25;
+
+        var isWater = hAvg < wl;
+
+        var e00 = Math.max(h00, wl);
+        var e10 = Math.max(h10, wl);
+        var e01 = Math.max(h01, wl);
+        var e11 = Math.max(h11, wl);
+
+        if (isWater && wl > 0.03) {
+          var wave = Math.sin(state.wavePhase * 2.4 + u0 * 24 + v0 * 16) * 0.0045;
+          e00 = wl + wave;
+          e10 = wl + wave;
+          e01 = wl - wave;
+          e11 = wl - wave;
+        }
+
+        var p00 = project(u0, v0, e00);
+        var p10 = project(u1, v0, e10);
+        var p11 = project(u1, v1, e11);
+        var p01 = project(u0, v1, e01);
+
+        if (isWater && wl > 0.03) {
+          var depth = wl - hAvg;
+          if (depth < 0.025) {
+            ctx.fillStyle = pal.foam;
+          } else if (depth < 0.095) {
+            ctx.fillStyle = pal.seaShallow;
+          } else if (depth < 0.19) {
+            ctx.fillStyle = pal.seaMid;
+          } else {
+            ctx.fillStyle = pal.seaDeep;
+          }
+        } else {
+          // Simple directional shading from top-left sun
+          var slopeX = (h10 - h00);
+          var slopeY = (h01 - h00);
+          var relH = hAvg - wl;
+          if (relH < 0.022 && wl > 0.08) {
+            // Sandy / coastal shoreline rim
+            ctx.fillStyle = state.cvd ? "#F3E8C8" : "#E5D3A8";
+          } else if (hAvg > 0.66) {
+            ctx.fillStyle = slopeX > 0.008 ? pal.landHigh : pal.landPeak;
+          } else if (hAvg > 0.44) {
+            ctx.fillStyle = slopeX > 0.01 ? pal.landDeep : pal.landHigh;
+          } else if (hAvg > 0.24) {
+            ctx.fillStyle = slopeY > 0.012 ? pal.landDeep : pal.landMid;
+          } else {
+            ctx.fillStyle = pal.valleyDry;
+          }
+        }
+
+        ctx.beginPath();
+        ctx.moveTo(p00.x, p00.y);
+        ctx.lineTo(p10.x + 0.6, p10.y);
+        ctx.lineTo(p11.x + 0.6, p11.y + 0.6);
+        ctx.lineTo(p01.x, p01.y + 0.6);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+
+    // 3. Dry valley stream lines in Stage 1 (fade out as water floods)
+    if (wl < 0.24) {
+      var streamAlpha = Math.max(0, 1 - (wl - 0.06) / 0.18);
+      ctx.save();
+      ctx.globalAlpha = streamAlpha * 0.65;
+      ctx.strokeStyle = pal.seaShallow;
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = "round";
+      drawValleyStream([
+        [0.26, 0.36], [0.35, 0.37], [0.43, 0.36], [0.54, 0.38], [0.68, 0.42]
+      ]);
+      drawValleyStream([
+        [0.28, 0.60], [0.36, 0.64], [0.45, 0.66], [0.57, 0.68], [0.70, 0.71]
+      ]);
+      ctx.restore();
+    }
+
+    // 4. Water sparkle ripples when water is present
+    if (wl > 0.10) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.42)";
+      ctx.lineWidth = 1.6;
+      ctx.lineCap = "round";
+      var rippleSeeds = [
+        [0.44, 0.36], [0.56, 0.41], [0.39, 0.64], [0.53, 0.66],
+        [0.77, 0.46], [0.64, 0.73], [0.83, 0.69], [0.72, 0.25], [0.48, 0.74]
+      ];
+      for (var i = 0; i < rippleSeeds.length; i++) {
+        var ru = rippleSeeds[i][0];
+        var rv = rippleSeeds[i][1];
+        if (sampleHeight(ru, rv) < wl - 0.03) {
+          var rp = project(ru, rv, wl);
+          var shift = Math.sin(state.wavePhase * 2.2 + i * 1.4) * 5;
+          ctx.beginPath();
+          ctx.moveTo(rp.x - 10 + shift, rp.y);
+          ctx.quadraticCurveTo(rp.x + shift, rp.y - 2.5, rp.x + 10 + shift, rp.y);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    // 5. Little boats & seagulls in Stage 3 (when bays & archipelago are formed)
+    if (wl > 0.31) {
+      var lifeAlpha = Math.min(1, (wl - 0.31) / 0.06);
+      ctx.save();
+      ctx.globalAlpha = lifeAlpha;
+      var bob1 = Math.sin(state.wavePhase * 2.6) * 2;
+      var pBoat1 = project(0.54 + Math.sin(state.wavePhase * 0.35) * 0.02, 0.43, wl);
+      drawLittleBoat(pBoat1.x, pBoat1.y + bob1, pal.boatHull, pal.boatSail);
+
+      var bob2 = Math.cos(state.wavePhase * 2.3 + 1.0) * 2;
+      var pBoat2 = project(0.75 + Math.cos(state.wavePhase * 0.28) * 0.02, 0.67, wl);
+      drawLittleBoat(pBoat2.x, pBoat2.y + bob2, pal.boatHull, pal.boatSail);
+      ctx.restore();
+    }
+
+    // 6. Front Cross-Section Cutaway Block (shows soil + rising sea water level clearly)
+    drawFrontCutaway(wl, pal);
+
+    ctx.restore();
+  }
+
+  function drawCloud(x, y, s) {
+    ctx.save();
+    ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
+    ctx.translate(x, y);
+    ctx.scale(s, s);
+    ctx.beginPath();
+    ctx.arc(0, 0, 16, 0, Math.PI * 2);
+    ctx.arc(18, -5, 20, 0, Math.PI * 2);
+    ctx.arc(38, 0, 15, 0, Math.PI * 2);
+    ctx.arc(18, 6, 16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawValleyStream(pts) {
+    ctx.beginPath();
+    for (var i = 0; i < pts.length; i++) {
+      var u = pts[i][0];
+      var v = pts[i][1];
+      var p = project(u, v, sampleHeight(u, v) + 0.005);
+      if (i === 0) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    }
+    ctx.stroke();
+  }
+
+  function drawLittleBoat(x, y, hullColor, sailColor) {
+    ctx.save();
+    ctx.translate(x, y);
+    // Hull
+    ctx.fillStyle = hullColor;
+    ctx.beginPath();
+    ctx.moveTo(-10, 0);
+    ctx.lineTo(10, 0);
+    ctx.lineTo(7, 5);
+    ctx.lineTo(-7, 5);
+    ctx.closePath();
+    ctx.fill();
+    // Sail
+    ctx.fillStyle = sailColor;
+    ctx.beginPath();
+    ctx.moveTo(0, -1);
+    ctx.lineTo(0, -12);
+    ctx.lineTo(8, -2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawFrontCutaway(wl, pal) {
+    var baseBottomY = 532;
+    var r = GRID_ROWS - 1;
+
+    // 1. Soil / Rock cutaway silhouette
+    ctx.beginPath();
+    var pStart = project(0, 1, heightMap[r * GRID_COLS]);
+    ctx.moveTo(pStart.x, baseBottomY);
+    for (var c = 0; c < GRID_COLS; c++) {
+      var u = c / (GRID_COLS - 1);
+      var p = project(u, 1, heightMap[r * GRID_COLS + c]);
+      ctx.lineTo(p.x, p.y);
+    }
+    var pEnd = project(1, 1, heightMap[r * GRID_COLS + GRID_COLS - 1]);
+    ctx.lineTo(pEnd.x, baseBottomY);
+    ctx.closePath();
+
+    var soilGrad = ctx.createLinearGradient(0, 440, 0, baseBottomY);
+    soilGrad.addColorStop(0, pal.soilTop);
+    soilGrad.addColorStop(1, pal.rockFront);
+    ctx.fillStyle = soilGrad;
+    ctx.fill();
+
+    // 2. Water cross-section where sea sits above front terrain
+    if (wl > 0.04) {
+      ctx.save();
+      ctx.beginPath();
+      var pW0 = project(0, 1, wl);
+      var pW1 = project(1, 1, wl);
+      ctx.moveTo(pW0.x, pW0.y);
+      ctx.lineTo(pW1.x, pW1.y);
+      ctx.lineTo(pEnd.x, baseBottomY);
+      ctx.lineTo(pStart.x, baseBottomY);
+      ctx.closePath();
+      ctx.clip();
+
+      // Draw translucent sea over the lower terrain pockets only
+      ctx.beginPath();
+      ctx.moveTo(pW0.x, pW0.y);
+      ctx.lineTo(pW1.x, pW1.y);
+      for (var c2 = GRID_COLS - 1; c2 >= 0; c2--) {
+        var u2 = c2 / (GRID_COLS - 1);
+        var h2 = heightMap[r * GRID_COLS + c2];
+        var p2 = project(u2, 1, Math.min(h2, wl));
+        ctx.lineTo(p2.x, p2.y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = state.cvd ? "rgba(0, 114, 178, 0.78)" : "rgba(15, 123, 138, 0.78)";
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Crisp bottom rim
+    ctx.strokeStyle = "rgba(0, 0, 0, 0.25)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(pStart.x, baseBottomY);
+    ctx.lineTo(pEnd.x, baseBottomY);
+    ctx.stroke();
+  }
+
+  // --- SVG Callout Labels ---
+  function renderSvgLabels() {
+    var pack = getLangPack();
+    var L = pack.labels;
+    var pal = getPalette();
+    var st = state.stage;
+    var cvd = state.cvd;
+
+    function badge(x, y, tx, ty, text, bg, symbol) {
+      var labelText = cvd && symbol ? (symbol + " " + text) : text;
+      var approxW = Math.max(84, labelText.length * 10.5 + 26);
+      var h = 30;
+      var bx = Math.max(10, Math.min(1000 - approxW - 10, x - approxW / 2));
+      var by = Math.max(10, Math.min(545 - h, y - h / 2));
+      return (
+        '<g class="svg-label-group">' +
+          '<line x1="' + x + '" y1="' + y + '" x2="' + tx + '" y2="' + ty + '" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>' +
+          '<line x1="' + x + '" y1="' + y + '" x2="' + tx + '" y2="' + ty + '" stroke="' + bg + '" stroke-width="2.2" stroke-linecap="round"/>' +
+          '<circle cx="' + tx + '" cy="' + ty + '" r="5" fill="' + bg + '" stroke="#FFFFFF" stroke-width="2"/>' +
+          '<rect x="' + bx + '" y="' + by + '" width="' + approxW + '" height="' + h + '" rx="15" fill="' + bg + '" stroke="#FFFFFF" stroke-width="2"/>' +
+          '<text x="' + (bx + approxW / 2) + '" y="' + (by + 20) + '" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="800" font-family="Pretendard, Noto Sans KR, Malgun Gothic, sans-serif">' + escapeXml(labelText) + '</text>' +
+        '</g>'
+      );
+    }
+
+    var html = '<defs>' +
+      '<marker id="flowArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">' +
+        '<path d="M 0 1 L 10 5 L 0 9 z" fill="' + pal.arrow + '"/>' +
+      '</marker>' +
+    '</defs>';
+
+    if (st === 0) {
+      var pPeak = project(0.18, 0.24, sampleHeight(0.18, 0.24));
+      var pPeak2 = project(0.66, 0.52, sampleHeight(0.66, 0.52));
+      var pVal = project(0.41, 0.36, sampleHeight(0.41, 0.36));
+      html += badge(220, 42, pPeak.x, pPeak.y, L.mountain, pal.badgePeninsula, "▲");
+      html += badge(680, 150, pPeak2.x, pPeak2.y, L.mountain, pal.badgePeninsula, "▲");
+      html += badge(475, 290, pVal.x, pVal.y, L.valley, pal.badgeNeutral, "▼");
+    } else if (st === 1) {
+      // Animated water inflow arrows from ocean into valleys
+      var pA1 = project(0.60, 0.38, state.waterLevel + 0.02);
+      var pA2 = project(0.39, 0.36, state.waterLevel + 0.02);
+      var pB1 = project(0.58, 0.68, state.waterLevel + 0.02);
+      var pB2 = project(0.35, 0.64, state.waterLevel + 0.02);
+      html += '<path d="M ' + pA1.x + ' ' + pA1.y + ' Q ' + ((pA1.x + pA2.x) / 2) + ' ' + (pA1.y - 18) + ' ' + pA2.x + ' ' + pA2.y + '" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/>';
+      html += '<path d="M ' + pA1.x + ' ' + pA1.y + ' Q ' + ((pA1.x + pA2.x) / 2) + ' ' + (pA1.y - 18) + ' ' + pA2.x + ' ' + pA2.y + '" fill="none" stroke="' + pal.arrow + '" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="8 6" marker-end="url(#flowArrow)"/>';
+
+      html += '<path d="M ' + pB1.x + ' ' + pB1.y + ' Q ' + ((pB1.x + pB2.x) / 2) + ' ' + (pB1.y - 16) + ' ' + pB2.x + ' ' + pB2.y + '" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/>';
+      html += '<path d="M ' + pB1.x + ' ' + pB1.y + ' Q ' + ((pB1.x + pB2.x) / 2) + ' ' + (pB1.y - 16) + ' ' + pB2.x + ' ' + pB2.y + '" fill="none" stroke="' + pal.arrow + '" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="8 6" marker-end="url(#flowArrow)"/>';
+
+      html += badge(515, 115, (pA1.x + pA2.x) / 2, pA1.y - 12, L.inflow, pal.badgeRias, "→");
+    } else {
+      // Stage 3: Key Geography Terms (Peninsula, Bay, Rias Coast, Archipelago)
+      var ptPen = project(0.20, 0.30, sampleHeight(0.20, 0.30));
+      var ptBay = project(0.41, 0.36, state.waterLevel);
+      var ptRias = project(0.38, 0.61, state.waterLevel + 0.01);
+      var ptArch = project(0.75, 0.45, sampleHeight(0.75, 0.45));
+
+      html += badge(185, 76, ptPen.x, ptPen.y, L.peninsula, pal.badgePeninsula, "■");
+      html += badge(510, 92, ptBay.x, ptBay.y, L.bay, pal.badgeBay, "●");
+      html += badge(285, 442, ptRias.x, ptRias.y, L.rias, pal.badgeRias, "▲");
+      html += badge(785, 132, ptArch.x, ptArch.y, L.archipelago, pal.badgeArch, "◆");
+    }
+
+    svgOverlay.innerHTML = html;
+  }
+
+  function escapeXml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // --- UI Sync ---
+  var lastRenderedStage = -1;
+  var lastRenderedLang = "";
+  var lastRenderedCvd = null;
+
+  function syncUI(force) {
+    var pack = getLangPack();
+    var st = state.stage;
+
+    if (force || lastRenderedLang !== state.lang) {
+      uiTitle.textContent = pack.title;
+      uiSeaLabel.textContent = pack.seaLevel;
+      uiRestartLabel.textContent = pack.restart;
+      for (var i = 0; i < 3; i++) {
+        var el = document.getElementById("uiStageBtn" + i);
+        if (el) el.textContent = pack.stageNames[i];
+        stageBtns[i].setAttribute("data-short", pack.stageBadge(i + 1));
+      }
+      document.documentElement.lang = state.lang === "en" ? "en" : "ko";
+    }
+
+    uiPlayLabel.textContent = state.playing ? pack.pause : pack.play;
+    iconPause.style.display = state.playing ? "block" : "none";
+    iconPlay.style.display = state.playing ? "none" : "block";
+    progressFill.style.width = (state.progress * 100).toFixed(1) + "%";
+
+    if (force || lastRenderedStage !== st || lastRenderedLang !== state.lang || lastRenderedCvd !== state.cvd) {
+      stagePill.textContent = pack.stageCount(st + 1);
+      captionBadge.textContent = pack.stageBadge(st + 1);
+      captionText.textContent = pack.captions[st];
+
+      for (var j = 0; j < stageBtns.length; j++) {
+        stageBtns[j].classList.toggle("active", j === st);
+      }
+      renderSvgLabels();
+      lastRenderedStage = st;
+      lastRenderedLang = state.lang;
+      lastRenderedCvd = state.cvd;
+    }
+  }
+
+  // --- Main Loop ---
+  function tick(ts) {
+    if (!state.lastTs) state.lastTs = ts;
+    var dt = Math.min(0.05, (ts - state.lastTs) / 1000);
+    state.lastTs = ts;
+
+    state.wavePhase += dt;
+
+    if (state.playing) {
+      state.progress += dt / state.totalDuration;
+      if (state.progress >= 1) {
+        state.progress = 1;
+        state.playing = false;
+      }
+    }
+
+    state.waterLevel = computeWaterLevel(state.progress);
+    state.stage = computeStageFromProgress(state.progress);
+
+    renderScene();
+    syncUI(false);
+    requestAnimationFrame(tick);
+  }
+
+  // --- Controls ---
+  btnPlayPause.addEventListener("click", function () {
+    if (state.progress >= 1) {
+      state.progress = 0;
+      state.playing = true;
+    } else {
+      state.playing = !state.playing;
+    }
+    syncUI(true);
+  });
+
+  btnRestart.addEventListener("click", function () {
+    state.progress = 0;
+    state.playing = true;
+    syncUI(true);
+  });
+
+  var stageAnchors = [0.02, 0.48, 0.90];
+  stageBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var idx = parseInt(btn.getAttribute("data-stage"), 10);
+      state.progress = stageAnchors[idx];
+      state.waterLevel = computeWaterLevel(state.progress);
+      state.stage = idx;
+      syncUI(true);
+    });
+  });
+
+  // --- Parent Frame Messaging (set-cvd, set-lang) ---
+  window.addEventListener("message", function (ev) {
+    var d = ev && ev.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "set-cvd") {
+      var enabled = Boolean(d.cvd !== undefined ? d.cvd : d.enabled);
+      state.cvd = enabled;
+      document.body.classList.toggle("cvd-mode", enabled);
+      syncUI(true);
+    } else if (d.type === "set-lang" && typeof d.lang === "string") {
+      state.lang = d.lang;
+      syncUI(true);
+    }
+  });
+
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
+  syncUI(true);
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

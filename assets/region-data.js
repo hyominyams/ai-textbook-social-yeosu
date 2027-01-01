@@ -8,14 +8,14 @@ window.REGION_DATA = {
   centers:['여수시청','전통 시장','여수세계박람회장'],
   publicInstitutions:['여수시청'],
   photos:{
-    aerial:['U2em','CC BY-SA 3.0','Odongdo-breakwater-to-yeosu-harbor.jpg'],
+    aerial:['주민선','CC BY-SA 4.0','12_화양복합관광단지.jpg'],
     odongdo:['Mobius6','CC BY-SA 4.0','Yeosu_Odongdo_20180929_002.jpg'],
     odonghang:['Garam','Attribution','Odonghang_with_Odongdo_in_2017.jpg'],
     cityhall:['hyolee2','CC BY-SA 3.0','Yeosu_city_hall_2.JPG'],
     expo:['Jeongyeol Park','CC BY 3.0','The_Big-O_Show(Yeosu_EXPO)_-_panoramio.jpg'],
     'dolsan-bridge':['Choi2451','CC BY-SA 3.0','Dolsan_Bridge_seen_from_Dolsan_Park,_Yeosu.jpg'],
-    geobukseon:['Lswassa','CC BY-SA 4.0','Geobukseon_Bridge_(3).JPG'],
-    cablecar:['Altostratus','CC BY-SA 4.0','Yeosu_cablecar_station.jpg'],
+    geobukseon:['Gupdaal','CC BY 4.0','Geobukseon-daegyo_2020JUN.jpg'],
+    cablecar:['Altostratus','CC BY-SA 4.0','Yeosu_cablecar_station_platform.jpg'],
     jinnamgwan:['S Shamima Nasrin','CC BY-SA 4.0','Yeosu_Jinnamgwan_Hall.jpg'],
     hyangiram:['Tour Go: Tourism Knowledge Information System','KOGL Type 1','Hyangiram_hermitage_03.jpg'],
     hyangiram2:['Mikhail Kim','CC BY-SA 2.0','Hyangilam_14.jpg']
