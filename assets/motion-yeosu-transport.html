@@ -305,6 +305,10 @@
       gap: 6px;
     }
   }
+@media(max-width:760px){
+.title-wrap{flex:0 0 auto}.header{flex-direction:column;align-items:stretch;gap:5px;padding:5px}.mode-tabs{display:flex}.mode-btn{flex:1;white-space:normal;font-size:11px;padding:5px 3px}.title-text{white-space:normal;font-size:13px}.stage-wrap{max-height:116vw}.app{justify-content:center}
+}
+@media(max-height:480px){.app{gap:3px;padding:3px}.meter-panel{grid-template-columns:1fr 1fr}.meter-card,.caption-box,.btn,.header{padding:3px 5px}.bottom-row{flex-direction:row}.meter-head,.meter-name,.meter-time,.caption-text{font-size:11px}.header .title-wrap{display:none}}
 </style>
 </head>
 <body>
@@ -323,7 +327,7 @@
       <h1 class="title-text" id="uiTitle">돌산대교가 놓이기 전과 후, 돌산갓은 어떻게 시장에 갔을까?</h1>
     </div>
 
-    <div class="mode-tabs" role="tablist" aria-label="보기 모드">
+    <div class="mode-tabs" role="group" aria-label="보기 모드">
       <button type="button" class="mode-btn active" data-mode="both" id="modeBoth">함께 비교</button>
       <button type="button" class="mode-btn" data-mode="past" id="modePast">1970년대 나룻배</button>
       <button type="button" class="mode-btn" data-mode="present" id="modePresent">오늘날 돌산대교</button>
@@ -391,8 +395,8 @@
       pastTrack: "1970년대 나룻배",
       presentTrack: "오늘날 돌산대교",
       minutes: function (m) { return m + "분"; },
-      pastDone: "90분 (도착)",
-      presentDone: "15분 (도착 완료!)",
+      pastDone: "약 90분 (도착)",
+      presentDone: "약 15분 (도착)",
       nodes: {
         field: "돌산 밭",
         pier: "나루터",
@@ -431,7 +435,7 @@
       pastTrack: "1970년대 나룻배",
       presentTrack: "오늘날 돌산대교",
       minutes: function (m) { return m + "분"; },
-      pastDone: "90분 (도착)",
+      pastDone: "약 90분 (도착)",
       presentDone: "15분 (먼저 도착!)",
       nodes: {
         field: "돌산 밭",
@@ -471,8 +475,8 @@
       pastTrack: "1970s Ferry",
       presentTrack: "Today's Dolsan Bridge",
       minutes: function (m) { return m + " min"; },
-      pastDone: "90 min (Arrived)",
-      presentDone: "15 min (Arrived!)",
+      pastDone: "≈ 90 min (Arrived)",
+      presentDone: "≈ 15 min (Arrived)",
       nodes: {
         field: "Dolsan Farm",
         pier: "Ferry Pier",
@@ -486,7 +490,7 @@
         wait: "Waiting for ferry...",
         ferry: "Crossing by ferry",
         unload: "Unloading at port",
-        done: "Arrived (Took long)"
+        transit: "Heading to market", done: "Arrived (Took long)"
       },
       statusPresent: {
         harvest: "Loading truck",
@@ -503,6 +507,9 @@
       }
     }
   };
+
+  I18N.ko.statusPast.transit = '\uC2DC\uC7A5\uC73C\uB85C \uC774\uB3D9 \uC911';
+  I18N['ko-easy'].statusPast.transit = '\uC2DC\uC7A5\uC73C\uB85C \uAC00\uC694';
 
   var state = {
     lang: "ko",
@@ -613,7 +620,7 @@
     // 70..80: Unload at Yeosu Port (650 -> 690)
     // 80..90: Carry to Market (690 -> 890)
     if (min < 10) {
-      var t = min / 10;
+      var t = Math.max(0,(min-3)/7);
       return { phase: "harvest", x: 105 + t * 170, waiting: false, ferryX: 628 };
     }
     if (min < 42) {
@@ -630,7 +637,7 @@
       return { phase: "unload", x: 650 + tu * 45, waiting: false, ferryX: 630 };
     }
     var tm = Math.min(1, (min - 80) / 10);
-    return { phase: min >= 90 ? "done" : "unload", x: 695 + tm * 195, waiting: false, ferryX: 630 };
+    return { phase: min >= 90 ? "done" : "transit", x: 695 + tm * 195, waiting: false, ferryX: 630 };
   }
 
   function getPresentState(min) {
@@ -665,10 +672,10 @@
 
   function drawPill(x, y, text, bg, fg, alignLeft) {
     ctx.save();
-    ctx.font = "800 13px Pretendard, Noto Sans KR, Malgun Gothic, sans-serif";
+    const size=Math.min(25,Math.max(15,10000/stageWrap.clientWidth));ctx.font = "800 "+size+"px Pretendard, Noto Sans KR, Malgun Gothic, sans-serif";
     var tw = ctx.measureText(text).width;
-    var pw = tw + 20;
-    var ph = 26;
+    var pw = Math.min(alignLeft?380:556,tw + 20);
+    var ph = size+13;
     var rx = alignLeft ? x : x - pw / 2;
     var ry = y - ph / 2;
     roundRect(rx, ry, pw, ph, 13);
@@ -677,91 +684,91 @@
     ctx.fillStyle = fg;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(text, rx + pw / 2, y + 0.5);
+    ctx.fillText(text, rx + pw / 2, y + 0.5,pw-15);
     ctx.restore();
   }
 
-  function drawDolsanFarm(x, groundY, pal) {
-    ctx.save();
-    // Green furrows of Dolsan-gat
-    ctx.fillStyle = pal.field;
-    for (var row = 0; row < 3; row++) {
-      var ry = groundY - 4 + row * 7;
-      for (var i = 0; i < 6; i++) {
-        ctx.beginPath();
-        ctx.arc(x - 42 + i * 16, ry, 5.5, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-    // Small barn / storage roof
-    ctx.fillStyle = "#FCFBF7";
-    ctx.strokeStyle = pal.ink;
-    ctx.lineWidth = 1.5;
-    ctx.fillRect(x - 56, groundY - 30, 28, 22);
-    ctx.strokeRect(x - 56, groundY - 30, 28, 22);
-    ctx.fillStyle = pal.pastAccent;
-    ctx.beginPath();
-    ctx.moveTo(x - 60, groundY - 30);
-    ctx.lineTo(x - 42, groundY - 44);
-    ctx.lineTo(x - 24, groundY - 30);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
+  function shape(d,fill,stroke,w=1){
+    const path=new Path2D(d);
+    if(fill){ctx.fillStyle=fill;ctx.fill(path)}
+    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke(path)}
   }
-
-  function drawMarket(x, groundY, pal, arrived) {
-    ctx.save();
-    // Market building
-    ctx.fillStyle = "#FFFFFF";
-    ctx.strokeStyle = pal.ink;
-    ctx.lineWidth = 1.8;
-    roundRect(x - 32, groundY - 44, 68, 44, 5);
-    ctx.fill();
-    ctx.stroke();
-
-    // Striped awning
-    var stripes = 5;
-    var sw = 74 / stripes;
-    for (var i = 0; i < stripes; i++) {
-      ctx.fillStyle = i % 2 === 0 ? pal.marketRoof : "#FCFBF7";
-      ctx.fillRect(x - 35 + i * sw, groundY - 48, sw, 14);
-    }
-    ctx.strokeStyle = pal.ink;
-    ctx.lineWidth = 1.4;
-    ctx.strokeRect(x - 35, groundY - 48, 74, 14);
-
-    // Door & stall display
-    ctx.fillStyle = pal.sun;
-    ctx.fillRect(x - 20, groundY - 22, 18, 22);
-    ctx.fillStyle = pal.field;
-    ctx.beginPath();
-    ctx.arc(x + 14, groundY - 12, 8, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Arrival check sparkle
-    if (arrived) {
-      var pulse = 1 + Math.sin(state.wavePhase * 5) * 0.08;
-      ctx.save();
-      ctx.translate(x + 2, groundY - 64);
-      ctx.scale(pulse, pulse);
-      ctx.fillStyle = pal.presentAccent;
-      ctx.beginPath();
-      ctx.arc(0, 0, 12, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = "#FFFFFF";
-      ctx.lineWidth = 2.6;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      ctx.beginPath();
-      ctx.moveTo(-5, 0);
-      ctx.lineTo(-1, 4);
-      ctx.lineTo(6, -4);
-      ctx.stroke();
-      ctx.restore();
-    }
-    ctx.restore();
+  function disc(x,y,a,b,col){
+    ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(x,y,a,b,0,0,Math.PI*2);ctx.fill()
   }
-
+  function shade(y,h,...colors){
+    const g=ctx.createLinearGradient(0,y,0,y+h);
+    colors.forEach((color,i)=>g.addColorStop(i/(colors.length-1),color));return g
+  }
+  function greens(x,y,s){
+    ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+    for(const a of [-.85,.64,-.15]){
+      ctx.save();ctx.rotate(a);
+      shape('M0 0Q-7 -6 -4 -10Q-7 -15 0 -16Q6 -15 4 -10Q7 -7 0 0',a<-.5?'#287257':a>0?'#619949':'#88b847');
+      shape('M0 0L0 -12M0 -5L3 -9M0 -8L-3 -11',null,'#d3df88',.9);ctx.restore()
+    }
+    ctx.restore()
+  }
+  function landscape(y,past){
+    ctx.save();ctx.translate(0,y);
+    shape('M0 0V-102Q36 -116 96 -78T199 -66Q219 -58 281 -41T373 -45Q397 -63 421 -49T499 -34Q563 -66 605 -38T712 -53T802 -73Q869 -117 1000 -84V0Z',shade(-102,98,'#95baba','#dfebd6'));
+    shape('M0 0V-78Q42 -102 136 -60T263 -21L312 0M626 0Q704 -72 772 -48T894 -60T1000 -48V0Z',shade(-75,72,'#609486','#b1ca88'));
+    for(let i=0;i<13;i++){
+      const x=676+i*26,h=15+(i*23%26)+(past?0:12);
+      ctx.fillStyle=['#e3c1a0','#f8e9cb','#ecddd1'][i%3];ctx.fillRect(x,-h,22,h);
+      ctx.fillStyle=i%2?'#a76457':'#587989';ctx.fillRect(x-2,-h-3,26,4);
+      ctx.fillStyle='#69888b';
+      for(let j=7;j<h-2;j+=10){ctx.fillRect(x+4,j-h,5,6);ctx.fillRect(x+13,j-h,5,6)}
+    }
+    for(let x of [14,72,94,179,200,220,697,779,801,974,993]){
+      const h=24+x%19;
+      disc(x,-h,13,16,'#46795e');disc(x-4,-h-5,11,12,'#78a65d');
+      shape('M'+x+' -3v-'+h+' l-6 -6',null,'#75563a',2)
+    }
+    shape('M0 -9Q133 -32 262 -9L272 0H0Z','#92b567');
+    ctx.restore()
+  }
+  function drawBasketCart(x,y,pal){
+    ctx.save();ctx.translate(x,y);
+    disc(0,1,23,3,'#51352536');
+    shape('M-20 -8H15L25 -17',null,'#623c2d',3);
+    for(let k=-12;k<16;k+=6)greens(k,-16,.86);
+    shape('M-19 -19H18L14 -8H-15Z','#c08c48','#79512e',1.6);
+    shape('M-16 -15H16M-15 -12H15M-10 -19L-9 -8M0 -19V-8M10 -19L9 -8',null,'#f7d189',1.4);
+    disc(-4,-6,7,7,pal.ink);disc(-4,-6,4.5,4.5,'#eab66c');disc(-4,-6,2,2,pal.wood);ctx.restore()
+  }
+  function drawTruck(x,y,pal){
+    ctx.save();ctx.translate(x,y);ctx.lineJoin='round';
+    disc(0,0,40,4,'#34404438');
+    shape('M-39 -10V-37H6V-9Z',shade(-37,28,'white','#d9edf0'), '#437080',1.8);
+    shape('M-36 -34H3V-14H-36Z',null,'#91b6bc',1);
+    shape('M-36 -11H31V-6H-36Z','#254755');
+    shape('M7 -30H22Q25 -29 30 -17L34 -15V-8H7Z',pal.truckBody,'#175265',1.5);
+    shape('M12 -27H21L26 -18H12Z','#cbe8ee','#355c70',1.5);
+    shape('M12 -16H17M30 -12H34',null,'#ffeabd',2.5);
+    shape('M4 -39H15V-31H4Z','#f8fff9','#69989f');
+    shape('M7 -36H13M7 -34H13',null,'#517f8b',1);
+    greens(-16,-15,1.05);
+    for(const u of [-27,21]){
+      disc(u,-6,7,7,'#233d47');disc(u,-6,4,4,'#efeee1');disc(u,-6,1.9,1.9,'#7d989f')
+    }
+    ctx.restore()
+  }
+  function bank(y,bottom){
+    ctx.save();ctx.translate(0,y);
+    shape('M0 6H274L288 45Q133 22 0 48ZM661 6H1000V36Q848 22 654 47Z',shade(5,45,'#d5cb8d','#97b263'));
+    for(const x of [706,722,747,806,820,969,986]){
+      disc(x,10,15,6,'#467657');disc(x-3,7,11,6,'#719c57')
+    }
+    for(const x of [683,797,964]){
+      shape('M'+x+' -3v-47h-10',null,'#556976',2.2);disc(x-10,-49,5,3,'#fff2aa')
+    }
+    for(let i=0;i<18;i++){
+      const x=14+i*48%230;
+      disc(x,11+(i*19)%37,3,1.3,'#f4e59c')
+    }
+    ctx.restore()
+  }
   function drawWaitingClock(x, y, ratio, pal) {
     ctx.save();
     ctx.translate(x, y);
@@ -806,195 +813,24 @@
     ctx.restore();
   }
 
-  function drawFerry(x, seaY, hasCargo, pal) {
-    var bob = Math.sin(state.wavePhase * 3.5) * 2.5;
-    ctx.save();
-    ctx.translate(x, seaY + bob);
-
-    // Cabin
-    ctx.fillStyle = "#FCFBF7";
-    ctx.strokeStyle = pal.ink;
-    ctx.lineWidth = 1.6;
-    roundRect(-14, -22, 24, 15, 3);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = pal.seaLight;
-    ctx.fillRect(-10, -19, 14, 7);
-
-    // Cargo baskets of Dolsan-gat
-    if (hasCargo) {
-      ctx.fillStyle = pal.wood;
-      ctx.fillRect(12, -14, 16, 8);
-      ctx.fillStyle = pal.field;
-      ctx.beginPath();
-      ctx.arc(20, -15, 6, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Wooden hull
-    ctx.fillStyle = pal.wood;
-    ctx.beginPath();
-    ctx.moveTo(-30, -8);
-    ctx.lineTo(34, -8);
-    ctx.lineTo(25, 6);
-    ctx.lineTo(-24, 6);
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = pal.ink;
-    ctx.lineWidth = 1.6;
-    ctx.stroke();
-
-    // Accent stripe
-    ctx.fillStyle = pal.pastAccent;
-    ctx.fillRect(-26, -5, 55, 3.5);
-    ctx.restore();
-  }
-
-  function drawBasketCart(x, groundY, pal) {
-    ctx.save();
-    ctx.translate(x, groundY);
-    // Wooden handcart
-    ctx.fillStyle = pal.wood;
-    ctx.fillRect(-16, -15, 28, 9);
-    // Green Dolsan-gat mound
-    ctx.fillStyle = pal.field;
-    ctx.beginPath();
-    ctx.arc(-8, -17, 7, 0, Math.PI * 2);
-    ctx.arc(2, -18, 8, 0, Math.PI * 2);
-    ctx.fill();
-    // Wheel
-    ctx.fillStyle = pal.ink;
-    ctx.beginPath();
-    ctx.arc(-2, -4, 5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function drawTruck(x, roadY, pal) {
-    ctx.save();
-    ctx.translate(x, roadY);
-
-    // Cargo box
-    ctx.fillStyle = "#FFFFFF";
-    ctx.strokeStyle = pal.truckBody;
-    ctx.lineWidth = 2;
-    roundRect(-30, -28, 36, 20, 4);
-    ctx.fill();
-    ctx.stroke();
-
-    // Fresh leaf emblem on truck side
-    ctx.fillStyle = pal.truckCargo;
-    ctx.beginPath();
-    ctx.ellipse(-12, -18, 9, 5, -0.25, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Cab
-    ctx.fillStyle = pal.truckBody;
-    roundRect(6, -24, 18, 16, 4);
-    ctx.fill();
-    ctx.fillStyle = "#E2F3F6";
-    ctx.fillRect(13, -21, 8, 7);
-
-    // Wheels
-    ctx.fillStyle = pal.ink;
-    ctx.beginPath();
-    ctx.arc(-18, -6, 6, 0, Math.PI * 2);
-    ctx.arc(14, -6, 6, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#FFFFFF";
-    ctx.beginPath();
-    ctx.arc(-18, -6, 2.2, 0, Math.PI * 2);
-    ctx.arc(14, -6, 2.2, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.restore();
-  }
-
-  function drawDolsanBridge(x1, x2, deckY, seaY, pal) {
-    ctx.save();
-    var p1 = x1 + (x2 - x1) * 0.24;
-    var p2 = x1 + (x2 - x1) * 0.76;
-    var towerTop = deckY - 68;
-
-    // Cable-stayed wires
-    ctx.strokeStyle = pal.bridgeCable;
-    ctx.lineWidth = 1.6;
-    for (var i = 1; i <= 5; i++) {
-      var off = i * 16;
-      // Tower 1 cables
-      ctx.beginPath();
-      ctx.moveTo(p1, towerTop + i * 5);
-      ctx.lineTo(p1 - off, deckY);
-      ctx.moveTo(p1, towerTop + i * 5);
-      ctx.lineTo(p1 + off, deckY);
-      ctx.stroke();
-      // Tower 2 cables
-      ctx.beginPath();
-      ctx.moveTo(p2, towerTop + i * 5);
-      ctx.lineTo(p2 - off, deckY);
-      ctx.moveTo(p2, towerTop + i * 5);
-      ctx.lineTo(p2 + off, deckY);
-      ctx.stroke();
-    }
-
-    // Twin iconic pylons
-    ctx.fillStyle = pal.bridge;
-    ctx.fillRect(p1 - 5, towerTop, 10, seaY - towerTop + 18);
-    ctx.fillRect(p2 - 5, towerTop, 10, seaY - towerTop + 18);
-    // Crossbars on pylons
-    ctx.fillRect(p1 - 9, towerTop + 10, 18, 4);
-    ctx.fillRect(p2 - 9, towerTop + 10, 18, 4);
-
-    // Bridge deck
-    ctx.fillStyle = pal.road;
-    ctx.fillRect(x1 - 8, deckY - 4, (x2 - x1) + 16, 10);
-    // Dashed road line
-    ctx.strokeStyle = "#FFFFFF";
-    ctx.lineWidth = 1.8;
-    ctx.setLineDash([10, 8]);
-    ctx.beginPath();
-    ctx.moveTo(x1, deckY + 1);
-    ctx.lineTo(x2, deckY + 1);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.restore();
-  }
-
-  function drawSeaStrip(x1, x2, seaY, bottomY, pal) {
-    ctx.save();
-    ctx.fillStyle = pal.sea;
-    ctx.fillRect(x1, seaY, x2 - x1, bottomY - seaY);
-
-    // Animated waves
-    ctx.strokeStyle = "rgba(255,255,255,0.45)";
-    ctx.lineWidth = 1.8;
-    ctx.lineCap = "round";
-    for (var row = 0; row < 2; row++) {
-      var wy = seaY + 12 + row * 14;
-      for (var wx = x1 + 16; wx < x2 - 20; wx += 48) {
-        var shift = Math.sin(state.wavePhase * 2.5 + wx * 0.05 + row) * 6;
-        ctx.beginPath();
-        ctx.moveTo(wx + shift, wy);
-        ctx.quadraticCurveTo(wx + 10 + shift, wy - 3.5, wx + 20 + shift, wy);
-        ctx.stroke();
-      }
-    }
-    ctx.restore();
-  }
-
+  function drawDolsanFarm(x,y,pal){ctx.save();ctx.fillStyle="#f7ead4";ctx.fillRect(x-80,y-59,43,54);ctx.fillStyle="#ad6651";ctx.beginPath();ctx.moveTo(x-86,y-58);ctx.lineTo(x-59,y-78);ctx.lineTo(x-32,y-58);ctx.closePath();ctx.fill();ctx.fillStyle="#7c6250";ctx.fillRect(x-64,y-36,10,29);ctx.fillStyle="#b9d9d5";ctx.fillRect(x-48,y-48,8,8);for(var row=0;row<3;row++){ctx.strokeStyle="#a48754";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-92,y-4+row*9);ctx.quadraticCurveTo(x-20,y-15+row*9,x+104,y-3+row*9);ctx.stroke();for(var i=0;i<9;i++){var lx=x-60+i*17+(row%2)*5,ly=y-8+row*9;greens(lx,ly,.8);}}ctx.restore();};
+  function drawMarket(x,y,pal,arrived){ctx.save();ctx.fillStyle="#e4d1b5";ctx.beginPath();ctx.moveTo(x-59,y);ctx.lineTo(x-59,y-48);ctx.quadraticCurveTo(x,y-88,x+59,y-48);ctx.lineTo(x+59,y);ctx.closePath();ctx.fill();ctx.fillStyle="#f9f2e3";ctx.beginPath();ctx.moveTo(x-48,y);ctx.lineTo(x-48,y-45);ctx.quadraticCurveTo(x,y-73,x+48,y-45);ctx.lineTo(x+48,y);ctx.fill();ctx.strokeStyle="#947961";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-52,y-47);ctx.quadraticCurveTo(x,y-78,x+52,y-47);ctx.stroke();ctx.fillStyle="#557f78";roundRect(x-35,y-58,70,18,3);ctx.fill();ctx.fillStyle="#fffaf1";ctx.font="bold 10px Malgun Gothic, sans-serif";ctx.textAlign="center";ctx.fillText(state.lang==='en'?'YEOSU MARKET':'\uC5EC\uC218 \uC804\uD1B5\uC2DC\uC7A5',x,y-46);for(let k=0;k<10;k++){ctx.fillStyle=k%2?"#fff6cc":"#c26d49";ctx.fillRect(x-43+k*8.6,y-39,8.7,9);disc(x-39+k*8.6,y-30,4.3,3,ctx.fillStyle)}ctx.fillStyle="#b37b60";ctx.fillRect(x-42,y-29,84,6);ctx.fillStyle="#e8b470";ctx.fillRect(x-38,y-23,30,20);ctx.fillRect(x+9,y-23,29,20);ctx.fillStyle="#6f9c6e";for(var i=0;i<5;i++){ctx.beginPath();ctx.arc(x-33+i*5,y-25,4,0,7);ctx.arc(x+14+i*5,y-25,4,0,7);ctx.fill();}if(arrived){ctx.fillStyle=pal.presentAccent;ctx.beginPath();ctx.arc(x+58,y-68,11,0,7);ctx.fill();ctx.strokeStyle="white";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+53,y-68);ctx.lineTo(x+57,y-64);ctx.lineTo(x+64,y-72);ctx.stroke();}ctx.restore();};
+  function drawFerry(x,y,cargo,pal){ctx.save();ctx.translate(x,y+Math.sin(state.wavePhase*3)*1.5);ctx.scale(1.15,1.15);shape("M-7 -30V-43L7 -39L-7 -36","#ba5844","#704638");ctx.strokeStyle="rgba(255,255,255,.8)";ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,7,45,5,0,0,7);ctx.stroke();ctx.fillStyle="#f5e7cf";ctx.beginPath();ctx.moveTo(-16,-10);ctx.lineTo(-14,-27);ctx.lineTo(6,-27);ctx.lineTo(11,-10);ctx.closePath();ctx.fill();ctx.fillStyle="#9b5545";ctx.fillRect(-18,-30,27,4);ctx.fillStyle="#8eb8b7";ctx.fillRect(-11,-24,13,9);shape("M-12 -25H3V-14H-12ZM-5 -25V-14",null,"#685141",1);if(cargo){ctx.fillStyle="#aa7b4c";ctx.fillRect(13,-18,15,10);ctx.fillStyle="#6d9f69";for(var i=0;i<3;i++){ctx.beginPath();ctx.ellipse(15+i*5,-20,3,6,.3,0,7);ctx.fill();}}if(cargo){greens(20,-18,.75);shape("M12 -17H29L27 -9H14Z","#ce9658","#986446");shape("M14 -14H28M15 -11H27",null,"#efc782")}ctx.fillStyle="#80513d";ctx.beginPath();ctx.moveTo(-38,-9);ctx.quadraticCurveTo(-30,7,-23,8);ctx.lineTo(23,8);ctx.quadraticCurveTo(34,5,39,-9);ctx.closePath();ctx.fill();ctx.strokeStyle="#d8a67c";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-32,-3);ctx.lineTo(32,-3);ctx.moveTo(-27,2);ctx.lineTo(27,2);ctx.stroke();ctx.restore();};
+  function drawDolsanBridge(x1,x2,deckY,seaY,pal){ctx.save();var towers=[x1+90,x2-90],top=deckY-104;ctx.strokeStyle=state.cvd?"#0072B2":"#7da5a2";ctx.lineWidth=1.2;towers.forEach(function(t){for(var i=1;i<=7;i++){ctx.beginPath();ctx.moveTo(t,top+23-i*3);ctx.lineTo(t-i*12,deckY);ctx.moveTo(t,top+23-i*3);ctx.lineTo(t+i*12,deckY);ctx.stroke();}});ctx.strokeStyle=state.cvd?"#D55E00":"#af7062";ctx.lineWidth=6;ctx.lineCap="round";towers.forEach(function(t){ctx.beginPath();ctx.moveTo(t-16,deckY+10);ctx.lineTo(t,top);ctx.lineTo(t+16,deckY+10);ctx.moveTo(t-10,deckY-38);ctx.lineTo(t+10,deckY-38);ctx.stroke();ctx.fillStyle="#a5a39a";ctx.fillRect(t-8,deckY+8,16,seaY-deckY+13);});ctx.fillStyle="#657c7c";ctx.fillRect(x1-8,deckY-3,x2-x1+16,11);ctx.strokeStyle="#f1e7cf";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x1-8,deckY-7);ctx.lineTo(x2+8,deckY-7);ctx.stroke();for(var x=x1;x<x2;x+=18){ctx.beginPath();ctx.moveTo(x,deckY-7);ctx.lineTo(x,deckY-3);ctx.stroke();}ctx.restore();};
+  function drawSeaStrip(x1,x2,y,bottom,pal){ctx.save();var g=ctx.createLinearGradient(0,y,0,bottom);g.addColorStop(0,state.cvd?"#79b9d1":"#a2d1cd");g.addColorStop(1,state.cvd?"#0072b2":"#559e9e");ctx.fillStyle=g;ctx.fillRect(x1,y,x2-x1,bottom-y);ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=1.4;for(var row=0;row<3;row++)for(var wx=x1+12;wx<x2-20;wx+=45){var yy=y+8+row*13+Math.sin(state.wavePhase*1.7+wx)*2;ctx.beginPath();ctx.moveTo(wx+3*Math.sin(wx+state.wavePhase),yy);ctx.quadraticCurveTo(wx+10,yy-3,wx+22,yy);ctx.stroke();}ctx.restore();};
   function drawNodeLabels(y, items, pal) {
     ctx.save();
-    ctx.font = "700 12px Pretendard, Noto Sans KR, Malgun Gothic, sans-serif";
+    const size=Math.max(14,Math.min(24,9800/stageWrap.clientWidth));ctx.font = "700 "+size+"px Pretendard, Noto Sans KR, Malgun Gothic, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
       ctx.fillStyle = "rgba(255,255,255,0.88)";
-      var w = ctx.measureText(it.label).width + 14;
-      roundRect(it.x - w / 2, y - 10, w, 20, 10);
+      var w = Math.min(168,ctx.measureText(it.label).width + 14);
+      roundRect(it.x - w / 2, y - size/2-4, w, size+8, 10);
       ctx.fill();
       ctx.fillStyle = pal.ink;
-      ctx.fillText(it.label, it.x, y + 0.5);
+      ctx.fillText(it.label, it.x, y + 0.5,w-10);
     }
     ctx.restore();
   }
@@ -1005,8 +841,8 @@
     ctx.rect(0, topY, 1000, trackH);
     ctx.clip();
 
-    var groundY = topY + trackH * 0.72;
-    var seaY = topY + trackH * 0.75;
+    var groundY = topY + trackH * (trackH>350?.65:.72);
+    var seaY = groundY+8;
     var bottomY = topY + trackH;
 
     // Background sky
@@ -1016,8 +852,11 @@
     ctx.fillStyle = grad;
     ctx.fillRect(0, topY, 1000, trackH);
 
-    // Sea Strait in middle (x: 265 .. 675, tucked under sloped shorelines to avoid white seams)
-    drawSeaStrip(265, 675, seaY, bottomY, pal);
+    ctx.fillStyle="rgba(255,255,255,.7)"; [[380,topY+65],[760,topY+76]].forEach(function(c){ctx.beginPath();ctx.ellipse(c[0],c[1],39,8,0,0,7);ctx.ellipse(c[0]-10,c[1]-6,18,9,0,0,7);ctx.fill();});
+    ctx.fillStyle="#b4c9bf";ctx.beginPath();ctx.moveTo(260,groundY);ctx.quadraticCurveTo(310,groundY-55,365,groundY-8);ctx.quadraticCurveTo(425,groundY-48,475,groundY);ctx.quadraticCurveTo(540,groundY-46,615,groundY-6);ctx.quadraticCurveTo(670,groundY-48,730,groundY);ctx.closePath();ctx.fill();
+    landscape(groundY,type==="past");
+    // Sea overlaps both shorelines.
+    drawSeaStrip(265, 675, groundY - 6, bottomY, pal);
 
     // Left island (Dolsan-do)
     ctx.fillStyle = pal.land;
@@ -1038,6 +877,7 @@
     ctx.closePath();
     ctx.fill();
 
+    bank(groundY,bottomY);
     // Road / Path strips on land
     ctx.fillStyle = type === "past" ? "#CBB695" : pal.road;
     ctx.fillRect(80, groundY - 4, 200, 9);
@@ -1051,6 +891,7 @@
       ctx.fillStyle = pal.wood;
       ctx.fillRect(265, groundY - 2, 42, 7);
       ctx.fillRect(632, groundY - 2, 42, 7);
+      [275,297,640,663].forEach(function(px){ctx.fillRect(px,groundY+3,4,22);});
 
       var ps = getPastState(state.simMin);
       drawMarket(890, groundY, pal, ps.phase === "done");
@@ -1061,7 +902,7 @@
       // Cart on land before or after ferry
       if (ps.phase === "harvest" || ps.phase === "wait") {
         drawBasketCart(ps.x, groundY, pal);
-      } else if (ps.phase === "unload" || ps.phase === "done") {
+      } else if (ps.phase === "unload" || ps.phase === "transit" || ps.phase === "done") {
         drawBasketCart(ps.x, groundY, pal);
       }
 
@@ -1072,12 +913,13 @@
 
       // Track Header Badge + Live Status
       var prefixP = state.cvd ? "▲ " : "";
-      drawPill(16, topY + 24, prefixP + pack.pastTrack, pal.pastAccent, "#FFFFFF", true);
+      drawPill(16, topY + 28, prefixP + pack.pastTrack, pal.pastAccent, "#FFFFFF", true);
       var statusLabel = pack.statusPast[ps.phase];
-      drawPill(500, topY + 24, statusLabel, "#FFFFFF", pal.pastAccent, false);
+      if(ps.phase==='harvest'&&state.simMin>=3)statusLabel=state.lang==='en'?'Heading to the pier':state.lang==='ko-easy'?'나루터로 가요':'나루터로 이동 중';
+      drawPill(stageWrap.clientWidth<640?690:540, topY + 28, statusLabel, "#FFFFFF", pal.pastAccent, false);
 
       // Node labels along bottom
-      drawNodeLabels(bottomY - 14, [
+      drawNodeLabels(bottomY - 20, [
         { x: 105, label: pack.nodes.field },
         { x: 280, label: pack.nodes.pier },
         { x: 470, label: pack.nodes.sea },
@@ -1092,15 +934,17 @@
       drawMarket(890, groundY, pal, prs.arrived);
 
       // Delivery truck
-      drawTruck(prs.x, groundY + 2, pal);
+      drawTruck(prs.x, groundY - 2, pal);
 
       // Track Header Badge + Live Status
       var prefixC = state.cvd ? "● " : "";
-      drawPill(16, topY + 24, prefixC + pack.presentTrack, pal.presentAccent, "#FFFFFF", true);
+      drawPill(16, topY + 28, prefixC + pack.presentTrack, pal.presentAccent, "#FFFFFF", true);
       var statusLabel2 = pack.statusPresent[prs.phase];
-      drawPill(500, topY + 24, statusLabel2, "#FFFFFF", pal.presentAccent, false);
+      if(prs.phase==='bridge'&&prs.x>665)statusLabel2=pack.statusPast.transit;
+      if(prs.phase==='bridge'&&prs.x<275)statusLabel2=state.lang==='en'?'Heading to the bridge':state.lang==='ko-easy'?'다리로 가요':'돌산대교로 이동 중';
+      drawPill(stageWrap.clientWidth<640?690:540, topY + 28, statusLabel2, "#FFFFFF", pal.presentAccent, false);
 
-      drawNodeLabels(bottomY - 14, [
+      drawNodeLabels(bottomY - 20, [
         { x: 105, label: pack.nodes.field },
         { x: 470, label: pack.nodes.bridge },
         { x: 890, label: pack.nodes.market }
@@ -1119,19 +963,20 @@
     var pack = getPack();
 
     ctx.save();
-    ctx.scale(cw / 1000, ch / 520);
-    ctx.clearRect(0, 0, 1000, 520);
+    const height=Math.max(450,Math.min(1160,ch/cw*1000));
+    ctx.scale(cw / 1000, ch / height);
+    ctx.clearRect(0, 0, 1000, height);
 
     if (state.mode === "both") {
-      drawTrack("past", 0, 258, pal, pack);
+      drawTrack("past", 0, height/2-2, pal, pack);
       // Divider
       ctx.fillStyle = "#D9E2E5";
-      ctx.fillRect(0, 258, 1000, 4);
-      drawTrack("present", 262, 258, pal, pack);
+      ctx.fillRect(0, height/2-2, 1000, 4);
+      drawTrack("present", height/2+2, height/2-2, pal, pack);
     } else if (state.mode === "past") {
-      drawTrack("past", 0, 520, pal, pack);
+      drawTrack("past", 0, height, pal, pack);
     } else {
-      drawTrack("present", 0, 520, pal, pack);
+      drawTrack("present", 0, height, pal, pack);
     }
 
     ctx.restore();
@@ -1149,8 +994,8 @@
     labelPastMeter.textContent = prefixP + pack.pastTrack;
     labelPresentMeter.textContent = prefixC + pack.presentTrack;
 
-    var pastMin = Math.round(state.simMin);
-    var presentMin = Math.round(Math.min(15, state.simMin));
+    var pastMin = Math.floor(state.simMin);
+    var presentMin = Math.floor(Math.min(15, state.simMin));
 
     timePast.textContent = pastMin >= 90 ? pack.pastDone : pack.minutes(pastMin);
     timePresent.textContent = state.simMin >= 15 ? pack.presentDone : pack.minutes(presentMin);
@@ -1166,11 +1011,11 @@
       captionText.textContent = pack.captions.pastOnly;
     } else if (state.mode === "present") {
       captionText.textContent = pack.captions.presentOnly;
-    } else if (state.simMin < 10) {
+    } else if (state.simMin < 15) {
       captionText.textContent = pack.captions.start;
-    } else if (state.simMin < 48) {
+    } else if (state.simMin < 42) {
       captionText.textContent = pack.captions.midBoth;
-    } else if (state.simMin < 86) {
+    } else if (state.simMin < 90) {
       captionText.textContent = pack.captions.lateBoth;
     } else {
       captionText.textContent = pack.captions.endBoth;
@@ -1187,12 +1032,13 @@
     if (!state.lastTs) state.lastTs = ts;
     var dt = Math.min(0.05, (ts - state.lastTs) / 1000);
     state.lastTs = ts;
-    state.wavePhase += dt;
+    if(state.playing)state.wavePhase += dt;
 
     if (state.playing) {
       var targetMax = state.mode === "present" ? 20 : state.maxMin;
       var speed = state.mode === "present" ? (20 / 5.5) : (state.maxMin / state.realDuration);
-      state.simMin += dt * speed;
+      state.simMin = state.simMin + dt * speed;
+      if(Math.abs(state.simMin-Math.round(state.simMin))<1e-7)state.simMin=Math.round(state.simMin);
       if (state.simMin >= targetMax) {
         state.simMin = targetMax;
         state.playing = false;
@@ -1201,7 +1047,7 @@
 
     render();
     syncUI();
-    requestAnimationFrame(tick);
+    if(active&&state.playing&&!document.hidden)frame=requestAnimationFrame(tick);
   }
 
   // Controls
@@ -1213,13 +1059,13 @@
     } else {
       state.playing = !state.playing;
     }
-    syncUI();
+    syncUI();schedule();
   });
 
   btnReplay.addEventListener("click", function () {
     state.simMin = 0;
     state.playing = true;
-    syncUI();
+    syncUI();render();schedule();
   });
 
   modeBtns.forEach(function (btn) {
@@ -1228,7 +1074,7 @@
       modeBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
       state.simMin = 0;
       state.playing = true;
-      syncUI();
+      syncUI();render();schedule();
     });
   });
 
@@ -1236,22 +1082,26 @@
   window.addEventListener("message", function (ev) {
     var d = ev && ev.data;
     if (!d || typeof d !== "object") return;
+    if(d.type==="set-active"){active=!!d.active;schedule();return}
     if (d.type === "set-cvd") {
       var enabled = Boolean(d.cvd !== undefined ? d.cvd : d.enabled);
       state.cvd = enabled;
       document.body.classList.toggle("cvd-mode", enabled);
-      syncUI();
+      syncUI();render();
     } else if (d.type === "set-lang" && typeof d.lang === "string") {
       state.lang = d.lang;
-      syncUI();
+      syncUI();render();
     }
   });
 
-  window.addEventListener("resize", resizeCanvas);
+  window.addEventListener("resize", ()=>{resizeCanvas();render()});
   resizeCanvas();
   syncUI();
-  requestAnimationFrame(tick);
+  let active=true,frame=0;
+  function schedule(){cancelAnimationFrame(frame);state.lastTs=0;if(active&&state.playing&&!document.hidden)frame=requestAnimationFrame(tick)}
+  document.addEventListener("visibilitychange",schedule);new ResizeObserver(()=>{resizeCanvas();render()}).observe(stageWrap);schedule();
 })();
 </script>
 </body>
 </html>
+

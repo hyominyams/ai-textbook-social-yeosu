@@ -346,6 +346,27 @@
       content: attr(data-short);
     }
   }
+@media(max-width:840px){
+ .stage-btn .label-text,.stage-btn .num,.stage-pill{display:none}
+ .stage-btn::after{content:attr(data-short)}
+ .controls,.stage-buttons,.ctrl-left{gap:4px}
+ .stage-btn,.btn{padding:6px 8px}
+}
+@media(max-width:540px){
+ .ctrl-left span,.title-icon,.sea-bar-track{display:none}
+ .header,.controls,.caption-box{padding:6px}
+ .title-text{white-space:normal;font-size:13px;line-height:1.35}
+ .sea-meter{flex-direction:column;gap:0;border-radius:10px}
+ .stage-btn,.btn{padding:7px 6px}
+ .caption-box{gap:6px}
+}
+@media(max-height:460px){
+ .app{gap:3px;padding:3px 6px}
+ .controls,.header,.caption-box{padding:3px 6px;min-height:0}
+ .title-text,.caption-text{font-size:12px}
+ .stage-btn,.btn{padding:3px 6px}
+ .controls{gap:3px}
+}
 </style>
 </head>
 <body>
@@ -398,7 +419,7 @@
       </button>
     </div>
 
-    <div class="stage-buttons" role="tablist" aria-label="단계 선택">
+    <div class="stage-buttons" role="group" aria-label="단계 선택">
       <button type="button" class="stage-btn active" data-stage="0" data-short="1단계">
         <span class="num">1</span>
         <span class="label-text" id="uiStageBtn0">산과 골짜기</span>
@@ -437,16 +458,16 @@
       captions: [
         "아주 옛날, 여수 땅에는 높고 낮은 산과 깊은 골짜기가 길게 이어져 있었습니다.",
         "시간이 지나며 바닷물이 서서히 올라와 낮은 골짜기마다 바닷물이 들어왔습니다.",
-        "산봉우리는 바다 위 365개 섬(다도해)이 되고, 바닷물이 들어온 골짜기는 구불구불한 만과 여수반도가 되었습니다."
+        "골짜기는 만이 되고 길게 뻗은 산줄기는 반도로 남아 해안선이 구불구불해졌습니다. 바다 위로 남은 봉우리들은 여러 섬을 이룹니다."
       ],
       labels: {
         mountain: "높은 산봉우리",
         valley: "깊은 골짜기",
-        inflow: "바닷물 유입",
-        peninsula: "반도 (여수반도)",
+        inflow: "올라오는 바닷물", flood:"바닷물이 들어오는 골짜기",
+        peninsula: "반도",
         bay: "만",
         rias: "리아스식 해안",
-        archipelago: "다도해 (365개 섬)"
+        archipelago: "다도해(섬)"
       }
     },
     "ko-easy": {
@@ -459,15 +480,15 @@
       stageBadge: function (n) { return n + "단계"; },
       stageNames: ["산과 골짜기", "바닷물이 들어옴", "섬과 구불구불한 해안"],
       captions: [
-        "옛날에는 바다 없이 높은 산과 깊은 골짜기만 있었습니다.",
+        "옛날에는 바닷물이 지금보다 낮아 높은 산과 깊은 골짜기만 있었습니다.",
         "바닷물이 조금씩 높아져서 낮은 골짜기로 물이 들어왔습니다.",
-        "산 꼭대기는 365개 섬(다도해)이 되었고, 육지 끝은 구불구불한 리아스식 해안과 여수반도가 되었습니다."
+        "골짜기에 바닷물이 차서 바닷가가 구불구불해졌어요. 물 위에 남은 산꼭대기는 섬이 되었어요."
       ],
       labels: {
         mountain: "높은 산",
         valley: "낮은 골짜기",
-        inflow: "바닷물이 들어와요",
-        peninsula: "반도 (여수반도)",
+        inflow: "높아지는 바닷물", flood:"물이 들어온 골짜기",
+        peninsula: "반도",
         bay: "만 (들어간 바다)",
         rias: "리아스식 해안",
         archipelago: "다도해 (여러 섬)"
@@ -485,16 +506,16 @@
       captions: [
         "Long ago, Yeosu was a land of tall mountain ridges and deep winding valleys.",
         "Over time, sea levels slowly rose and ocean water flowed into the low valleys.",
-        "Mountain peaks became 365 islands (archipelago), while flooded valleys formed bays and the Yeosu Peninsula."
+        "Flooded valleys became bays. Long ridges formed peninsulas, and isolated peaks became islands."
       ],
       labels: {
         mountain: "Mountain Peaks",
         valley: "Deep Valleys",
-        inflow: "Seawater Flowing In",
-        peninsula: "Peninsula (Yeosu)",
+        inflow: "Rising sea level", flood:"Flooded valley",
+        peninsula: "Peninsula",
         bay: "Bay",
         rias: "Rias Coast",
-        archipelago: "Archipelago (365 Islands)"
+        archipelago: "Archipelago"
       }
     }
   };
@@ -520,62 +541,6 @@
     return state.lang && state.lang.indexOf("ko") === 0 ? I18N.ko : I18N.en;
   }
 
-  // --- Palettes ---
-  function getPalette() {
-    if (state.cvd) {
-      return {
-        skyTop: "#DCEEFB",
-        skyBot: "#F4F9FD",
-        sun: "#E69F00",
-        sunHalo: "rgba(230, 159, 0, 0.25)",
-        landDeep: "#8C6D00",
-        landMid: "#C99A00",
-        landHigh: "#E6B800",
-        landPeak: "#F0E442",
-        valleyDry: "#A88B32",
-        rockFront: "#4B5563",
-        soilTop: "#92702A",
-        seaDeep: "#004A75",
-        seaMid: "#0072B2",
-        seaShallow: "#56B4E9",
-        foam: "#FFFFFF",
-        arrow: "#D55E00",
-        boatHull: "#D55E00",
-        boatSail: "#FFFFFF",
-        badgePeninsula: "#004A75",
-        badgeBay: "#0072B2",
-        badgeRias: "#D55E00",
-        badgeArch: "#CC79A7",
-        badgeNeutral: "#1F2937"
-      };
-    }
-    return {
-      skyTop: "#CFEBF0",
-      skyBot: "#F8F6EE",
-      sun: "#F4B942",
-      sunHalo: "rgba(244, 185, 66, 0.28)",
-      landDeep: "#477844",
-      landMid: "#629756",
-      landHigh: "#82B366",
-      landPeak: "#A9CE7E",
-      valleyDry: "#8B9E63",
-      rockFront: "#6D5B4B",
-      soilTop: "#9E8464",
-      seaDeep: "#0B4F5A",
-      seaMid: "#0F7B8A",
-      seaShallow: "#39A6B5",
-      foam: "#FFFFFF",
-      arrow: "#E05A4F",
-      boatHull: "#E05A4F",
-      boatSail: "#FCFBF7",
-      badgePeninsula: "#0B4F5A",
-      badgeBay: "#0F7B8A",
-      badgeRias: "#E05A4F",
-      badgeArch: "#B87B00",
-      badgeNeutral: "#2A3E45"
-    };
-  }
-
   // --- DOM Elements ---
   var canvas = document.getElementById("sceneCanvas");
   var ctx = canvas.getContext("2d");
@@ -598,495 +563,234 @@
   var progressFill = document.getElementById("progressFill");
   var stageBtns = Array.prototype.slice.call(document.querySelectorAll(".stage-btn"));
 
-  // --- Terrain Diorama Geometry (Normalized 0..1000 x 0..560 coordinate system) ---
-  // We model a 3D oblique grid of terrain points so the rising sea floods valleys organically
-  // and reveals the Yeosu Peninsula, deep winding bays (rias coast), and scattered islands (archipelago).
-  var GRID_COLS = 96;
-  var GRID_ROWS = 52;
-  var heightMap = new Float32Array(GRID_COLS * GRID_ROWS);
-
-  function gauss(x, y, cx, cy, sx, sy, amp) {
-    var dx = (x - cx) / sx;
-    var dy = (y - cy) / sy;
-    return amp * Math.exp(-0.5 * (dx * dx + dy * dy));
+  const c=ctx, TAU=2*Math.PI;
+  const mix=(a,b,t)=>a+(b-a)*t, unit=t=>Math.max(0,Math.min(1,t));
+  function ease(t){t=unit(t);return t*t*(3-2*t)}
+  function gradient(y1,y2,...colors){
+    const g=c.createLinearGradient(0,y1,0,y2);
+    colors.forEach((x,i)=>g.addColorStop(i/(colors.length-1),x));return g;
+  }
+  function paint(p,fill,color,width=1){
+    if(typeof p==='string')p=new Path2D(p);
+    if(fill){c.fillStyle=fill;c.fill(p)}
+    if(color){c.strokeStyle=color;c.lineWidth=width;c.stroke(p)}
+  }
+  function oval(x,y,a,b,fill){
+    c.fillStyle=fill;c.beginPath();c.ellipse(x,y,a,b,0,0,TAU);c.fill()
+  }
+  // Every segment stores both handles and its endpoint. Use the same cubic for drawing and pointing.
+  function curve(points){
+    const p=new Path2D();p.moveTo(...points[0]);
+    for(const s of points.slice(1))p.bezierCurveTo(...s);
+    return {p,at(i,t=1){
+      const u=1-t,a=points[i-1].slice(-2),b=points[i];
+      return a.map((x,k)=>u**3*x+3*u*u*t*b[k]+3*u*t*t*b[k+2]+t**3*b[k+4])
+    }};
+  }
+  function random(seed){return ()=>((seed=seed*16807%2147483647)/2147483647)}
+  function fir(x,y,size,pal){
+    c.save();c.translate(x,y);c.scale(size,size);
+    oval(1,0,4,1,'#14362e2b');
+    paint('M0 0V-5',null,'#644e33',1.1);
+    paint('M0 -14 Q-2 -8 -3 -7 L-2 -7 -4 -3 Q0 -1 4 -3 L2 -7 3 -7Z',pal.dark);
+    paint('M0 -14 Q-2 -8 -3 -7 L-2 -7 -4 -3 -1 -4Z',pal.mid);
+    c.restore()
+  }
+  const summit=curve([[65,245],[104,224,115,157,155,161],[195,165,206,98,253,98],
+    [282,98,302,153,320,155],[359,160,357,201,408,213]]);
+  const ravine=curve([[383,194],[347,218,409,240,365,269],[324,296,416,314,370,351],[339,377,392,415,372,452]]);
+  function mountain(x,y,w,h,pal,seed){
+    c.save();c.translate(x,y);c.scale(w/343,h/147);c.translate(-65,-98);
+    const edge=new Path2D(summit.p);edge.quadraticCurveTo(320,271,247,248);edge.quadraticCurveTo(106,270,65,245);edge.closePath();
+    c.clip(edge);
+    paint(edge,gradient(98,268,pal.sun,pal.mid,pal.grass));
+    paint('M253 98 C242 128 285 125 257 161 Q238 184 269 202 Q291 221 265 245 L413 264 417 91Z',gradient(98,253,pal.dark,pal.mid,pal.grass));
+    paint('M253 98 C221 119 241 132 205 149 S209 182 153 218 Q182 177 163 171 L145 145Z','#fffac530');
+    paint('M278 126 Q308 167 285 186 C265 204 343 223 315 252 Q353 210 304 182Z','#143f4026');
+    paint('M155 160 C159 184 197 173 173 219 L127 254 Q162 207 128 193Z','#194b402a');
+    for(let k=0;k<8;k++){
+      c.save();c.translate(0,k*13+8);
+      paint('M90 211 Q139 154 160 172 C195 185 213 104 250 104 S299 169 322 167 Q360 170 385 220',null,'#fffcd339',1.35);
+      c.restore()
+    }
+    const r=random(seed);
+    for(let j=0;j<66;j++)fir(86+r()*288,138+r()*100,.48+r()*.45,pal);
+    paint(edge,gradient(185,255,"#ffffff00",pal.grass));c.restore()
+  }
+  function shoreline(t){
+    // Neighbouring spurs remain above water while the sea reaches further up the valleys.
+    const y=(a,b)=>mix(a,b,t);
+    return curve([[24,y(424,286)],[87,y(430,283),82,y(419,310),142,y(428,315)],
+      [192,y(440,319),151,y(413,236),213,y(413,240)],
+      [242,y(413,244),215,y(431,279),265,y(431,275)],
+      [340,y(431,269),315,y(405,214),379,y(405,214)],
+      [423,y(405,214),386,y(422,277),439,y(425,276)],
+      [475,y(427,275),398,y(434,330),480,y(438,340)],
+      [561,y(442,351),574,y(425,299),545,y(414,286)],
+      [508,y(407,269),548,y(408,246),578,y(410,254)],
+      [633,y(416,272),600,y(392,195),663,y(395,201)],
+      [702,y(397,205),663,y(426,264),721,y(424,258)],
+      [748,y(422,255),713,y(414,229),751,y(411,227)],
+      [803,y(407,223),756,y(435,295),826,y(435,306)],
+      [902,y(435,317),859,y(411,258),979,y(413,273)]])
+  }
+  function island(x,y,r,h,t,pal,seed){
+    const w=r*(1+.15*(1-t)),base=y+12*(1-t),top=y-h,tilt=Math.sin(seed)*w*.28;
+    const profile=curve([[x-w,base],[x-w*.42,base-h*.18,x-w*.47+tilt,top,x+tilt,top],
+      [x+w*.36+tilt,top,x+w*.49,base-h*.24,x+w,base],
+      [x+w*.74,base+w*.19,x-w*.63,base+w*.24,x-w,base]]);
+    const p=profile.p;
+    c.save();c.globalAlpha=t;
+    oval(x,base+3,w*1.18,w*.21,'#0a617e50');
+    paint(p,null,'#adf6e7',9);paint(p,null,'#fffef2',5);c.restore();
+    paint(p,gradient(top,base+5,pal.sun,pal.mid,pal.dark));
+    c.save();c.clip(p);
+    paint('M'+(x+tilt)+' '+top+' q'+(-w*.14)+' '+h*.35+' '+w*.23+' '+h*.7+' t0 '+h+' h'+w+' v-'+(h+60)+'Z','#10433955');
+    for(let i=0;i<3;i++){
+      const yp=base-i*5;
+      paint('M'+(x-w)+' '+yp+' q'+w+' '+(r*.21)+' '+w*2+' -2',null,'#feffb954',1.15)
+    }
+    c.globalAlpha=1-t;paint(p,gradient(top,base+5,"#a8c77b00",pal.grass));c.restore();
+    const rnd=random(seed);
+    for(let i=0;i<Math.floor(r/4);i++)fir(x+(rnd()-.5)*r,base-rnd()*h*.25,Math.min(1,r/48)*(.6+rnd()*.65),pal);
+    const peak=profile.at(1),foot=profile.at(3,.5);
+    return [mix(peak[0],foot[0],.5),mix(peak[1],foot[1],.5)]
   }
 
-  function buildHeightMap() {
-    for (var r = 0; r < GRID_ROWS; r++) {
-      var v = r / (GRID_ROWS - 1); // 0 = back (north), 1 = front (south)
-      for (var c = 0; c < GRID_COLS; c++) {
-        var u = c / (GRID_COLS - 1); // 0 = left (west), 1 = right (east)
+  function renderScene(){
+    const t=state.waterLevel,phase=state.wavePhase,blue=state.cvd;
+    const pal=blue?{sun:'#ffe19a',grass:'#eecb7b',mid:'#c48c35',dark:'#72502f'}:
+      {sun:'#e1e88e',grass:'#a6cb76',mid:'#599966',dark:'#225f54'};
+    const W=stageWrap.clientWidth,H=stageWrap.clientHeight;
+    if(!W||!H)return;
+    const sx=Math.min(W/1000,H/420),sy=Math.min(H/560,sx*1.42);
+    const ox=(W-1000*sx)/2,oy=(H-560*sy)/2;
+    c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
+    c.fillStyle=gradient(0,H,'#c9eaf6','#f6fbf4','#e3efe9');c.fillRect(0,0,W,H);
+    c.translate(ox,oy);c.scale(sx,sy);c.lineJoin=c.lineCap='round';
+    const rnd=random(7351);
+    for(let i=0;i<6;i++){
+      let x=i*205-60+Math.sin(phase*.12+i)*10,y=63+rnd()*70;
+      for(let j=0;j<6;j++)oval(x+j*17,y-rnd()*12,27,7+rnd()*10,'#ffffff76')
+    }
+    for(let i=0;i<2;i++){
+      c.save();c.translate(0,15*i);
+      paint('M-400 195 Q-130 139 5 163 T165 136 Q204 159 259 138 T398 147 Q451 99 520 150 T662 139 Q697 114 745 143 T926 157 Q1031 118 1210 162 L1400 210 L-400 210Z',gradient(128,205,i?'#9bc5c1':'#b6d7d4','#e8f5ed'));
+      c.restore()
+    }
+    const front=451-66*t;
+    const left=y=>100-(y-160)*.225;
+    const L=left(front),R=1000-L;
+    oval(500,517,477,19,'#4b767333');
+    // Cut through the same block at the front. Thin sediment beds remain visible beneath the water.
+    const cut=new Path2D('M'+L+' '+front+'H'+R+'V510 Q'+R+' 518 '+(R-10)+' 518H'+(L+10)+'Q'+L+' 518 '+L+' 510Z');
+    c.save();c.clip(cut);
+    paint(cut,gradient(441,518,'#c99968','#e0b686','#9f7054'));
+    for(let i=0;i<10;i++){
+      const y=454+i*7;
+      paint('M0 '+y+' q114 '+(16-i)+' 264 3 T524 '+y+' T798 '+(y+1)+' T1100 '+y,null,i%2?'#593b303b':'#ffedbe76',1+i%3)
+    }
+    for(let i=0;i<560;i++)oval(rnd()*1000,451+rnd()*69,rnd()*2+.5,rnd()+.4,'#4e2c2526');
+    c.fillStyle=gradient(front,454,blue?'#56b4e9':'#53d1cd',blue?'#0072b2d9':'#147e9fdf');c.fillRect(0,front,1000,455-front);
+    for(let j=0;j<5;j++){c.save();c.translate(0,front+4+j*12);paint('M0 0q37 -4 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0',null,'#dafbff55',1.5);c.restore()}
+    c.restore();
+    const deck=new Path2D('M100 160H900L'+R+' '+front+'H'+L+'Z');
+    const coast=shoreline(t),land=new Path2D(coast.p);
+    land.lineTo(1000,158);land.lineTo(0,158);land.closePath();
+    c.save();c.clip(deck);
+    paint(deck,gradient(200,front,blue?'#9cd9f5':'#8adfcd',blue?'#459bda':'#46bdc7',blue?'#0072b2':'#238bac'));
+    for(let i=0;i<380;i++){
+      const x=30+rnd()*930+Math.sin(i+phase)*3,y=210+rnd()*225;
+      c.globalAlpha=.15+.28*(1+Math.sin(i+phase*1.3))/2;
+      paint('M'+x+' '+y+'q5 -2 10 0t'+(4+rnd()*14)+' 0',null,'#efffff',.7+rnd()*1.4)
+    }
+    c.globalAlpha=1;
+    paint(coast.p,null,'#acfbeb74',26+3*Math.sin(phase*2));
+    paint(coast.p,null,'#fafff3b8',11);paint(coast.p,null,'#fff',6);
+    paint(land,gradient(160,445,pal.mid,pal.grass,'#e1da8d'));
+    c.clip(land);
+    for(let i=0;i<9;i++){c.save();c.translate(0,8+i*10);paint(coast.p,null,'#fff6bb55',2);c.restore()}
+    paint(ravine.p,null,'#f6edb1',9);paint(ravine.p,null,blue?'#0072b2':'#56abbb',4);
+    c.restore();
+    // Rear range and wooded spurs are clipped against the moving shoreline.
+    c.save();
+    const hills=new Path2D(coast.p);hills.lineTo(1000,0);hills.lineTo(0,0);hills.closePath();c.clip(hills);
+    c.clip(new Path2D('M100 0H900V160L'+R+' '+front+'H'+L+'L100 160Z'));
+    mountain(301,119,355,99,pal,6);mountain(569,106,371,126,pal,10);
+    mountain(65,98,343,147,pal,62);
+    mountain(374,151,258,113,pal,25);
+    mountain(701,156,207,98,pal,32);
+    for(const [x,y,w,h] of [[122,244,91,64],[213,220,130,49],[420,247,154,62],[696,202,160,43],[537,195,86,32]]){
+      mountain(x,y,w,h,pal,Math.round(x))
+    }
+    for(let i=0;i<180;i++){
+      const x=98+rnd()*798,y=254+rnd()*152;
+      if(Math.abs(x-372)>38)fir(x,y,.46+.67*rnd(),pal)
+    }
+    paint(ravine.p,null,'#c8fffe',2.5);
+    paint(coast.p,null,'#ffe5a8',6);
+    c.restore();
+    c.save();c.clip(deck);c.setLineDash([9,6,2,13]);c.lineDashOffset=-phase*8;
+    paint(coast.p,null,'#fffefa',2.4);c.restore();
+    const isles=[[109,342,29,20],[275,325,31,20],[600,305,21,15],[755,301,32,30],[886,337,28,17],
+      [197,366,42,36],[314,372,18,13],[406,363,24,14],[791,364,18,11],[574,366,17,12]];
+    for(const [x,y,w,h] of isles)island(x,y,w,h,t,pal,x);
+    const centre=island(678,359,54,44,t,pal,58);
+    paint('M'+L+' '+front+'H'+R,null,'#e5ffffcc',2);
+    const valley=ravine.at(1,.88),inlet=coast.at(4);
+    const targets={
+      mountain:summit.at(2),valley,
+      inflow:[centre[0]+110,mix(front,454,.5)],flood:inlet,
+      bay:coast.at(4),peninsula:coast.at(6),rias:coast.at(10,.66),archipelago:centre
+    };
+    renderSvgLabels(targets,sx,sy,ox,oy,W,H);
+    const pct=Math.round(100*t)+'%';
+    seaBarFill.style.width=pct;seaPct.textContent=pct
+  }
 
-        var h = 0.08;
-
-        // 1. Main Yeosu Peninsula mass (upper-left to center-left with 3 protruding fingers)
-        h += gauss(u, v, 0.16, 0.24, 0.20, 0.24, 0.88);
-        h += gauss(u, v, 0.34, 0.20, 0.12, 0.16, 0.65);
-        // Finger 1 (upper cape)
-        h += gauss(u, v, 0.48, 0.26, 0.09, 0.065, 0.54);
-        // Finger 2 (middle cape - Yeosu peninsula core)
-        h += gauss(u, v, 0.36, 0.48, 0.11, 0.08, 0.62);
-        h += gauss(u, v, 0.47, 0.54, 0.075, 0.055, 0.46);
-        // Finger 3 (lower-left peninsula tip)
-        h += gauss(u, v, 0.20, 0.68, 0.10, 0.11, 0.58);
-        h += gauss(u, v, 0.30, 0.78, 0.075, 0.065, 0.44);
-
-        // Carve deep winding valleys (which become bays!) between the fingers
-        h -= gauss(u, v, 0.41, 0.36, 0.09, 0.048, 0.42); // upper bay valley
-        h -= gauss(u, v, 0.36, 0.64, 0.095, 0.052, 0.46); // middle bay valley
-        h -= gauss(u, v, 0.26, 0.43, 0.065, 0.04, 0.24); // inner cove
-
-        // 2. Offshore mountain peaks -> become Islands (Dadohae / Archipelago) when sea rises!
-        // Large island (like Dolsan-do)
-        h += gauss(u, v, 0.66, 0.52, 0.072, 0.09, 0.68);
-        h += gauss(u, v, 0.70, 0.60, 0.045, 0.055, 0.48);
-        // Medium islands
-        h += gauss(u, v, 0.62, 0.24, 0.042, 0.048, 0.56);
-        h += gauss(u, v, 0.78, 0.33, 0.048, 0.052, 0.62);
-        h += gauss(u, v, 0.85, 0.56, 0.042, 0.048, 0.58);
-        h += gauss(u, v, 0.55, 0.79, 0.046, 0.05, 0.55);
-        // Smaller archipelago islets
-        h += gauss(u, v, 0.74, 0.79, 0.032, 0.036, 0.49);
-        h += gauss(u, v, 0.88, 0.76, 0.030, 0.035, 0.47);
-        h += gauss(u, v, 0.90, 0.24, 0.032, 0.034, 0.46);
-        h += gauss(u, v, 0.45, 0.84, 0.026, 0.028, 0.43);
-
-        // Low saddles connecting islands to mainland in Stage 1 (submerged in Stage 2/3)
-        h += gauss(u, v, 0.55, 0.49, 0.08, 0.07, 0.14);
-        h += gauss(u, v, 0.73, 0.44, 0.08, 0.08, 0.12);
-
-        // Gentle deterministic terrain texture
-        var ripple = Math.sin(u * 29.0 + v * 11.0) * 0.014 + Math.cos(u * 17.0 - v * 23.0) * 0.012;
-        h += ripple;
-
-        // Slight slope down toward bottom-right ocean entry
-        h -= (u * 0.07 + v * 0.05);
-
-        heightMap[r * GRID_COLS + c] = Math.max(0.02, Math.min(1.0, h));
+  function renderSvgLabels(targets,sx,sy,ox,oy,W,H){
+    const L=getLangPack().labels;
+    const rows=[
+      [['mountain',.21,0],['valley',.58,0]],
+      [['flood',.32,0],['inflow',.78,1]],
+      [['bay',.30,0],['rias',.75,0],['peninsula',.27,1],['archipelago',.75,1]]
+    ][state.stage];
+    const colors=state.cvd?['#00588c','#994300','#634273','#005344']:['#10627b','#98452c','#285e48','#784722'];
+    const font=Math.max(11,Math.min(20,W*.022,H*.043)),height=Math.ceil(font*1.9);
+    const key=[W,H,state.stage,state.lang,state.cvd].join('/');
+    if(svgOverlay.dataset.key!==key){
+      svgOverlay.dataset.key=key;svgOverlay.setAttribute('viewBox','0 0 '+W+' '+H);
+      c.font='bold '+font+'px "Malgun Gothic",sans-serif';
+      svgOverlay.innerHTML=rows.map(([id,f,bottom],i)=>{
+        const w=Math.min(W*.46,Math.ceil(c.measureText(L[id]).width+font*1.75));
+        const x=Math.max(w/2+5,Math.min(W-w/2-5,W*f));
+        const y=bottom?Math.min(H-height-5,oy+sy*494):Math.max(5,oy+sy*20);
+        const col=colors[i];
+        return '<g data-feature="'+id+'" data-x="'+x+'" data-y="'+(bottom?y:y+height)+'">'+
+          '<path fill="none" stroke="#fff" stroke-width="4"/><path fill="none" stroke="'+col+'" stroke-width="1.8"/>'+
+          '<circle r="'+Math.max(4,font*.32)+'" fill="'+col+'" stroke="white" stroke-width="2.2"/>'+
+          '<rect x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="'+height+'" rx="'+height*.38+'" fill="'+col+'" stroke="#fff" stroke-width="1.6"/>'+
+          '<text x="'+x+'" y="'+(y+height*.51)+'" text-anchor="middle" dominant-baseline="central" font-size="'+font+'" font-weight="bold" fill="white">'+L[id]+'</text></g>'
+      }).join('');
+      for(const text of svgOverlay.querySelectorAll('text')){
+        const max=+text.previousElementSibling.getAttribute('width')-12;
+        if(text.getComputedTextLength()>max){text.setAttribute('textLength',max);text.setAttribute('lengthAdjust','spacingAndGlyphs')}
       }
     }
-  }
-  buildHeightMap();
-
-  function sampleHeight(u, v) {
-    var fc = Math.max(0, Math.min(GRID_COLS - 1, u * (GRID_COLS - 1)));
-    var fr = Math.max(0, Math.min(GRID_ROWS - 1, v * (GRID_ROWS - 1)));
-    var c0 = Math.floor(fc);
-    var r0 = Math.floor(fr);
-    var c1 = Math.min(GRID_COLS - 1, c0 + 1);
-    var r1 = Math.min(GRID_ROWS - 1, r0 + 1);
-    var tc = fc - c0;
-    var tr = fr - r0;
-    var h00 = heightMap[r0 * GRID_COLS + c0];
-    var h10 = heightMap[r0 * GRID_COLS + c1];
-    var h01 = heightMap[r1 * GRID_COLS + c0];
-    var h11 = heightMap[r1 * GRID_COLS + c1];
-    var hx0 = h00 + (h10 - h00) * tc;
-    var hx1 = h01 + (h11 - h01) * tc;
-    return hx0 + (hx1 - hx0) * tr;
-  }
-
-  // Convert normalized terrain (u, v, elev) to canvas coordinates (1000 x 560 virtual space)
-  function project(u, v, elev) {
-    // Subtle perspective trapezoid for diorama feel
-    var topY = 104;
-    var botY = 478;
-    var yBase = topY + v * (botY - topY);
-    var spread = 0.84 + v * 0.16;
-    var xBase = 500 + (u - 0.5) * 920 * spread;
-    var zLift = elev * 102;
-    return { x: xBase, y: yBase - zLift };
-  }
-
-  // --- Stage Calculation from Progress ---
-  function computeStageFromProgress(p) {
-    if (p < 0.30) return 0;
-    if (p < 0.68) return 1;
-    return 2;
-  }
-
-  function computeWaterLevel(p) {
-    // Actual threshold in heightMap is around 0.0 to 0.38
-    if (p < 0.24) {
-      return 0.02 + (p / 0.24) * 0.04;
+    for(const g of svgOverlay.children){
+      const [u,v]=targets[g.dataset.feature],x=ox+u*sx,y=oy+v*sy;
+      const d='M'+g.dataset.x+' '+g.dataset.y+' L'+x+' '+y;
+      for(const p of g.querySelectorAll('path'))p.setAttribute('d',d);
+      const dot=g.querySelector('circle');dot.setAttribute('cx',x);dot.setAttribute('cy',y)
     }
-    if (p < 0.72) {
-      var t = (p - 0.24) / 0.48;
-      // Smooth ease-in-out
-      var eased = t * t * (3 - 2 * t);
-      return 0.06 + eased * 0.31;
-    }
-    var t2 = (p - 0.72) / 0.28;
-    return 0.37 + Math.min(1, t2) * 0.02;
   }
-
-  // --- Resize Canvas ---
-  function resizeCanvas() {
-    var rect = stageWrap.getBoundingClientRect();
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-  }
-
-  // --- Render Scene ---
-  function renderScene() {
-    var cw = canvas.width;
-    var ch = canvas.height;
-    if (cw === 0 || ch === 0) return;
-
-    var pal = getPalette();
-    ctx.save();
-    ctx.scale(cw / 1000, ch / 560);
-
-    // 1. Sky background
-    var skyGrad = ctx.createLinearGradient(0, 0, 0, 180);
-    skyGrad.addColorStop(0, pal.skyTop);
-    skyGrad.addColorStop(1, pal.skyBot);
-    ctx.fillStyle = skyGrad;
-    ctx.fillRect(0, 0, 1000, 560);
-
-    // Soft distant horizon glow & sun
-    ctx.fillStyle = pal.sunHalo;
-    ctx.beginPath();
-    ctx.arc(855, 58, 38, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = pal.sun;
-    ctx.beginPath();
-    ctx.arc(855, 58, 22, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Gentle clouds
-    drawCloud(150 + Math.sin(state.wavePhase * 0.15) * 14, 48, 0.85);
-    drawCloud(480 + Math.cos(state.wavePhase * 0.12) * 18, 36, 0.72);
-    drawCloud(720 + Math.sin(state.wavePhase * 0.10 + 1.2) * 12, 54, 0.65);
-
-    // 2. Render Diorama Terrain Strip-by-Strip (back to front painter's algorithm)
-    var wl = state.waterLevel;
-    var seaDisplayPct = Math.round(Math.max(0, Math.min(100, ((wl - 0.04) / 0.34) * 100)));
-    seaBarFill.style.width = seaDisplayPct + "%";
-    seaPct.textContent = seaDisplayPct + "%";
-
-    // Draw rows from back (r=0) to front (r=GRID_ROWS-2)
-    for (var r = 0; r < GRID_ROWS - 1; r++) {
-      var v0 = r / (GRID_ROWS - 1);
-      var v1 = (r + 1) / (GRID_ROWS - 1);
-
-      for (var c = 0; c < GRID_COLS - 1; c++) {
-        var u0 = c / (GRID_COLS - 1);
-        var u1 = (c + 1) / (GRID_COLS - 1);
-
-        var h00 = heightMap[r * GRID_COLS + c];
-        var h10 = heightMap[r * GRID_COLS + c + 1];
-        var h01 = heightMap[(r + 1) * GRID_COLS + c];
-        var h11 = heightMap[(r + 1) * GRID_COLS + c + 1];
-        var hAvg = (h00 + h10 + h01 + h11) * 0.25;
-
-        var isWater = hAvg < wl;
-
-        var e00 = Math.max(h00, wl);
-        var e10 = Math.max(h10, wl);
-        var e01 = Math.max(h01, wl);
-        var e11 = Math.max(h11, wl);
-
-        if (isWater && wl > 0.03) {
-          var wave = Math.sin(state.wavePhase * 2.4 + u0 * 24 + v0 * 16) * 0.0045;
-          e00 = wl + wave;
-          e10 = wl + wave;
-          e01 = wl - wave;
-          e11 = wl - wave;
-        }
-
-        var p00 = project(u0, v0, e00);
-        var p10 = project(u1, v0, e10);
-        var p11 = project(u1, v1, e11);
-        var p01 = project(u0, v1, e01);
-
-        if (isWater && wl > 0.03) {
-          var depth = wl - hAvg;
-          if (depth < 0.025) {
-            ctx.fillStyle = pal.foam;
-          } else if (depth < 0.095) {
-            ctx.fillStyle = pal.seaShallow;
-          } else if (depth < 0.19) {
-            ctx.fillStyle = pal.seaMid;
-          } else {
-            ctx.fillStyle = pal.seaDeep;
-          }
-        } else {
-          // Simple directional shading from top-left sun
-          var slopeX = (h10 - h00);
-          var slopeY = (h01 - h00);
-          var relH = hAvg - wl;
-          if (relH < 0.022 && wl > 0.08) {
-            // Sandy / coastal shoreline rim
-            ctx.fillStyle = state.cvd ? "#F3E8C8" : "#E5D3A8";
-          } else if (hAvg > 0.66) {
-            ctx.fillStyle = slopeX > 0.008 ? pal.landHigh : pal.landPeak;
-          } else if (hAvg > 0.44) {
-            ctx.fillStyle = slopeX > 0.01 ? pal.landDeep : pal.landHigh;
-          } else if (hAvg > 0.24) {
-            ctx.fillStyle = slopeY > 0.012 ? pal.landDeep : pal.landMid;
-          } else {
-            ctx.fillStyle = pal.valleyDry;
-          }
-        }
-
-        ctx.beginPath();
-        ctx.moveTo(p00.x, p00.y);
-        ctx.lineTo(p10.x + 0.6, p10.y);
-        ctx.lineTo(p11.x + 0.6, p11.y + 0.6);
-        ctx.lineTo(p01.x, p01.y + 0.6);
-        ctx.closePath();
-        ctx.fill();
-      }
-    }
-
-    // 3. Dry valley stream lines in Stage 1 (fade out as water floods)
-    if (wl < 0.24) {
-      var streamAlpha = Math.max(0, 1 - (wl - 0.06) / 0.18);
-      ctx.save();
-      ctx.globalAlpha = streamAlpha * 0.65;
-      ctx.strokeStyle = pal.seaShallow;
-      ctx.lineWidth = 2.4;
-      ctx.lineCap = "round";
-      drawValleyStream([
-        [0.26, 0.36], [0.35, 0.37], [0.43, 0.36], [0.54, 0.38], [0.68, 0.42]
-      ]);
-      drawValleyStream([
-        [0.28, 0.60], [0.36, 0.64], [0.45, 0.66], [0.57, 0.68], [0.70, 0.71]
-      ]);
-      ctx.restore();
-    }
-
-    // 4. Water sparkle ripples when water is present
-    if (wl > 0.10) {
-      ctx.save();
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.42)";
-      ctx.lineWidth = 1.6;
-      ctx.lineCap = "round";
-      var rippleSeeds = [
-        [0.44, 0.36], [0.56, 0.41], [0.39, 0.64], [0.53, 0.66],
-        [0.77, 0.46], [0.64, 0.73], [0.83, 0.69], [0.72, 0.25], [0.48, 0.74]
-      ];
-      for (var i = 0; i < rippleSeeds.length; i++) {
-        var ru = rippleSeeds[i][0];
-        var rv = rippleSeeds[i][1];
-        if (sampleHeight(ru, rv) < wl - 0.03) {
-          var rp = project(ru, rv, wl);
-          var shift = Math.sin(state.wavePhase * 2.2 + i * 1.4) * 5;
-          ctx.beginPath();
-          ctx.moveTo(rp.x - 10 + shift, rp.y);
-          ctx.quadraticCurveTo(rp.x + shift, rp.y - 2.5, rp.x + 10 + shift, rp.y);
-          ctx.stroke();
-        }
-      }
-      ctx.restore();
-    }
-
-    // 5. Little boats & seagulls in Stage 3 (when bays & archipelago are formed)
-    if (wl > 0.31) {
-      var lifeAlpha = Math.min(1, (wl - 0.31) / 0.06);
-      ctx.save();
-      ctx.globalAlpha = lifeAlpha;
-      var bob1 = Math.sin(state.wavePhase * 2.6) * 2;
-      var pBoat1 = project(0.54 + Math.sin(state.wavePhase * 0.35) * 0.02, 0.43, wl);
-      drawLittleBoat(pBoat1.x, pBoat1.y + bob1, pal.boatHull, pal.boatSail);
-
-      var bob2 = Math.cos(state.wavePhase * 2.3 + 1.0) * 2;
-      var pBoat2 = project(0.75 + Math.cos(state.wavePhase * 0.28) * 0.02, 0.67, wl);
-      drawLittleBoat(pBoat2.x, pBoat2.y + bob2, pal.boatHull, pal.boatSail);
-      ctx.restore();
-    }
-
-    // 6. Front Cross-Section Cutaway Block (shows soil + rising sea water level clearly)
-    drawFrontCutaway(wl, pal);
-
-    ctx.restore();
-  }
-
-  function drawCloud(x, y, s) {
-    ctx.save();
-    ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
-    ctx.translate(x, y);
-    ctx.scale(s, s);
-    ctx.beginPath();
-    ctx.arc(0, 0, 16, 0, Math.PI * 2);
-    ctx.arc(18, -5, 20, 0, Math.PI * 2);
-    ctx.arc(38, 0, 15, 0, Math.PI * 2);
-    ctx.arc(18, 6, 16, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function drawValleyStream(pts) {
-    ctx.beginPath();
-    for (var i = 0; i < pts.length; i++) {
-      var u = pts[i][0];
-      var v = pts[i][1];
-      var p = project(u, v, sampleHeight(u, v) + 0.005);
-      if (i === 0) ctx.moveTo(p.x, p.y);
-      else ctx.lineTo(p.x, p.y);
-    }
-    ctx.stroke();
-  }
-
-  function drawLittleBoat(x, y, hullColor, sailColor) {
-    ctx.save();
-    ctx.translate(x, y);
-    // Hull
-    ctx.fillStyle = hullColor;
-    ctx.beginPath();
-    ctx.moveTo(-10, 0);
-    ctx.lineTo(10, 0);
-    ctx.lineTo(7, 5);
-    ctx.lineTo(-7, 5);
-    ctx.closePath();
-    ctx.fill();
-    // Sail
-    ctx.fillStyle = sailColor;
-    ctx.beginPath();
-    ctx.moveTo(0, -1);
-    ctx.lineTo(0, -12);
-    ctx.lineTo(8, -2);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function drawFrontCutaway(wl, pal) {
-    var baseBottomY = 532;
-    var r = GRID_ROWS - 1;
-
-    // 1. Soil / Rock cutaway silhouette
-    ctx.beginPath();
-    var pStart = project(0, 1, heightMap[r * GRID_COLS]);
-    ctx.moveTo(pStart.x, baseBottomY);
-    for (var c = 0; c < GRID_COLS; c++) {
-      var u = c / (GRID_COLS - 1);
-      var p = project(u, 1, heightMap[r * GRID_COLS + c]);
-      ctx.lineTo(p.x, p.y);
-    }
-    var pEnd = project(1, 1, heightMap[r * GRID_COLS + GRID_COLS - 1]);
-    ctx.lineTo(pEnd.x, baseBottomY);
-    ctx.closePath();
-
-    var soilGrad = ctx.createLinearGradient(0, 440, 0, baseBottomY);
-    soilGrad.addColorStop(0, pal.soilTop);
-    soilGrad.addColorStop(1, pal.rockFront);
-    ctx.fillStyle = soilGrad;
-    ctx.fill();
-
-    // 2. Water cross-section where sea sits above front terrain
-    if (wl > 0.04) {
-      ctx.save();
-      ctx.beginPath();
-      var pW0 = project(0, 1, wl);
-      var pW1 = project(1, 1, wl);
-      ctx.moveTo(pW0.x, pW0.y);
-      ctx.lineTo(pW1.x, pW1.y);
-      ctx.lineTo(pEnd.x, baseBottomY);
-      ctx.lineTo(pStart.x, baseBottomY);
-      ctx.closePath();
-      ctx.clip();
-
-      // Draw translucent sea over the lower terrain pockets only
-      ctx.beginPath();
-      ctx.moveTo(pW0.x, pW0.y);
-      ctx.lineTo(pW1.x, pW1.y);
-      for (var c2 = GRID_COLS - 1; c2 >= 0; c2--) {
-        var u2 = c2 / (GRID_COLS - 1);
-        var h2 = heightMap[r * GRID_COLS + c2];
-        var p2 = project(u2, 1, Math.min(h2, wl));
-        ctx.lineTo(p2.x, p2.y);
-      }
-      ctx.closePath();
-      ctx.fillStyle = state.cvd ? "rgba(0, 114, 178, 0.78)" : "rgba(15, 123, 138, 0.78)";
-      ctx.fill();
-      ctx.restore();
-    }
-
-    // Crisp bottom rim
-    ctx.strokeStyle = "rgba(0, 0, 0, 0.25)";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(pStart.x, baseBottomY);
-    ctx.lineTo(pEnd.x, baseBottomY);
-    ctx.stroke();
-  }
-
-  // --- SVG Callout Labels ---
-  function renderSvgLabels() {
-    var pack = getLangPack();
-    var L = pack.labels;
-    var pal = getPalette();
-    var st = state.stage;
-    var cvd = state.cvd;
-
-    function badge(x, y, tx, ty, text, bg, symbol) {
-      var labelText = cvd && symbol ? (symbol + " " + text) : text;
-      var approxW = Math.max(84, labelText.length * 10.5 + 26);
-      var h = 30;
-      var bx = Math.max(10, Math.min(1000 - approxW - 10, x - approxW / 2));
-      var by = Math.max(10, Math.min(545 - h, y - h / 2));
-      return (
-        '<g class="svg-label-group">' +
-          '<line x1="' + x + '" y1="' + y + '" x2="' + tx + '" y2="' + ty + '" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>' +
-          '<line x1="' + x + '" y1="' + y + '" x2="' + tx + '" y2="' + ty + '" stroke="' + bg + '" stroke-width="2.2" stroke-linecap="round"/>' +
-          '<circle cx="' + tx + '" cy="' + ty + '" r="5" fill="' + bg + '" stroke="#FFFFFF" stroke-width="2"/>' +
-          '<rect x="' + bx + '" y="' + by + '" width="' + approxW + '" height="' + h + '" rx="15" fill="' + bg + '" stroke="#FFFFFF" stroke-width="2"/>' +
-          '<text x="' + (bx + approxW / 2) + '" y="' + (by + 20) + '" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="800" font-family="Pretendard, Noto Sans KR, Malgun Gothic, sans-serif">' + escapeXml(labelText) + '</text>' +
-        '</g>'
-      );
-    }
-
-    var html = '<defs>' +
-      '<marker id="flowArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">' +
-        '<path d="M 0 1 L 10 5 L 0 9 z" fill="' + pal.arrow + '"/>' +
-      '</marker>' +
-    '</defs>';
-
-    if (st === 0) {
-      var pPeak = project(0.18, 0.24, sampleHeight(0.18, 0.24));
-      var pPeak2 = project(0.66, 0.52, sampleHeight(0.66, 0.52));
-      var pVal = project(0.41, 0.36, sampleHeight(0.41, 0.36));
-      html += badge(220, 42, pPeak.x, pPeak.y, L.mountain, pal.badgePeninsula, "▲");
-      html += badge(680, 150, pPeak2.x, pPeak2.y, L.mountain, pal.badgePeninsula, "▲");
-      html += badge(475, 290, pVal.x, pVal.y, L.valley, pal.badgeNeutral, "▼");
-    } else if (st === 1) {
-      // Animated water inflow arrows from ocean into valleys
-      var pA1 = project(0.60, 0.38, state.waterLevel + 0.02);
-      var pA2 = project(0.39, 0.36, state.waterLevel + 0.02);
-      var pB1 = project(0.58, 0.68, state.waterLevel + 0.02);
-      var pB2 = project(0.35, 0.64, state.waterLevel + 0.02);
-      html += '<path d="M ' + pA1.x + ' ' + pA1.y + ' Q ' + ((pA1.x + pA2.x) / 2) + ' ' + (pA1.y - 18) + ' ' + pA2.x + ' ' + pA2.y + '" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/>';
-      html += '<path d="M ' + pA1.x + ' ' + pA1.y + ' Q ' + ((pA1.x + pA2.x) / 2) + ' ' + (pA1.y - 18) + ' ' + pA2.x + ' ' + pA2.y + '" fill="none" stroke="' + pal.arrow + '" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="8 6" marker-end="url(#flowArrow)"/>';
-
-      html += '<path d="M ' + pB1.x + ' ' + pB1.y + ' Q ' + ((pB1.x + pB2.x) / 2) + ' ' + (pB1.y - 16) + ' ' + pB2.x + ' ' + pB2.y + '" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/>';
-      html += '<path d="M ' + pB1.x + ' ' + pB1.y + ' Q ' + ((pB1.x + pB2.x) / 2) + ' ' + (pB1.y - 16) + ' ' + pB2.x + ' ' + pB2.y + '" fill="none" stroke="' + pal.arrow + '" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="8 6" marker-end="url(#flowArrow)"/>';
-
-      html += badge(515, 115, (pA1.x + pA2.x) / 2, pA1.y - 12, L.inflow, pal.badgeRias, "→");
-    } else {
-      // Stage 3: Key Geography Terms (Peninsula, Bay, Rias Coast, Archipelago)
-      var ptPen = project(0.20, 0.30, sampleHeight(0.20, 0.30));
-      var ptBay = project(0.41, 0.36, state.waterLevel);
-      var ptRias = project(0.38, 0.61, state.waterLevel + 0.01);
-      var ptArch = project(0.75, 0.45, sampleHeight(0.75, 0.45));
-
-      html += badge(185, 76, ptPen.x, ptPen.y, L.peninsula, pal.badgePeninsula, "■");
-      html += badge(510, 92, ptBay.x, ptBay.y, L.bay, pal.badgeBay, "●");
-      html += badge(285, 442, ptRias.x, ptRias.y, L.rias, pal.badgeRias, "▲");
-      html += badge(785, 132, ptArch.x, ptArch.y, L.archipelago, pal.badgeArch, "◆");
-    }
-
-    svgOverlay.innerHTML = html;
-  }
-
-  function escapeXml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+  function computeStageFromProgress(p){return p<.30?0:p<.68?1:2}
+  function computeWaterLevel(p){return ease((p-.20)/.49)}
+  function resizeCanvas(){
+    const dpr=Math.min(3,Math.max(1,devicePixelRatio||1));
+    canvas.width=Math.round(stageWrap.clientWidth*dpr);
+    canvas.height=Math.round(stageWrap.clientHeight*dpr);
+    renderScene()
   }
 
   // --- UI Sync ---
@@ -1110,7 +814,7 @@
       document.documentElement.lang = state.lang === "en" ? "en" : "ko";
     }
 
-    uiPlayLabel.textContent = state.playing ? pack.pause : pack.play;
+    btnPlayPause.setAttribute("aria-label", state.playing?pack.pause:pack.play);btnRestart.setAttribute("aria-label",pack.restart);uiPlayLabel.textContent = state.playing ? pack.pause : pack.play;
     iconPause.style.display = state.playing ? "block" : "none";
     iconPlay.style.display = state.playing ? "none" : "block";
     progressFill.style.width = (state.progress * 100).toFixed(1) + "%";
@@ -1121,86 +825,52 @@
       captionText.textContent = pack.captions[st];
 
       for (var j = 0; j < stageBtns.length; j++) {
-        stageBtns[j].classList.toggle("active", j === st);
+        stageBtns[j].setAttribute("aria-pressed",j===st);stageBtns[j].classList.toggle("active", j === st);
       }
-      renderSvgLabels();
+
       lastRenderedStage = st;
       lastRenderedLang = state.lang;
       lastRenderedCvd = state.cvd;
     }
   }
 
-  // --- Main Loop ---
-  function tick(ts) {
-    if (!state.lastTs) state.lastTs = ts;
-    var dt = Math.min(0.05, (ts - state.lastTs) / 1000);
-    state.lastTs = ts;
-
-    state.wavePhase += dt;
-
-    if (state.playing) {
-      state.progress += dt / state.totalDuration;
-      if (state.progress >= 1) {
-        state.progress = 1;
-        state.playing = false;
-      }
-    }
-
-    state.waterLevel = computeWaterLevel(state.progress);
-    state.stage = computeStageFromProgress(state.progress);
-
-    renderScene();
-    syncUI(false);
-    requestAnimationFrame(tick);
+  let active=true,frame=0;
+  function refresh(){
+    state.waterLevel=computeWaterLevel(state.progress);
+    state.stage=computeStageFromProgress(state.progress);
+    syncUI(false);renderScene()
   }
-
-  // --- Controls ---
-  btnPlayPause.addEventListener("click", function () {
-    if (state.progress >= 1) {
-      state.progress = 0;
-      state.playing = true;
-    } else {
-      state.playing = !state.playing;
-    }
-    syncUI(true);
+  function schedule(){
+    cancelAnimationFrame(frame);frame=0;state.lastTs=0;
+    if(active&&!document.hidden&&state.playing)frame=requestAnimationFrame(tick)
+  }
+  function tick(ts){
+    const dt=state.lastTs?Math.min(.1,(ts-state.lastTs)/1000):0;
+    state.lastTs=ts;state.wavePhase+=dt;
+    state.progress=Math.min(1,state.progress+dt/state.totalDuration);
+    if(state.progress===1)state.playing=false;
+    refresh();if(state.playing)frame=requestAnimationFrame(tick)
+  }
+  btnPlayPause.onclick=()=>{
+    if(state.progress>=1)state.progress=0;
+    state.playing=!state.playing;refresh();schedule()
+  };
+  btnRestart.onclick=()=>{state.progress=state.wavePhase=0;state.playing=true;refresh();schedule()};
+  stageBtns.forEach((btn,i)=>btn.onclick=()=>{
+    state.progress=[.02,.48,.90][i];refresh();schedule()
   });
-
-  btnRestart.addEventListener("click", function () {
-    state.progress = 0;
-    state.playing = true;
-    syncUI(true);
+  window.addEventListener('message',({data:d})=>{
+    if(!d)return;
+    if(d.type==='set-active'){active=!!d.active;schedule();return}
+    if(d.type==='set-lang'&&typeof d.lang==='string')state.lang=d.lang;
+    else if(d.type==='set-cvd'){state.cvd=!!(d.cvd??d.enabled);document.body.classList.toggle('cvd-mode',state.cvd)}
+    else return;
+    refresh()
   });
-
-  var stageAnchors = [0.02, 0.48, 0.90];
-  stageBtns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var idx = parseInt(btn.getAttribute("data-stage"), 10);
-      state.progress = stageAnchors[idx];
-      state.waterLevel = computeWaterLevel(state.progress);
-      state.stage = idx;
-      syncUI(true);
-    });
-  });
-
-  // --- Parent Frame Messaging (set-cvd, set-lang) ---
-  window.addEventListener("message", function (ev) {
-    var d = ev && ev.data;
-    if (!d || typeof d !== "object") return;
-    if (d.type === "set-cvd") {
-      var enabled = Boolean(d.cvd !== undefined ? d.cvd : d.enabled);
-      state.cvd = enabled;
-      document.body.classList.toggle("cvd-mode", enabled);
-      syncUI(true);
-    } else if (d.type === "set-lang" && typeof d.lang === "string") {
-      state.lang = d.lang;
-      syncUI(true);
-    }
-  });
-
-  window.addEventListener("resize", resizeCanvas);
-  resizeCanvas();
-  syncUI(true);
-  requestAnimationFrame(tick);
+  document.addEventListener('visibilitychange',schedule);
+  window.addEventListener('resize',resizeCanvas);
+  new ResizeObserver(resizeCanvas).observe(stageWrap);
+  syncUI(true);resizeCanvas();schedule();
 })();
 </script>
 </body>
