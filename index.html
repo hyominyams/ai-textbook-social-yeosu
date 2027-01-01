@@ -59,7 +59,7 @@ h3{font-size:17px;line-height:1.45;margin:15px 0 7px}
 .divider .num{display:block;font-size:96px;margin-top:18px}
 .divider h1{font-size:39px;margin:6px auto 25px}
 .divider p{font:800 18px/1.7 var(--round);max-width:370px;margin:auto}
-.divider footer{background:#fcfbf7dd}
+.divider footer{background:transparent;border-color:#ffffff85;color:white;text-shadow:0 1px 4px #123b48}
 .row{gap:18px;padding:22px 0;border-bottom:1px solid #cddede;width:100%;text-align:left;font-size:17px}
 .row>svg:first-child,.seal{font-size:26px;color:var(--brand);margin:0;background:var(--brand-soft);padding:9px;width:58px;height:58px;border-radius:50%;flex:none}
 .row:nth-child(even)>svg:first-child{background:var(--accent-soft);--ico-fill:#fff;color:#a73d34}
@@ -360,7 +360,7 @@ header button{font-size:12px}
   .workshop .quizset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   .workshop .question{height:134px;font-size:15px;line-height:1.45}
   .workshop .score{position:absolute;right:44px;top:10px;margin:0;height:34px}
-  .workshop footer{width:calc(50% - 40px);right:auto;bottom:15px}
+  .workshop footer{width:calc(50% - 40px);right:auto;bottom:10px}
   .workshop .activity footer{left:50%;right:40px}
   :root:not(:lang(ko)) .feature{padding:15px}
   :root:not(:lang(ko)) .entry{font-size:16px;padding-block:14px}
@@ -405,6 +405,37 @@ header button{font-size:12px}
   .workshop .activity .score{margin:16px 0}
   .review img{aspect-ratio:1.8}
 }
+
+.result-toggle{display:block;margin-top:8px;border:1px solid var(--brand);border-radius:8px;background:var(--paper);color:var(--brand-deep);padding:6px 11px;font:800 14px/1.3 var(--round)}
+.result-toggle[aria-expanded=true]{background:var(--brand-deep);color:white}
+.margin-rail .result-text[hidden]{display:none}
+.quiz .answers button{min-height:39px}
+@media(min-width:861px) and (min-height:621px){
+  .flow div{display:flex;justify-content:center;align-items:center;flex:auto}
+  .flow b{flex:none}
+  :root:lang(ko) .flow div{white-space:nowrap}
+  nav .jump.shortcut{display:inline-flex;align-items:center;gap:4px}
+  nav .shortcut svg.i{margin:0}
+  :root nav .jump.shortcut span{display:inline}
+  .workshop .activity .quizset{grid-template-rows:minmax(0,1fr);min-height:0}
+  .workshop .activity .question{padding:6px 12px;gap:3px}
+  .workshop .activity .feedback{line-height:1.28;padding-inline:5px}
+  :root:not(:lang(ko)) .workshop .activity .answers{margin:0}
+}
+@media(max-width:860px),(max-height:620px){
+  .cover .ribbon{padding:18px 10px calc(14px + 4vw) 16px}
+  .cover .ribbon .line{margin-bottom:13px}
+}
+@media(min-width:861px) and (max-width:1080px) and (min-height:621px){
+ nav{gap:2px}
+ nav button{padding-inline:5px;font-size:13px;white-space:nowrap}
+ header strong{margin-right:0}
+}
+@media(min-width:370px) and (max-width:860px){
+ :root:lang(ko) .flow{font-size:clamp(11px,2.9vw,13px);gap:2px;padding-inline:4px}
+ :root:lang(ko) .flow div{flex:auto;white-space:nowrap}
+ :root:lang(ko) .flow svg.i{width:13px}
+}
 </style><style id="yeosu-records">/* Yeosu field journal */
 .lab-badge{display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;border:1px dashed #85a6a8;border-radius:30px;color:#486369;background:#f3f8f7;padding:4px 10px;font:800 13px/1.35 var(--round)}
 .lab-badge.done{background:#e2f7ed;color:#076252;border:3px double #18816c;transform:rotate(-3deg);padding:2px 8px}
@@ -437,16 +468,16 @@ header button{font-size:12px}
 #portfolio .actions button{display:flex;align-items:center;gap:6px}
 #portfolioPrintout{display:none}
 @media screen and (min-width:861px) and (min-height:621px){
-.workshop .lab{height:636px}
-.workshop .media-box:not(:modal){height:554px}
-.workshop .activity{height:224px;padding:6px 40px 0;display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1.15fr);grid-template-rows:38px 118px;column-gap:12px;row-gap:4px}
-.workshop .activity .strip-head{grid-column:1/-1;margin-right:175px;gap:10px}
+.workshop .lab{height:628px}
+.workshop .media-box:not(:modal){height:546px}
+.workshop .activity{height:232px;padding:3px 40px 0;display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1.15fr);grid-template-rows:34px 126px;column-gap:12px;row-gap:3px}
+.workshop .activity .strip-head{height:34px;padding-bottom:2px;grid-column:1/-1;margin-right:175px;gap:10px}
 .workshop .strip-head h3{font-size:17px;white-space:nowrap;margin-right:4px}
 .workshop .strip-head label{padding:4px 9px;font-size:14.5px;line-height:1.3}
 .workshop .activity .quizset{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
 .workshop .activity .question{height:100%;padding:9px 13px;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;justify-content:space-between;gap:5px}
 .workshop .activity .question strong{font-size:14.5px;line-height:1.32}
-.workshop .activity .score{margin:0;right:40px;top:8px;height:34px}
+.workshop .activity .score{margin:0;right:40px;top:3px;height:34px}
 .workshop .activity .answers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;width:100%}
 .workshop .activity .answers button{width:100%;min-height:34px;font-size:14px;font-weight:800;padding:5px 10px;border-radius:9px;text-align:center}
 .workshop .activity .feedback{font-size:12.5px;line-height:1.32;min-height:22px;display:flex;align-items:center;border-radius:6px;padding:0;transition:background .15s}
@@ -495,7 +526,7 @@ dialog.media-box.motion-modal:modal{display:flex;flex-direction:column;zoom:1;wi
   .concept{grid-template-columns:156px minmax(0,1fr);gap:18px}
   .concept:last-child{grid-template-columns:minmax(0,1fr) 156px}
   .concept,.concept:last-child{padding-top:27px;padding-bottom:72px}
-  .concept[data-page="17"]{padding-bottom:86px}
+
   .concept .study{gap:7px}
   .concept .study p{line-height:1.64}
   .concept .study .lesson-ribbon-header{padding-bottom:9px}
@@ -687,9 +718,15 @@ input[type=range]::-moz-range-thumb{width:19px;height:19px;border-radius:50%;bac
 .presets{position:absolute;left:10px;top:var(--below,58px);right:auto;max-width:calc(100% - 78px);display:flex;flex-wrap:wrap;gap:3px;background:rgba(255,255,255,.96);border-radius:11px;padding:3px;box-shadow:0 1px 6px rgba(20,50,60,.22)}.presets .btn{border:0;min-height:32px;padding:3px 9px;white-space:nowrap;font-size:12px}@media(max-width:480px){.presets .btn{min-height:28px;padding:2px 6px;font-size:11px}}
 .stage.d3 #legend{top:auto;bottom:max(84px,var(--leg-bottom,112px))}@media(min-width:820px) and (max-width:1000px){.stage.d3 #legend{bottom:max(118px,var(--leg-bottom,118px))}}
 @media(max-width:819px){#p1 .pick{display:block;min-width:0;max-width:100%}#pick{display:flex;overflow-x:auto;gap:5px;padding:2px;scrollbar-width:thin}#pick .btn{flex:none;min-height:34px;padding:3px 10px;white-space:nowrap}}
+#scaleDock{display:none}
+@media(max-width:480px){
+ .stage:not(.d3) #cv{height:calc(100% - 57px);bottom:auto}
+ .stage:not(.d3) #scaleDock{display:block;inset:auto auto 19px 4px;width:138px;height:35px;pointer-events:none}
+ .stage:not(.d3){background:#e2f2f4}
+}
 </style></head><body>
 <div class="app">
-<section class="stage" id="stage"><canvas id="gl" hidden aria-hidden="true"></canvas><canvas id="cv" tabindex="0" role="application" data-aria="mapAria"></canvas>
+<section class="stage" id="stage"><canvas id="scaleDock" width="276" height="70" aria-hidden="true"></canvas><canvas id="gl" hidden aria-hidden="true"></canvas><canvas id="cv" tabindex="0" role="application" data-aria="mapAria"></canvas>
  <div class="ctl" id="ctl"><div class="vt" id="vt"><button class="btn" id="b2" data-i="map"><span data-i18n="flat"></span></button><button class="btn" id="b3" data-i="mountain"><span data-i18n="solid"></span></button></div>
   <div class="layers" id="layers"><button class="btn" data-l="land" data-i="mountain" aria-pressed="true"><span data-i18n="lLand"></span></button><button class="btn" data-l="road" data-i="bridge" aria-pressed="true"><span data-i18n="lRoad"></span></button><button class="btn" data-l="spot" data-i="place" aria-pressed="true"><span data-i18n="lSpot"></span></button><button class="btn" data-l="key" data-i="legend" aria-controls="legend" aria-pressed="true"><span data-i18n="lKey"></span></button></div><div class="vt ovl"><button class="btn" id="osm" data-i="layers" aria-pressed="false"><span data-i18n="ovl"></span></button></div></div>
  <div class="presets" id="presets" hidden><button class="btn" data-preset="sky" data-i18n="vSky"></button><button class="btn" data-preset="angle" data-i18n="vAngle"></button><button class="btn" data-preset="old" data-i18n="vOld"></button></div>
@@ -901,7 +938,7 @@ const S={cx:5.5,cy:12.2,zoom:1,zt:1,tc:null,an:null,vx:0,vy:0,d3:false,ex:2.5,la
 const V3={yaw:0,pit:.72,dist:118,x:4,y:13,to:null,e:0};
 let keyMine=false,mode=1,view={s:1,ox:0,oy:0},dirty=true,ready=false,G3=null,g3bad=false;
 const cv=$('#cv'),C=fitCanvas(cv,()=>{dirty=true;if(mode===3)home();if(S.d3&&G3)G3.size();lay2()}),off=document.createElement('canvas');
-const base=()=>Math.max(Math.min(C.h/110,C.w/70),C.w/(WX1-WX0),C.h/(WY1-WY0));
+const base=()=>Math.max(Math.min(C.h/(innerWidth<=480?114:110),C.w/70),C.w/(WX1-WX0),C.h/(WY1-WY0));
 function cam(){const s=base()*S.zoom,hx=C.w/2/s,hy=C.h/2/s;S.cx=clamp(S.cx,WX0+hx,WX1-hx);S.cy=clamp(S.cy,WY0+hy,WY1-hy);view={s,ox:C.w/2-S.cx*s,oy:C.h/2-S.cy*s}}
 const FOV=30*Math.PI/180;
 /* 입체 화면에서 점의 자리: 땅 높이 h는 칸 단위 */
@@ -1161,7 +1198,7 @@ const big=()=>C.w>=880&&C.h>=560;
 function labels(c){
  hits=[];const boxes=[],W=C.w,H=C.h,small=W<520,B=big(),fs=small?12.5:B?15:13.5,ms=small?11.5:B?13:12,D3=S.d3,qz=mode===3,near=D3?V3.dist<62:view.s>13,LD=lod();
  for(const id of['#ctl','#legend','#nt','#q','#compass','#zoom','#exb','#presets']){const e=$(id);if(!e||e.hidden||e.offsetParent!==$('#stage'))continue;if(id==='#ctl')for(const k of e.children)boxes.push([k.offsetLeft+e.offsetLeft-3,k.offsetTop+e.offsetTop-3,k.offsetWidth+6,k.offsetHeight+6]);else boxes.push([e.offsetLeft-3,e.offsetTop-3,e.offsetWidth+6,e.offsetHeight+6])}
- if(!D3)boxes.push([0,H-42-cb(),sbar().w+44,42]);
+ if(!D3&&innerWidth>480)boxes.push([0,H-42-cb(),sbar().w+44,42]);
  if(qz)for(const k in SLOT)if(!S.put[k]){const p=P(...SLOT[k]);boxes.push([p[0]-17,p[1]-17,34,34])}
  if(mode===2&&S.m2==='q'&&S.q<3)for(const d of qdir())boxes.push([d[1]-14,d[2]-14,28,28]);if(mode===2&&S.m2==='r'&&S.rb){const q=rpill();boxes.push([q[0]-54,q[1]-16,108,32])}
  const out=b=>b[0]<2||b[1]<2||b[0]+b[2]>W-2||b[1]+b[3]>H-2,hit=(b,me)=>{for(const k of boxes)if(k!==me&&b[0]<k[0]+k[2]&&b[0]+b[2]>k[0]&&b[1]<k[1]+k[3]&&b[1]+b[3]>k[1])return true;return false};
@@ -1213,7 +1250,13 @@ function study(c,T){const W=C.w,H=C.h,fs=W<520?12:14;
  if(mode===2&&S.m2==='r'&&S.ra){const p=P(S.ra.x,S.ra.y);const dot=q=>{c.beginPath();c.arc(q[0],q[1],7.5,0,7);c.fillStyle=cvd?'#D55E00':'#E05A4F';c.fill();c.lineWidth=2.5;c.strokeStyle='#fff';c.stroke()};
   if(S.rb){const q=P(S.rb.x,S.rb.y),d=km([S.ra.x,S.ra.y],[S.rb.x,S.rb.y]),L=Math.hypot(q[0]-p[0],q[1]-p[1])||1,nx=-(q[1]-p[1])/L,ny=(q[0]-p[0])/L;c.lineCap='butt';c.lineWidth=9;c.strokeStyle='#fff';c.beginPath();c.moveTo(...p);c.lineTo(...q);c.stroke();c.lineWidth=5;c.strokeStyle=cvd?'#D55E00':'#E05A4F';c.stroke();const st=L/d<7?5:1;c.lineWidth=1.5;c.strokeStyle='#3A2B24';for(let i=st;i<d;i+=st){const k=i/d,x=lerp(p[0],q[0],k),y=lerp(p[1],q[1],k),h=i%5?5:9;c.beginPath();c.moveTo(x-nx*h,y-ny*h);c.lineTo(x+nx*h,y+ny*h);c.stroke()}dot(q);pill(c,t('about',{d:d.toFixed(1)}),...rpill(),{fs:fs+3,maxW:W,bg:cvd?'#FFF3D6':'#FFF5DA'})}dot(p)}
  if(mode===3)for(const k in SLOT){if(S.put[k])continue;const p=P(...SLOT[k]),b=S.bad===k,r=C.w<520?12:17;c.beginPath();c.arc(p[0],p[1],r+(S.chip&&!REDUCED?Math.sin(T*4)*1.5:0),0,7);c.fillStyle=b?(cvd?'#FCEBDD':'#FDEAE8'):'#fff';c.fill();c.setLineDash([4,3]);c.lineWidth=2.2;c.strokeStyle=cvd?'#D55E00':'#C9463C';c.stroke();c.setLineDash([]);c.fillStyle='#26343A';c.font='800 '+(r+2)+'px '+FONT;c.textAlign='center';c.textBaseline='middle';c.fillText('?',p[0],p[1]+1)}
- if(!S.d3){const{n,w}=sbar(),x=C.w<520?17:22,y=H-15-cb();rr(c,x-13,y-22,w+34,31,8);c.fillStyle='rgba(255,255,255,.95)';c.fill();for(let i=0;i<4;i++){c.fillStyle=i%2?'#fff':'#26343A';c.fillRect(x+w*i/4,y-2,w/4,5)}c.lineWidth=1.1;c.strokeStyle='#26343A';c.strokeRect(x,y-2,w,5);c.font='700 '+(C.w<520?11:12)+'px '+FONT;c.textBaseline='middle';c.fillStyle='#26343A';c.textAlign='center';c.fillText('0',x,y-11);if(w>90)c.fillText(n/2,x+w/2,y-11);c.textAlign='right';c.fillText(n+' km',x+w+17,y-11)}}
+ if(!S.d3){
+   const dock=innerWidth<=480;
+   if(dock){
+     c=$('#scaleDock').getContext('2d');
+     c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,138,35);
+   }
+   const{n,w}=sbar(),x=C.w<520?17:22,y=dock?24:H-15-cb();rr(c,x-13,y-22,w+34,31,8);c.fillStyle='rgba(255,255,255,.95)';c.fill();for(let i=0;i<4;i++){c.fillStyle=i%2?'#fff':'#26343A';c.fillRect(x+w*i/4,y-2,w/4,5)}c.lineWidth=1.1;c.strokeStyle='#26343A';c.strokeRect(x,y-2,w,5);c.font='700 '+(C.w<520?11:12)+'px '+FONT;c.textBaseline='middle';c.fillStyle='#26343A';c.textAlign='center';c.fillText('0',x,y-11);if(w>90)c.fillText(n/2,x+w/2,y-11);c.textAlign='right';c.fillText(n+' km',x+w+17,y-11)}}
 /* ---------- 실제 지도 겹치기: OpenStreetMap 타일. 못 불러오면 조용히 그린 지도로 돌아가요 ---------- */
 const OSM={on:0,f:0,run:0,m:new Map(),sig:null,hold:[],ok:0,key:'',v:0,dv:-1},ocv=document.createElement('canvas'),ocv3=document.createElement('canvas');let osT=0;
 const tLon=(x,z)=>x/2**z*360-180,tLat=(y,z)=>Math.atan(Math.sinh(Math.PI*(1-2*y/2**z)))*180/Math.PI,xT=(lo,z)=>Math.floor((lo+180)/360*2**z),yT=(la,z)=>{const r=la*Math.PI/180;return Math.floor((1-Math.asinh(Math.tan(r))/Math.PI)/2*2**z)};
@@ -2497,7 +2540,7 @@ ko:{title:'여수 문화유산 답사 탐구실',tab1:'진남관 속 보기',tab
  g0:'가고 싶은 곳 3곳을 가는 순서대로 누르세요.',gn:'{n}곳을 골랐어요. 가까운 곳끼리 이어 가면 이동이 짧아져요.',g3:'좋아요! 이 순서로 가면 직선으로 약 {d} km예요. 순서를 바꾸면 더 짧아질까요?',gx:'3곳까지만 고를 수 있어요. 고른 곳을 다시 누르면 빠져요.',
  hb:'무엇을 가져갈까요? 필요한 것을 고르세요.',b1:'필기도구와 수첩',b2:'물',b3:'편한 운동화',b4:'사진기',hm:'문화유산을 만날 때 지킬 예절을 모두 고르세요.',v1:'뛰거나 큰 소리 내지 않기',v2:'기둥에 이름 써서 남기기',v3:'사진을 찍어도 되는지 확인하기',v4:'쓰레기 되가져가기',c0:'준비물과 예절을 골라 보세요.',cb:'준비물을 하나 넘게 골라 주세요.',cm:'지켜야 할 예절이 더 있어요. 다시 살펴보세요.',cbad:'문화유산에 글씨를 쓰면 망가져요. 이것은 예절이 아니에요.',cok:'준비를 마쳤어요! 계획표를 만들어 보세요.',
  pt:'나의 여수 문화유산 답사 계획표',pb:'준비물:',pm:'예절:',pd:'이동:',pdv:'직선으로 약 {d} km. 실제 길은 더 멀어요.',done:'계획표를 완성했어요! 떠나기 전에 여는 시간과 쉬는 날을 확인하세요.',prev:'이전',nx:'다음',mk:'계획표 만들기',re:'다시 짜기',mapA:'고른 세 곳을 순서대로 이은 여수 지도',aria1:'언덕 위 진남관의 3D 입체 모형',aria2:'여수 앞바다 지도. 누른 곳으로 배가 움직여요. 화살표 키도 쓸 수 있어요.',hX:'지붕 투명도 (속 들여다보기)',count:'기둥 세기',hP:'눌러서 살펴볼 곳',note1:'드래그로 360도 회전, 휠과 버튼으로 확대하고 축소할 수 있어요.',zoomIn:'확대',zoomOut:'축소',zoomReset:'처음 각도',memoL:'답사 메모 (자동 저장)',memoP:'문화유산에서 꼭 살펴보고 싶은 점을 적어 보세요.',memoB:'메모:',
- p1:'팔작지붕',p2:'기둥 68개',p3:'바다가 보이는 언덕',s1:'슬라이더를 밀면 지붕이 투명해져요. 그 안에 무엇이 숨어 있을까요?',
+ p1:'팔작지붕',p2:'기둥 세어 보기',p3:'바다가 보이는 언덕',s1:'슬라이더를 밀면 지붕이 투명해져요. 그 안에 무엇이 숨어 있을까요?',
  i1:'옆에서 보면 삼각형 벽이 보이고, 그 아래로 지붕이 한 번 더 펼쳐져요. 이런 지붕을 팔작지붕이라고 해요.',i2:'굵은 기둥 68개가 큰 지붕을 받쳐요. 정면은 15칸, 옆면은 5칸이에요. 기둥과 기둥 사이를 한 칸이라고 해요.',i3:'앞바다가 한눈에 보여요. 임진왜란 때 이 자리에는 이순신 장군이 작전을 의논하던 진해루가 있었어요.',
  cnting:'하나씩 세어 볼까요? 지금 {n}개예요.',cntd:'기둥은 모두 68개예요! 바깥쪽에 40개, 안쪽에 28개가 있어요.',front:'정면 15칸',side:'옆면 5칸',seaL:'남쪽 바다',n68:'기둥 {n}개',
  hS:'배 고르기',turtle:'거북선',pan:'판옥선',hR:'여수 바다의 좋은 점',note2:'섬과 바닷길을 간단히 나타낸 지도예요. 적의 배는 이해를 돕기 위해 넣었어요.',
@@ -2512,7 +2555,7 @@ ko:{title:'여수 문화유산 답사 탐구실',tab1:'진남관 속 보기',tab
  g0:'가고 싶은 곳 3개를 순서대로 누르세요.',gn:'{n}개를 골랐어요. 가까운 곳부터 가면 편해요.',g3:'좋아요! 곧은 선으로 약 {d} km예요. 순서를 바꿔 볼까요?',gx:'3개만 고를 수 있어요. 다시 누르면 빠져요.',
  hb:'무엇을 가져갈까요?',b1:'연필과 수첩',b2:'물',b3:'편한 신발',b4:'사진기',hm:'지켜야 할 약속을 모두 고르세요.',v1:'뛰지 않고 조용히 하기',v2:'기둥에 이름 쓰기',v3:'사진을 찍어도 되는지 묻기',v4:'쓰레기 가져오기',c0:'가져갈 것과 약속을 고르세요.',cb:'가져갈 것을 고르세요.',cm:'약속이 더 있어요. 다시 보세요.',cbad:'옛 건물에 글씨를 쓰면 안 돼요.',cok:'준비가 끝났어요! 계획표를 만들어요.',
  pt:'나의 여수 여행 계획표',pb:'가져갈 것:',pm:'약속:',pd:'거리:',pdv:'곧은 선으로 약 {d} km. 진짜 길은 더 멀어요.',done:'다 만들었어요! 가기 전에 문 여는 시간을 확인하세요.',prev:'앞으로',nx:'다음',mk:'계획표 만들기',re:'다시 하기',mapA:'고른 곳 세 개를 이은 여수 지도',aria1:'언덕 위에 있는 진남관 3D 모형',aria2:'여수 바다 지도. 바다를 누르면 배가 가요.',hX:'지붕 투명도',count:'기둥 세기',hP:'눌러 보세요',note1:'손으로 끌면 360도 돌아가요. +, - 단추로 크게 볼 수 있어요.',zoomIn:'크게',zoomOut:'작게',zoomReset:'처음으로',memoL:'여행 메모 (자동 저장)',memoP:'보고 싶은 것을 적어 보세요.',memoB:'메모:',
- p1:'멋진 지붕',p2:'기둥 68개',p3:'바다가 보이는 언덕',s1:'동그란 단추를 밀어 보세요. 지붕이 사라지고 속이 보여요.',
+ p1:'멋진 지붕',p2:'기둥 세어 보기',p3:'바다가 보이는 언덕',s1:'동그란 단추를 밀어 보세요. 지붕이 사라지고 속이 보여요.',
  i1:'옆에 세모 모양 벽이 있는 큰 지붕이에요. 이런 지붕을 팔작지붕이라고 해요.',i2:'기둥은 지붕을 받치는 큰 나무예요. 모두 68개예요. 앞은 15칸, 옆은 5칸이에요.',i3:'언덕이 높아서 바다가 잘 보여요. 옛날에 이순신 장군이 이 자리에서 회의를 했어요.',
  cnting:'같이 세어 봐요. 지금 {n}개예요.',cntd:'모두 68개예요! 바깥에 40개, 안에 28개가 있어요.',front:'앞쪽 15칸',side:'옆쪽 5칸',seaL:'남쪽 바다',n68:'기둥 {n}개',
  hS:'배 고르기',turtle:'거북선',pan:'판옥선',hR:'여수 바다의 좋은 점',note2:'보기 쉽게 만든 지도예요. 진짜 바다와 조금 달라요.',
@@ -2527,7 +2570,7 @@ en:{title:'Yeosu Heritage Trip Lab',tab1:'Look inside',tab2:'Guard the sea',tab3
  g0:'Tap 3 places in the order you want to visit.',gn:'You chose {n}. Linking nearby places makes the trip shorter.',g3:'Great! That is about {d} km in straight lines. Would another order be shorter?',gx:'You can only choose 3. Tap a chosen place again to remove it.',
  hb:'What will you bring? Choose what you need.',b1:'Pencil and notebook',b2:'Water',b3:'Comfortable shoes',b4:'Camera',hm:'Choose all the good manners for visiting heritage sites.',v1:'Walk and speak quietly',v2:'Write my name on a pillar',v3:'Ask before taking photos',v4:'Take my trash home',c0:'Choose what to bring and good manners.',cb:'Choose at least one thing to bring.',cm:'There are more good manners. Look again.',cbad:'Writing on heritage damages it. That is not good manners.',cok:'You are ready! Make your plan.',
  pt:'My Yeosu Heritage Trip Plan',pb:'Bring:',pm:'Manners:',pd:'Distance:',pdv:'about {d} km in straight lines. Real roads are longer.',done:'Your plan is ready! Check opening hours and closing days before you go.',prev:'Back',nx:'Next',mk:'Make my plan',re:'Start again',mapA:'Map of Yeosu linking your three places in order',aria1:'3D model of Jinnamgwan on a hill',aria2:'Map of the sea near Yeosu. Tap to sail there, or use the arrow keys.',hX:'Roof transparency',count:'Count pillars',hP:'Tap to explore',note1:'Drag to rotate 360 degrees, scroll or use buttons to zoom.',zoomIn:'Zoom in',zoomOut:'Zoom out',zoomReset:'Reset view',memoL:'Trip notes (auto-saved)',memoP:'Write what you want to observe during the trip.',memoB:'Notes:',
- p1:'Hip-and-gable roof',p2:'68 pillars',p3:'Hill with a sea view',s1:'Move the slider to make the roof see-through. What is hidden inside?',
+ p1:'Hip-and-gable roof',p2:'Count the pillars',p3:'Hill with a sea view',s1:'Move the slider to make the roof see-through. What is hidden inside?',
  i1:'From the side you see a triangle wall, and the roof spreads out again below it. This is called a hip-and-gable roof.',i2:'68 thick pillars hold up the great roof. There are 15 bays along the front and 5 on the side. A bay is the space between two pillars.',i3:'You can see the whole bay. During the Imjin War, Admiral Yi Sun-sin planned here in an earlier hall named Jinhaeru.',
  cnting:'Let us count one by one. {n} so far.',cntd:'There are 68 pillars! 40 stand on the outside and 28 inside.',front:'Front: 15 bays',side:'Side: 5 bays',seaL:'South Sea',n68:'{n} pillars',
  hS:'Choose a ship',turtle:'Turtle ship',pan:'Panokseon',hR:'Why Yeosu was a good base',note2:'A simple map of islands and sea routes. Enemy ships are added to help you learn.',
@@ -3114,7 +3157,7 @@ function draw1(dt,T){
  /* 누르는 점 */
  const P3=[Q(4,RY-1,0),Q(-12,4.4,(V.ca>0?-1:1)*BD),Q(-31,-3,-11)];$$('.hs').forEach((b,i)=>{b.style.left=clamp(P3[i][0],22,W-22)+'px';b.style.top=clamp(P3[i][1],22,H-22)+'px'})}
 function say1(k,a){A.msg=k;A.arg=a||null;$('#m1').textContent=t(k,a)}
-const xrLabels={"ko":["겉모습","지붕 투시","내부 기둥 68개"],"ko-easy":["겉모습","지붕 속 보기","안쪽 기둥 68개"],"en":["Outside","See through roof","68 pillars inside"],"ja":["外観","屋根を透視","内部の柱68本"],"zh":["外观","透视屋顶","内部68根柱子"],"es":["Exterior","Ver bajo el tejado","68 pilares interiores"],"fr":["Extérieur","Voir sous le toit","68 piliers intérieurs"],"de":["Außenansicht","Dach durchsichtig","68 Säulen im Inneren"],"vi":["Bên ngoài","Nhìn xuyên mái","68 cột bên trong"],"th":["ภายนอก","มองทะลุหลังคา","เสา 68 ต้นด้านใน"],"id":["Tampak luar","Tembus atap","68 tiang di dalam"],"ar":["المظهر الخارجي","رؤية ما تحت السقف","68 عمودًا في الداخل"],"ru":["Снаружи","Сквозь крышу","68 колонн внутри"],"tl":["Panlabas","Silip sa bubong","68 haligi sa loob"],"km":["ខាងក្រៅ","មើលឆ្លងដំបូល","សសរខាងក្នុង 68"],"mn":["Гадна тал","Дээврийг нэвт харах","Доторх 68 багана"],"uz":["Tashqi ko‘rinish","Shaffof tom","Ichkaridagi 68 ustun"]};
+const xrLabels={"ko":["겉모습","지붕 투시","지붕 속 기둥 배열"],"ko-easy":["겉모습","지붕 속 보기","안쪽 기둥 배열"],"en":["Outside","See through roof","Inner pillar rows"],"ja":["外観","屋根を透視","内部の柱68本"],"zh":["外观","透视屋顶","内部68根柱子"],"es":["Exterior","Ver bajo el tejado","68 pilares interiores"],"fr":["Extérieur","Voir sous le toit","68 piliers intérieurs"],"de":["Außenansicht","Dach durchsichtig","68 Säulen im Inneren"],"vi":["Bên ngoài","Nhìn xuyên mái","68 cột bên trong"],"th":["ภายนอก","มองทะลุหลังคา","เสา 68 ต้นด้านใน"],"id":["Tampak luar","Tembus atap","68 tiang di dalam"],"ar":["المظهر الخارجي","رؤية ما تحت السقف","68 عمودًا في الداخل"],"ru":["Снаружи","Сквозь крышу","68 колонн внутри"],"tl":["Panlabas","Silip sa bubong","68 haligi sa loob"],"km":["ខាងក្រៅ","មើលឆ្លងដំបូល","សសរខាងក្នុង 68"],"mn":["Гадна тал","Дээврийг нэвт харах","Доторх 68 багана"],"uz":["Tashqi ko‘rinish","Shaffof tom","Ichkaridagi 68 ustun"]};
 for(const code of Object.keys(xrLabels))if(!I18N[code])I18N[code]={...I18N.en};
 function updateXrStatus(v){const labels=xrLabels[lang]||xrLabels.en;const text=v+'%: '+labels[v===0?0:v===100?2:1];$('#xrStatus').textContent=text;$('#xr').setAttribute('aria-valuetext',text)}
 function xr(v){A.to=v/100;setRange($('#xr'),v);$('#xo').textContent=v+'%';updateXrStatus(v);if(v>=60)notifyComplete1()}
@@ -5307,6 +5350,17 @@ for(const [code,line] of Object.entries(editionLabels)){
   const words=line.split('|');
   ['home','yeosu','local','flow1','flow2','flow3','zoomPhoto','wideLab','languages','showSteps'].forEach((key,i)=>TEXTBOOK_LOCALES[code][key]=words[i]);
 }
+const revealLabels={
+ ko:['정답 확인','정답 숨기기','정리'],'ko-easy':['정답 확인','정답 숨기기','정리'],
+ en:['Show answer','Hide answer','Review'],zh:['查看答案','隐藏答案','复习'],
+ vi:['Xem đáp án','Ẩn đáp án','Ôn tập'],ja:['答えを見る','答えを隠す','まとめ'],
+ ru:['Показать ответ','Скрыть ответ','Итоги'],th:['ดูคำตอบ','ซ่อนคำตอบ','สรุป'],
+ tl:['Tingnan ang sagot','Itago ang sagot','Balik-aral'],km:['បង្ហាញចម្លើយ','លាក់ចម្លើយ','សង្ខេប'],
+ mn:['Хариу харах','Хариу нуух','Дүгнэлт'],uz:['Javobni ko‘rish','Javobni yashirish','Xulosa']
+};
+for(const [code,[showResult,hideResult,reviewNav]] of Object.entries(revealLabels)){
+  Object.assign(TEXTBOOK_LOCALES[code],{showResult,hideResult,reviewNav});
+}
 const recordWords={
 ko:'나의 탐구 기록|탐구 전|탐구 완료|탐구 전|나의 여수 탐구 기록장 보기|나의 여수 탐구 기록장|인쇄하기 / PDF로 저장|아직 적은 내용이 없어요.|차시 확인 문제 맞힌 수|여수시청에서 오동도까지 가는 방향과 거리를 한 문장으로 적어 보세요.|바닷물이 가장 높을 때와 낮을 때, 포구와 갯벌이 어떻게 다른지 적어 보세요.|돌산대교가 놓인 뒤 사람들의 생활이 어떻게 달라졌는지 적어 보세요.|진남관에 답사를 가면 꼭 확인해 보고 싶은 질문을 적어 보세요.|바다 위 섬의 윤곽|여수시청 앞 광장과 건물|바다 위 빅오 공연장',
 'ko-easy':'나의 탐구 기록|탐구 전|탐구 완료|탐구 전|나의 여수 탐구 기록장 보기|나의 여수 탐구 기록장|인쇄하기 / PDF로 저장|아직 쓴 글이 없어요.|맞힌 문제 수|시청에서 오동도까지 어느 쪽으로 가나요?|물이 높을 때와 낮을 때 무엇이 다른가요?|돌산대교가 생겨서 무엇이 달라졌나요?|진남관에서 무엇을 보고 싶나요?|바다 위 섬 모양|여수시청 건물|바다 위 큰 무대',
@@ -5373,7 +5427,7 @@ function concept(n,icon){
   const leftRail=rail('<div class="rail-no">YEOSU / 0'+n+'</div>'+note('terms',terms)+note('photo',T('look'+n),'','search')+note('tip',T('aside'+n),'tip')+link);
   const rightRail=rail(note('photo',T('look2'+n),'','search')+(n===4?photo('hyangiram2'):'')+
     note(n===4?'safe':n===1?'tip':'note',T('side'+n),n===4?'safety':n===1?'tip':'','pin')+
-    note('example',T('example'+n)+'<b>'+T('result'+n)+'</b>','','target')+jump(2*n+2,T('route')+I('arrow-next'),'solid'));
+    note('example',T('example'+n)+'<button type="button" class="result-toggle" aria-expanded="false" aria-controls="result-'+n+'">'+T('showResult')+'</button><b class="result-text" id="result-'+n+'" hidden>'+T('result'+n)+'</b>','','target')+jump(2*n+2,T('route')+I('arrow-next'),'solid'));
   const title='<div class="lesson-ribbon-header"><span class="num-frame">0'+n+'</span><h2>'+T('l'+n)+'</h2></div>';
   const film=n===1?'rias':n===3?'transport':null;
   const watch=film?'<button class="motion-play" data-film="'+film+'" aria-haspopup="dialog" aria-controls="motionModal">'+I('play-film')+T(film)+'</button>':'';
@@ -5415,7 +5469,7 @@ function lesson(n,icon){
   return concept(n,icon)+'<section class="spread workshop">'+page(stage,'lab')+page(strip,'activity')+'</section>';
 }
 const review=four((n,icon)=>'<div>'+jump(2*n+1,'<img data-alt="'+mainPhotos[n-1]+'" src="assets/real/real-'+mainPhotos[n-1]+'.jpg"><h3>'+I(icon)+T('s'+n)+'</h3>')+'<p>'+T('r'+n)+'</p></div>');
-const jacket='<div class="line cover-top"><span class="seal-label">'+I('book')+T('edition')+'</span><span>'+T('subject')+' · '+T('local')+'</span></div>'+
+const jacket='<div class="line cover-top"><span class="seal-label">'+I('book')+T('edition')+'</span><span>'+T('subject')+' '+T('local')+'</span></div>'+
   '<h1><span class="home">'+T('home')+'</span><strong>'+T('yeosu')+'</strong></h1><p class="region">'+T('city')+'</p>'+
   '<div class="ribbon"><div class="line">'+four(n=>'<span class="dot" style="--dot:var(--'+['brand','sun','accent','brand-deep'][n-1]+')">'+T('s'+n)+'</span>')+'</div>'+T('by')+'</div>';
 book.innerHTML=spread(page(jacket,'cover'))+
@@ -5423,6 +5477,14 @@ spread(page(heading('guide','book')+guide+'<b class="by">'+T('by')+'</b>','guide
   page(heading('toc','compass')+entries+'<div class="curriculum"><h3>'+I('book')+T('link')+' <small>3-1 / 4-1</small></h3>'+table([['book','theme'],['#3-1','grade3'],['#4-1','grade4']])+'</div>','contents'))+
 spread(page('<span class="num">01</span><h1>'+T('unit')+'</h1><p>'+T('opening')+'</p>','divider'),page(heading('road','map-pin')+curiosity+note('standards',goals,'','target'),'road'))+
 four(lesson)+spread(page(heading('summary','pin')+'<div class="review">'+review+'</div>'+table([['method','apply'],...[1,2,3,4].map(n=>['do'+n,'use'+n])])+'<button class="solid" id="portfolioOpen">'+I('book')+T('portfolioOpen')+'</button>','summary'),page(heading('quiz','check-circle')+quiz(4)+'<h3>'+I('check-circle')+T('self')+'</h3>'+check('reflect')+'<button id="sources">'+I('search')+T('credits')+'</button>','quiz'));
+for(const button of all('.result-toggle')){
+  button.onclick=()=>{
+    const answer=document.getElementById(button.getAttribute('aria-controls'));
+    answer.hidden=!answer.hidden;
+    button.setAttribute('aria-expanded',String(!answer.hidden));
+    button.innerHTML=T(answer.hidden?'showResult':'hideResult');
+  };
+}
 const viewer=$('#viewer');
 function viewPhoto(key){
   const links=Object.entries(data.photos).filter(([k])=>!key||k===key).map(([k,[author,license,file]])=>{
@@ -5534,7 +5596,7 @@ window.addEventListener('blur',()=>{if(document.activeElement?.tagName==='IFRAME
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSteps()});
 let current=0,lang='ko',previousLang='ko',cvd=false,pen=true,busy=false;
 $('header').innerHTML='<strong>'+I('camellia')+T('subject')+'</strong>'+['pen','cvd','easy'].map((k,i)=>'<button id="'+k+'" aria-pressed="false">'+I(['highlighter','sparkle','book'][i])+T(k)+'<small>OFF</small></button>').join('')+'<select>'+Object.entries(TEXTBOOK_LOCALES).map(([k,d])=>'<option value="'+k+'">'+d.name+'</option>').join('')+'</select>';
-$('nav').innerHTML='<button class="move reverse" id="prev">'+I('arrow-next')+T('prev')+'</button>'+jump(0,I('book'),'jump')+jump(1,T('toc'))+jump(2,I('compass'),'jump')+four(n=>jump(n*2+1,'0'+n+' <span>'+T('s'+n)+'</span>','jump'))+jump(11,I('check-circle'),'jump')+'<output></output><button class="move" id="next">'+T('next')+I('arrow-next')+'</button>';
+$('nav').innerHTML='<button class="move reverse" id="prev">'+I('arrow-next')+T('prev')+'</button>'+jump(0,I('book')+T('cover'),'jump shortcut')+jump(1,T('toc'))+jump(2,I('compass')+T('road'),'jump shortcut')+four(n=>jump(n*2+1,'0'+n+' <span>'+T('s'+n)+'</span>','jump'))+jump(11,I('check-circle')+T('reviewNav'),'jump shortcut')+'<output></output><button class="move" id="next">'+T('next')+I('arrow-next')+'</button>';
 function sync(frame){
   if(!frame?.contentWindow)return;
   frame.contentWindow.postMessage({type:'set-lang',lang},'*');
@@ -5636,7 +5698,7 @@ function language(value){
   document.title=t('city')+' | '+t('subject');
   all('[data-t]').forEach(el=>{el.innerHTML=rich(t(el.dataset.t))});
   all('[data-alt]').forEach(el=>el.alt=t(el.dataset.alt));
-  all('nav [data-go]').forEach((b,i)=>b.title=t(['cover','toc','unit','l1','l2','l3','l4','quiz'][i]));
+  all('nav [data-go]').forEach((b,i)=>b.title=t(['cover','toc','road','l1','l2','l3','l4','reviewNav'][i]));
   frames.forEach((frame,i)=>{frame.title=t('a'+(i+1));sync(frame)});
   syncMotion();controls();grade();refreshRecords();restoreMarks();if(!current)$('output').value=t('cover');
 }

@@ -304,7 +304,22 @@
       .sn-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
       @media (max-width: 860px) {
-        .sn-pad-tab { top: 24%; padding: 10px 6px; font-size: 11px; }
+        #book.closed ~ .sn-pad-tab,
+        body:has(#book.closed) .sn-pad-tab { display: none; }
+        .sn-pad-tab {
+          top: auto;
+          bottom: 62px;
+          right: 10px;
+          transform: none;
+          flex-direction: row;
+          padding: 8px 12px;
+          border-right: 1.5px solid var(--brand, #0F7B8A);
+          border-radius: 999px;
+          font-size: 12px;
+          box-shadow: 0 4px 14px rgba(11, 79, 90, 0.22);
+        }
+        .sn-pad-tab .sn-tab-label { writing-mode: horizontal-tb; letter-spacing: 0; }
+        body.sn-pad-open .sn-pad-tab { right: 10px; bottom: 62px; opacity: 0; pointer-events: none; }
         .sn-float-bar { top: auto; bottom: 62px; }
         .sn-toast { bottom: 116px; }
       }

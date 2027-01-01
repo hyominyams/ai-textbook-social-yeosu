@@ -167,9 +167,15 @@ input[type=range]::-moz-range-thumb{width:19px;height:19px;border-radius:50%;bac
 .presets{position:absolute;left:10px;top:var(--below,58px);right:auto;max-width:calc(100% - 78px);display:flex;flex-wrap:wrap;gap:3px;background:rgba(255,255,255,.96);border-radius:11px;padding:3px;box-shadow:0 1px 6px rgba(20,50,60,.22)}.presets .btn{border:0;min-height:32px;padding:3px 9px;white-space:nowrap;font-size:12px}@media(max-width:480px){.presets .btn{min-height:28px;padding:2px 6px;font-size:11px}}
 .stage.d3 #legend{top:auto;bottom:max(84px,var(--leg-bottom,112px))}@media(min-width:820px) and (max-width:1000px){.stage.d3 #legend{bottom:max(118px,var(--leg-bottom,118px))}}
 @media(max-width:819px){#p1 .pick{display:block;min-width:0;max-width:100%}#pick{display:flex;overflow-x:auto;gap:5px;padding:2px;scrollbar-width:thin}#pick .btn{flex:none;min-height:34px;padding:3px 10px;white-space:nowrap}}
+#scaleDock{display:none}
+@media(max-width:480px){
+ .stage:not(.d3) #cv{height:calc(100% - 57px);bottom:auto}
+ .stage:not(.d3) #scaleDock{display:block;inset:auto auto 19px 4px;width:138px;height:35px;pointer-events:none}
+ .stage:not(.d3){background:#e2f2f4}
+}
 </style></head><body>
 <div class="app">
-<section class="stage" id="stage"><canvas id="gl" hidden aria-hidden="true"></canvas><canvas id="cv" tabindex="0" role="application" data-aria="mapAria"></canvas>
+<section class="stage" id="stage"><canvas id="scaleDock" width="276" height="70" aria-hidden="true"></canvas><canvas id="gl" hidden aria-hidden="true"></canvas><canvas id="cv" tabindex="0" role="application" data-aria="mapAria"></canvas>
  <div class="ctl" id="ctl"><div class="vt" id="vt"><button class="btn" id="b2" data-i="map"><span data-i18n="flat"></span></button><button class="btn" id="b3" data-i="mountain"><span data-i18n="solid"></span></button></div>
   <div class="layers" id="layers"><button class="btn" data-l="land" data-i="mountain" aria-pressed="true"><span data-i18n="lLand"></span></button><button class="btn" data-l="road" data-i="bridge" aria-pressed="true"><span data-i18n="lRoad"></span></button><button class="btn" data-l="spot" data-i="place" aria-pressed="true"><span data-i18n="lSpot"></span></button><button class="btn" data-l="key" data-i="legend" aria-controls="legend" aria-pressed="true"><span data-i18n="lKey"></span></button></div><div class="vt ovl"><button class="btn" id="osm" data-i="layers" aria-pressed="false"><span data-i18n="ovl"></span></button></div></div>
  <div class="presets" id="presets" hidden><button class="btn" data-preset="sky" data-i18n="vSky"></button><button class="btn" data-preset="angle" data-i18n="vAngle"></button><button class="btn" data-preset="old" data-i18n="vOld"></button></div>
@@ -381,7 +387,7 @@ const S={cx:5.5,cy:12.2,zoom:1,zt:1,tc:null,an:null,vx:0,vy:0,d3:false,ex:2.5,la
 const V3={yaw:0,pit:.72,dist:118,x:4,y:13,to:null,e:0};
 let keyMine=false,mode=1,view={s:1,ox:0,oy:0},dirty=true,ready=false,G3=null,g3bad=false;
 const cv=$('#cv'),C=fitCanvas(cv,()=>{dirty=true;if(mode===3)home();if(S.d3&&G3)G3.size();lay2()}),off=document.createElement('canvas');
-const base=()=>Math.max(Math.min(C.h/110,C.w/70),C.w/(WX1-WX0),C.h/(WY1-WY0));
+const base=()=>Math.max(Math.min(C.h/(innerWidth<=480?114:110),C.w/70),C.w/(WX1-WX0),C.h/(WY1-WY0));
 function cam(){const s=base()*S.zoom,hx=C.w/2/s,hy=C.h/2/s;S.cx=clamp(S.cx,WX0+hx,WX1-hx);S.cy=clamp(S.cy,WY0+hy,WY1-hy);view={s,ox:C.w/2-S.cx*s,oy:C.h/2-S.cy*s}}
 const FOV=30*Math.PI/180;
 /* 입체 화면에서 점의 자리: 땅 높이 h는 칸 단위 */
@@ -641,7 +647,7 @@ const big=()=>C.w>=880&&C.h>=560;
 function labels(c){
  hits=[];const boxes=[],W=C.w,H=C.h,small=W<520,B=big(),fs=small?12.5:B?15:13.5,ms=small?11.5:B?13:12,D3=S.d3,qz=mode===3,near=D3?V3.dist<62:view.s>13,LD=lod();
  for(const id of['#ctl','#legend','#nt','#q','#compass','#zoom','#exb','#presets']){const e=$(id);if(!e||e.hidden||e.offsetParent!==$('#stage'))continue;if(id==='#ctl')for(const k of e.children)boxes.push([k.offsetLeft+e.offsetLeft-3,k.offsetTop+e.offsetTop-3,k.offsetWidth+6,k.offsetHeight+6]);else boxes.push([e.offsetLeft-3,e.offsetTop-3,e.offsetWidth+6,e.offsetHeight+6])}
- if(!D3)boxes.push([0,H-42-cb(),sbar().w+44,42]);
+ if(!D3&&innerWidth>480)boxes.push([0,H-42-cb(),sbar().w+44,42]);
  if(qz)for(const k in SLOT)if(!S.put[k]){const p=P(...SLOT[k]);boxes.push([p[0]-17,p[1]-17,34,34])}
  if(mode===2&&S.m2==='q'&&S.q<3)for(const d of qdir())boxes.push([d[1]-14,d[2]-14,28,28]);if(mode===2&&S.m2==='r'&&S.rb){const q=rpill();boxes.push([q[0]-54,q[1]-16,108,32])}
  const out=b=>b[0]<2||b[1]<2||b[0]+b[2]>W-2||b[1]+b[3]>H-2,hit=(b,me)=>{for(const k of boxes)if(k!==me&&b[0]<k[0]+k[2]&&b[0]+b[2]>k[0]&&b[1]<k[1]+k[3]&&b[1]+b[3]>k[1])return true;return false};
@@ -693,7 +699,13 @@ function study(c,T){const W=C.w,H=C.h,fs=W<520?12:14;
  if(mode===2&&S.m2==='r'&&S.ra){const p=P(S.ra.x,S.ra.y);const dot=q=>{c.beginPath();c.arc(q[0],q[1],7.5,0,7);c.fillStyle=cvd?'#D55E00':'#E05A4F';c.fill();c.lineWidth=2.5;c.strokeStyle='#fff';c.stroke()};
   if(S.rb){const q=P(S.rb.x,S.rb.y),d=km([S.ra.x,S.ra.y],[S.rb.x,S.rb.y]),L=Math.hypot(q[0]-p[0],q[1]-p[1])||1,nx=-(q[1]-p[1])/L,ny=(q[0]-p[0])/L;c.lineCap='butt';c.lineWidth=9;c.strokeStyle='#fff';c.beginPath();c.moveTo(...p);c.lineTo(...q);c.stroke();c.lineWidth=5;c.strokeStyle=cvd?'#D55E00':'#E05A4F';c.stroke();const st=L/d<7?5:1;c.lineWidth=1.5;c.strokeStyle='#3A2B24';for(let i=st;i<d;i+=st){const k=i/d,x=lerp(p[0],q[0],k),y=lerp(p[1],q[1],k),h=i%5?5:9;c.beginPath();c.moveTo(x-nx*h,y-ny*h);c.lineTo(x+nx*h,y+ny*h);c.stroke()}dot(q);pill(c,t('about',{d:d.toFixed(1)}),...rpill(),{fs:fs+3,maxW:W,bg:cvd?'#FFF3D6':'#FFF5DA'})}dot(p)}
  if(mode===3)for(const k in SLOT){if(S.put[k])continue;const p=P(...SLOT[k]),b=S.bad===k,r=C.w<520?12:17;c.beginPath();c.arc(p[0],p[1],r+(S.chip&&!REDUCED?Math.sin(T*4)*1.5:0),0,7);c.fillStyle=b?(cvd?'#FCEBDD':'#FDEAE8'):'#fff';c.fill();c.setLineDash([4,3]);c.lineWidth=2.2;c.strokeStyle=cvd?'#D55E00':'#C9463C';c.stroke();c.setLineDash([]);c.fillStyle='#26343A';c.font='800 '+(r+2)+'px '+FONT;c.textAlign='center';c.textBaseline='middle';c.fillText('?',p[0],p[1]+1)}
- if(!S.d3){const{n,w}=sbar(),x=C.w<520?17:22,y=H-15-cb();rr(c,x-13,y-22,w+34,31,8);c.fillStyle='rgba(255,255,255,.95)';c.fill();for(let i=0;i<4;i++){c.fillStyle=i%2?'#fff':'#26343A';c.fillRect(x+w*i/4,y-2,w/4,5)}c.lineWidth=1.1;c.strokeStyle='#26343A';c.strokeRect(x,y-2,w,5);c.font='700 '+(C.w<520?11:12)+'px '+FONT;c.textBaseline='middle';c.fillStyle='#26343A';c.textAlign='center';c.fillText('0',x,y-11);if(w>90)c.fillText(n/2,x+w/2,y-11);c.textAlign='right';c.fillText(n+' km',x+w+17,y-11)}}
+ if(!S.d3){
+   const dock=innerWidth<=480;
+   if(dock){
+     c=$('#scaleDock').getContext('2d');
+     c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,138,35);
+   }
+   const{n,w}=sbar(),x=C.w<520?17:22,y=dock?24:H-15-cb();rr(c,x-13,y-22,w+34,31,8);c.fillStyle='rgba(255,255,255,.95)';c.fill();for(let i=0;i<4;i++){c.fillStyle=i%2?'#fff':'#26343A';c.fillRect(x+w*i/4,y-2,w/4,5)}c.lineWidth=1.1;c.strokeStyle='#26343A';c.strokeRect(x,y-2,w,5);c.font='700 '+(C.w<520?11:12)+'px '+FONT;c.textBaseline='middle';c.fillStyle='#26343A';c.textAlign='center';c.fillText('0',x,y-11);if(w>90)c.fillText(n/2,x+w/2,y-11);c.textAlign='right';c.fillText(n+' km',x+w+17,y-11)}}
 /* ---------- 실제 지도 겹치기: OpenStreetMap 타일. 못 불러오면 조용히 그린 지도로 돌아가요 ---------- */
 const OSM={on:0,f:0,run:0,m:new Map(),sig:null,hold:[],ok:0,key:'',v:0,dv:-1},ocv=document.createElement('canvas'),ocv3=document.createElement('canvas');let osT=0;
 const tLon=(x,z)=>x/2**z*360-180,tLat=(y,z)=>Math.atan(Math.sinh(Math.PI*(1-2*y/2**z)))*180/Math.PI,xT=(lo,z)=>Math.floor((lo+180)/360*2**z),yT=(la,z)=>{const r=la*Math.PI/180;return Math.floor((1-Math.asinh(Math.tan(r))/Math.PI)/2*2**z)};
