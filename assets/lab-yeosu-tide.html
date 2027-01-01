@@ -180,14 +180,17 @@ function setLang(l){
  hooks.lang.forEach(f=>f());
 }
 function setCvd(v){cvd=!!v;document.body.classList.toggle('cvd-mode',cvd);hooks.cvd.forEach(f=>f())}
-window.addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;if(d.type==='set-lang')setLang(d.lang);if(d.type==='set-cvd')setCvd(d.cvd)});
+let _labActive=true,_resumeLoop=null;
+function setLabActive(v){_labActive=!!v&&!document.hidden;if(_labActive&&_resumeLoop)_resumeLoop()}
+document.addEventListener('visibilitychange',()=>setLabActive(_labActive));
+window.addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;if(d.type==='set-lang')setLang(d.lang);if(d.type==='set-cvd')setCvd(d.cvd);if(d.type==='set-active')setLabActive(d.active)});
 const setRange=(el,v)=>{el.value=v;el.style.setProperty('--p',((v-el.min)/(el.max-el.min)*100)+'%')};
 function fitCanvas(cv,cb){
  const o={w:0,h:0,dpr:1,ctx:cv.getContext('2d')};
  const f=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;o.w=w;o.h=h;o.dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(w*o.dpr);cv.height=Math.round(h*o.dpr);cb&&cb()};
  new ResizeObserver(f).observe(cv);f();return o}
 const ptr=(e,el)=>{const r=el.getBoundingClientRect();return[(e.clientX-r.left)*el.clientWidth/r.width,(e.clientY-r.top)*el.clientHeight/r.height]};
-function loop(f){let last=performance.now();const go=n=>{const dt=Math.min(.05,Math.max(0,(n-last)/1000));last=n;f(dt,n/1000);requestAnimationFrame(go)};requestAnimationFrame(go)}
+function loop(f){let last=performance.now(),raf=0;const go=n=>{raf=0;if(!_labActive)return;const dt=Math.min(.05,Math.max(0,(n-last)/1000));last=n;f(dt,n/1000);raf=requestAnimationFrame(go)};_resumeLoop=()=>{if(!raf&&_labActive){last=performance.now();raf=requestAnimationFrame(go)}};_resumeLoop()}
 /* 누른 자리에 물결, 해냈을 때 동백 꽃잎 */
 document.addEventListener('pointerdown',e=>{const s=e.target.closest&&e.target.closest('.stage');if(!s||REDUCED||e.target.closest('button,input,.pcard,.namer'))return;const r=s.getBoundingClientRect(),i=document.createElement('i');i.className='rip';i.style.left=e.clientX-r.left+'px';i.style.top=e.clientY-r.top+'px';s.append(i);setTimeout(()=>i.remove(),600)},true);
 function petals(s){if(REDUCED)return;for(let k=0;k<16;k++){const i=document.createElement('i');i.className='pet';i.style.cssText=`left:${8+Math.random()*84}%;--dx:${(Math.random()-.5)*90}px;--r:${200+Math.random()*420}deg;animation-delay:${Math.random()*.5}s;background:${k%4?'var(--coral)':'var(--sun)'}`;s.append(i);setTimeout(()=>i.remove(),2600)}}
