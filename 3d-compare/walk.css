@@ -8,3 +8,5 @@ body[data-mode=drive] #hood{display:block;pointer-events:none;position:absolute;
 @media(max-width:610px){header{gap:4px}header strong{font-size:15px}#quality{margin-left:2px}header button{padding:9px 6px}#hud{right:8px;top:55px;font-size:12px}}
 @media(max-width:365px){header{flex-wrap:wrap}#quality{margin-left:auto}header button{font-size:11px;padding:8px 4px}#times{gap:2px}}
 @media(max-height:420px){aside{bottom:9px;right:8px}nav{left:8px;right:174px;bottom:8px}#hud{top:56px}footer{display:none}}
+body[data-site=jinnamgwan] header strong{display:inline-flex;align-items:center;border-radius:999px;background:rgba(7,23,32,.7);border:1px solid #ffffff30;padding:6px 13px 7px;text-shadow:0 1px 2px #0007;white-space:nowrap}
+@media(max-width:400px){body[data-site=jinnamgwan] header strong{font-size:14px;padding:6px 9px}}
