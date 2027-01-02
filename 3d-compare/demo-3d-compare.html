@@ -1,114 +1,16 @@
 <!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>여수 지역화교재 3D 경관 방식 비교 (방식 A vs 방식 B)</title>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>여수 하이브리드 3D 경관 (돌산대교 &amp; 국보 진남관)</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: #f4f7fa; color: #162330;
-    font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
-    min-height: 100vh; display: flex; flex-direction: column;
-  }
-  header {
-    background: #0d2133; color: #eef5fa; padding: 14px 22px;
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-    border-bottom: 3px solid #0f7b8a;
-  }
-  header h1 { font-size: 18px; font-weight: 800; }
-  header p { font-size: 12.5px; color: #b7cede; margin-top: 2px; }
-  .mode-tabs { display: flex; gap: 6px; }
-  .mode-tabs button {
-    border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08);
-    color: #eef5fa; padding: 7px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-  }
-  .mode-tabs button.active { background: #0f7b8a; border-color: #3cc6d9; }
-  .stage {
-    flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-    padding: 12px; min-height: 540px;
-  }
-  .stage.only-a { grid-template-columns: 1fr; }
-  .stage.only-a .pane-b { display: none; }
-  .stage.only-b { grid-template-columns: 1fr; }
-  .stage.only-b .pane-a { display: none; }
-  .pane {
-    background: #0b1722; border-radius: 14px; overflow: hidden;
-    border: 1px solid #cbd8e3; display: flex; flex-direction: column;
-    box-shadow: 0 6px 20px rgba(13, 33, 51, 0.08);
-  }
-  .pane iframe { width: 100%; flex: 1; border: 0; min-height: 500px; }
-  .compare-bar {
-    background: #fff; border-top: 1px solid #d7e2eb; padding: 14px 22px;
-  }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { padding: 8px 12px; border-bottom: 1px solid #e6edf3; text-align: left; }
-  th { background: #f0f5f9; font-weight: 700; color: #0d2133; }
-  .pill-a { background: #dcf3f6; color: #0b4f5a; padding: 2px 8px; border-radius: 99px; font-weight: 700; font-size: 11.5px; }
-  .pill-b { background: #fdeae8; color: #9c2b23; padding: 2px 8px; border-radius: 99px; font-weight: 700; font-size: 11.5px; }
-  @media (max-width: 980px) { .stage { grid-template-columns: 1fr; } }
+*{box-sizing:border-box}body{margin:0;background:#f5f3eb;color:#10333c;font:16px/1.65 system-ui;word-break:keep-all}main{max-width:1080px;padding:5vh 22px;margin:auto}b{color:#0a7068;letter-spacing:.11em;font-size:14px}h1{font-size:clamp(27px,4vw,45px);line-height:1.25;letter-spacing:-.05em;margin:12px 0 28px}section{display:grid;grid-template-columns:1fr 1fr;gap:20px}a{background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 4px 18px #0b34410e;transition:.2s}a:hover{transform:translateY(-3px)}img{display:block;width:100%;aspect-ratio:1.85;object-fit:cover}h2{margin:16px 22px 4px;letter-spacing:-.04em}span{float:right;color:#087773}p{margin:0 22px 22px;color:#476068}table{border-collapse:collapse;width:100%;margin:28px 0;font-size:15px;text-align:left}th,td{padding:12px;border-bottom:1px solid #ccd6d3}thead{background:#dbeae3}small{color:#48636a}@media(max-width:630px){section{grid-template-columns:1fr}main{padding:24px 14px}th,td{padding:9px 5px;font-size:13px}}
 </style>
-</head>
-<body>
-<header>
-  <div>
-    <h1>전라남도 여수시 지역화교재 · C++ 3D 경관 방식 A vs B 비교 데모</h1>
-    <p>압축 해제 후 index.html 더블클릭만으로 오프라인(file://)에서 바로 실행되는 C++ 기반 3D 파이프라인 프로토타입</p>
-  </div>
-  <div class="mode-tabs">
-    <button class="active" data-mode="split">나란히 비교</button>
-    <button data-mode="only-a">방식 A 전체화면 (돌산대교)</button>
-    <button data-mode="only-b">방식 B 전체화면 (진남관)</button>
-  </div>
-</header>
-
-<div class="stage" id="stage">
-  <div class="pane pane-a">
-    <iframe src="view-dolsan-3d.html" title="방식 A 돌산대교 실시간 3D"></iframe>
-  </div>
-  <div class="pane pane-b">
-    <iframe src="view-jinnamgwan-360.html" title="방식 B 진남관 360 레이트레이싱"></iframe>
-  </div>
-</div>
-
-<section class="compare-bar">
-  <table>
-    <thead>
-      <tr>
-        <th style="width:16%">비교 항목</th>
-        <th style="width:42%"><span class="pill-a">방식 A</span> 돌산대교 · C++ 메시/텍스처/AO + 실시간 WebGL 셰이더</th>
-        <th style="width:42%"><span class="pill-b">방식 B</span> 국보 진남관 · C++ 물리 레이트레이싱 360° 스트리트뷰</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><b>조작감 &amp; 몰입도</b></td>
-        <td>자유 회전·확대·이동 + 4개 시점 Fly-to + <b>낮/노을/야경 실시간 전환</b> + 살아 움직이는 GLSL 바다 물결</td>
-        <td>구글 스트리트뷰처럼 360° 시야 회전 + <b>3개 관찰 지점(마당·대청마루·앞바다)</b> 클릭 이동</td>
-      </tr>
-      <tr>
-        <td><b>빛·그림자 표현</b></td>
-        <td>실시간 태양 ShadowMap + C++ 베이크드 AO + 커스텀 GLSL 프레넬 바다·야경 반사</td>
-        <td>C++ 멀티스레드 레이트레이서로 기둥·처마·지붕 그림자·바다 반사·하늘 산란을 직접 계산</td>
-      </tr>
-      <tr>
-        <td><b>학교 기기 성능</b></td>
-        <td>경량 바이너리 메시(삼각형 ~2만 개 미만)라 일반 노트북/태블릿에서도 60FPS 쾌적</td>
-        <td>구면 이미지 1장만 표시하므로 <b>초저사양 크롬북/구형 태블릿에서도 GPU 부담 거의 0</b></td>
-      </tr>
-    </tbody>
-  </table>
+<main><b>우리 고장 여수　 /　 3D 현장 탐방</b><h1>여수 하이브리드 3D 경관<br>돌산대교 &amp; 국보 진남관</h1>
+<section>
+<a href="view-dolsan-3d.html"><img src="dolsan-preview.jpg" alt="여수항을 가로지르는 돌산대교"><h2>돌산대교 <span>↗</span></h2><p>보행로에서 위를 올려다보세요. 주탑에서 뻗은 케이블은 어디에 연결될까요?</p></a>
+<a href="view-jinnamgwan-360.html"><img src="jinnamgwan-preview.jpg" alt="진남관 대청마루와 단청"><h2>국보 진남관 <span>↗</span></h2><p>기둥 사이를 걸어 보세요. 대들보 양끝과 가운데의 색과 무늬가 어떻게 다른가요?</p></a>
 </section>
-
-<script>
-document.querySelectorAll('.mode-tabs button').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.mode-tabs button').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const stage = document.getElementById('stage');
-    stage.className = 'stage' + (btn.dataset.mode === 'split' ? '' : ' ' + btn.dataset.mode);
-  });
-});
-</script>
-</body>
-</html>
+<table><thead><tr><th>비교하기</th><th>돌산대교</th><th>국보 진남관</th></tr></thead>
+<tbody><tr><th>관찰할 구조</th><td>A자 주탑과 사장 케이블</td><td>팔작지붕과 68개 기둥</td></tr>
+<tr><th>둘러볼 곳</th><td>바다와 보행로, 전망대, 주탑</td><td>앞마당과 대청마루, 연등천장, 남쪽 마당</td></tr>
+<tr><th>빛의 변화</th><td>낮과 노을, 야경 전환</td><td>기둥 사이로 들어오는 오후 햇살</td></tr></tbody></table>
+<small>화면을 드래그해 둘러보고 방향 버튼이나 WASD 키로 이동하세요. 두 손가락을 벌리거나 마우스 휠을 돌리면 확대할 수 있어요.<br>사진을 참고해 학습용으로 재구성한 공간으로, 주변 지형과 건물 배치는 실제와 다를 수 있어요.</small></main></html>
